@@ -150,6 +150,10 @@ yenilenir.
 ## 12. Simülasyon yaparken uyulacak çalışma biçimi (29 Aralık 2026)
 
 - **Her simülasyon ayrı sohbette ve ayrı dalda** (örneğin `f5`) yapılır. Proje sahibi onaylayınca `main` ile birleştirilir.
+- **Sıra:** Önce yalnızca pilot (F5) baştan sona bitirilir: senaryo, öğretmen onayı, simülasyon, proje sahibinin testi,
+  öğretmenin bilimsel kontrolü, yayın. Pilotun senaryosu ve simülasyonu aynı sohbette yapılır.
+- **Pilottan sonra:** İlk sürümdeki simülasyonların senaryoları ders ders toplu hazırlanır (ders başına bir sohbet) ve
+  öğretmene birlikte sunulur. Simülasyonlar yine teker teker, her biri kendi sohbetinde yapılır ve onaylanır.
 - **Senaryo dosyası:** `docs/senaryolar/<numara>.md`. İçinde beş adımın metinleri, seçenekler, her yanlışa özel geri
   bildirim, görevler, değiştirilebilen değerler ve aralıkları, kullanılan formüller ve sabitler (kaynağıyla), modelin
   sadeleştirdiği noktalar ve öğretmen kontrol listesi bulunur.

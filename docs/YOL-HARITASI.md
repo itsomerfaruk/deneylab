@@ -8,8 +8,8 @@ Devre Laboratuvarı (F13) da fizik öğretmenince onaylandı ve `main` dalında 
 Elektriği Üret (F24) de fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
 Işık Elektron Söker mi? (F35) de fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
 Deprem ve Rezonans (F16) da fizik öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026). İlk sürümün beş fizik simülasyonu tamamlandı.
-**Şimdiki iş:** Kimya senaryoları (`kimya-senaryolari` dalı). K4'ün senaryosu yazıldı, proje sahibinin biçim onayını bekliyor. Onaydan sonra K14, K6, K21 ve K23
-aynı biçimde yazılır; beşi birlikte kimya öğretmenine sunulur.
+**Şimdiki iş:** Beş kimya senaryosu (K4, K14, K6, K21, K23) yazıldı ve denetlendi (`kimya-senaryolari` dalı). Kimya öğretmeninin onayı bekleniyor; Word dosyaları
+`docs/senaryolar/` klasöründe.
 **Ondan sonra:** Biyoloji senaryoları (ders başına bir sohbet, `docs/PROJE.md` bölüm 12). Simülasyonların kodlanması öğretmen onayından sonradır.
 Teker teker; biri yayına girmeden ötekine başlanmaz.
 
@@ -87,9 +87,11 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
   - [x] `main` ile birleştirme
 - [ ] Kimya senaryoları: K4, K14, K6, K21, K23
   - [x] K4 senaryosu yazıldı
-  - [ ] K4'ün biçim ve düzeyine proje sahibinin onayı
-  - [ ] K14, K6, K21 ve K23 senaryoları
-  - [ ] Öğretmen için Word dosyaları ve kimya öğretmeninin onayı
+  - [x] K4'ün biçim ve düzeyine proje sahibinin onayı
+  - [x] K14, K6, K21 ve K23 senaryoları
+  - [x] Öğretmen için Word dosyaları
+  - [ ] Kimya öğretmeninin onayı
+  - [ ] Proje sahibinin onayıyla `main` ile birleştirme
 - [ ] Kalan simülasyonlar. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar
 
 ## Aşama 4: Büyüme

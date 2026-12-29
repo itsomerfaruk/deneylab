@@ -301,3 +301,18 @@ Proje sahibi ve fizik öğretmeni bitmiş simülasyonu 30 Aralık 2026'da onayla
 - **Senaryoda düzeltme bekleyen satır (bölüm 9, ekranda görünmez):** 5,0 büyüklüğü ve 0 km için yuvarlanmamış şiddet 6,0 yazıyor, bağıntı 5,9 veriyor. Sayılar,
   kaynağın "kırılan faya uzaklık" katsayılarıyla bulunmuş; metin "odağa uzaklık" diyor. İki katsayı takımı da aynı sekiz dereceyi verir.
 - **Şablona eklenenler (ikisi de isteğe bağlı):** sahnenin altında duran modüle özel uyarı (`uyari`), 4. adımda özetten sonra not kutusu (`aciklama.not`).
+
+## 21. K4, K14, K6, K21 ve K23 senaryolarında alınan kararlar (30 Aralık 2026)
+
+Beşi de taslaktır; K4'ün biçimini proje sahibi onayladı, kimya öğretmeninin onayı bekleniyor. Ayrıntı: `docs/senaryolar/k4.md`, `k14.md`, `k6.md`, `k21.md`, `k23.md`.
+
+- **Üç görünüm:** Beş simülasyonda da sahnede "Kapta", "Taneciklerde" ve "Denklemde" birlikte durur (K4'te tepkime olmadığı için "Simgede"). Ortak parça olarak
+  yapılacak; önce hangi kimya simülasyonu kodlanırsa onunla eklenir.
+- **Programlar:** 9, 10 ve 11. sınıf 2026, 12. sınıf 2018 programından. K4'te 9 ve 12. sınıfın görevleri ayrılıyor; şablon bugün bunu yapamıyor.
+- **K4:** Polarlık, gazla dolu iki metal levha arasında ölçülür. Suyun akışını yüklü çubukla bükme gösterisi kullanılmaz; bükülmenin nedeni molekül dipolü değil.
+- **K14:** Sıcaklıkla azalan katı örneği seryum(III) sülfat, aşırı doymuş çözelti örneği sodyum asetattır.
+- **K6:** Ekranda "kaynama sıcaklığı" ve kilopaskal kullanılır. Yer adı yok, yalnızca yükseklik var.
+- **K21:** Yalnızca HCl ve NaOH (program sınırı). Eş değerlik noktası ile indikatörün renk değiştirdiği an ayrılır; aralarında bir damla (0,05 mL) vardır.
+- **K23:** Tuz köprüsü denemesinde gerilim değil akım ölçülür. Ekranda "gerilim (voltaj)" denir. 12.1.1.1'in denkleştirme bölümü simülasyonda yok.
+- **Araştırma kaynağı bulunamayan yanılgılar** senaryoların 2. bölümünde açıkça yazılıdır.
+- **Word dosyaları** senaryolardan betikle üretildi; metinler aynıdır. Senaryo değişirse Word dosyası da yeniden üretilir.

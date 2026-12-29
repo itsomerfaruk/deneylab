@@ -873,7 +873,7 @@
       "yeniProgramKarsiligi": null,
       "puan": 22,
       "ilkSurumSirasi": 4,
-      "durum": "senaryo"
+      "durum": "onay-bekliyor"
     },
     {
       "id": "K5",
@@ -915,7 +915,7 @@
       "yeniProgramKarsiligi": null,
       "puan": 22,
       "ilkSurumSirasi": 2,
-      "durum": "planlandi"
+      "durum": "onay-bekliyor"
     },
     {
       "id": "K7",
@@ -1088,7 +1088,7 @@
       "yeniProgramKarsiligi": null,
       "puan": 20,
       "ilkSurumSirasi": 3,
-      "durum": "planlandi"
+      "durum": "onay-bekliyor"
     },
     {
       "id": "K15",
@@ -1242,7 +1242,7 @@
       "yeniProgramKarsiligi": null,
       "puan": 22,
       "ilkSurumSirasi": 1,
-      "durum": "planlandi"
+      "durum": "onay-bekliyor"
     },
     {
       "id": "K22",
@@ -1287,7 +1287,7 @@
       "yeniProgramKarsiligi": "12.1.1–12.1.5",
       "puan": 22,
       "ilkSurumSirasi": 5,
-      "durum": "planlandi"
+      "durum": "onay-bekliyor"
     },
     {
       "id": "K24",

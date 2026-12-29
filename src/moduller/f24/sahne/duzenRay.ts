@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { YAZI, firca, golge, tuval } from '@/sahne3b/dokular'
 import { golgeli, krom, kutu, mesh, plastik, silZ } from '@/sahne3b/parca'
 import type { Benzetim } from '../benzetim'
-import { hareketGerilimi, yol, type MiknatisId } from '../fizik'
+import { gerilimUcu, type MiknatisId } from '../fizik'
 import { BOBIN, bobinYap } from './bobin'
 import { miknatisCizgileri } from './cizgiler'
 import { takas } from './duzenKutu'
@@ -200,6 +200,11 @@ export function rayDuzeni(): Duzen {
       if (b.ikiMiknatis) n.push(...kose(5, 19, 0.5, 17, 21.4))
       return { n, egim: 0.7 }
     },
+    tutamak(b) {
+      hat.updateWorldMatrix(true, false)
+      const yer = (k: number) => new THREE.Vector3(BOBIN_X - YOL * (1 - k), EKSEN_Y, 0).applyMatrix4(hat.matrixWorld)
+      return { yer: yer(b.hareketEden === 'miknatis' ? b.konum : 0), dis: yer(0), ic: yer(1) }
+    },
     adlar(b) {
       const l: Record<string, THREE.Vector3> = { Voltmetre: new THREE.Vector3(0, VOLTMETRE.boy + 0.3, 0).applyMatrix4(volt.grup.matrixWorld) }
       if (!b.ikiMiknatis) return l
@@ -213,8 +218,7 @@ export function rayDuzeni(): Duzen {
 }
 /** Ekrandaki eğri: hareketin başından o ana kadar. Düşey eksen, seçilen bobin ve mıknatıs için sabittir; süreler karşılaştırılabilir. */
 function hareketIzi(b: Benzetim) {
-  const enCok = hareketGerilimi(b.sarim, b.miknatis, 0.5, yol(0.5).hiz / 0.1)
-  const tam = [0.5, 1, 2, 4].find((x) => x >= enCok) ?? 4
+  const tam = gerilimUcu(b.sarim, b.miknatis)
   const bas = b.iz[0]?.t ?? 0
   const uz = 0.8
   const adim = Math.max(1, Math.floor(b.iz.length / 220))

@@ -3,9 +3,10 @@ import { YAZI, golge, rastgele, tuval } from '@/sahne3b/dokular'
 import { yuva } from '@/sahne3b/baglanti'
 import { canliEkran, golgeli, krom, kutu, mesh, plastik, silZ } from '@/sahne3b/parca'
 import { SARIMLAR2, trafo } from '../fizik'
+import { amperYaz, gucYaz, voltYaz } from '../icerik'
 import { BOBIN, bobinYap } from './bobin'
 import { takas } from './duzenKutu'
-import { EKRAN_ZEMIN, LACIVERT, Tel, baski, kose, onYuva, sayi, silY, ucYap, yatir, yaziBaski, type Duzen } from './ortak'
+import { EKRAN_ZEMIN, LACIVERT, Tel, baski, kose, onYuva, silY, ucYap, yatir, yaziBaski, type Duzen } from './ortak'
 
 /** Demir çekirdek (cm): 3 × 3 cm kesit, bacakların arası bobinlere göre */
 const C = { x: 1.5, z: 9, kesit: 3.1, ara: 9.6, taban: 1.3, bacak: 7.5 }
@@ -163,9 +164,9 @@ function olcerYap(ad: string, renk: string) {
   let son = ''
   const yaz = (ibre: number, d: { volt: number | null; amper: number; guc: number | null } | null) => {
     const satir = [
-      ['V', d ? (d.volt === null ? '–' : sayi(d.volt, d.volt % 1 ? 1 : 0)) : '', 'Gerilim'],
-      ['A', d ? (d.amper === 0 ? '0' : sayi(d.amper, d.amper < 0.05 ? (d.amper < 0.02 ? 4 : 3) : 2)) : '', 'Akım'],
-      ['W', d ? (d.guc === null ? '–' : d.guc === 0 ? '0' : sayi(d.guc, d.guc < 0.1 ? 3 : 2)) : '', 'Güç'],
+      ['V', d ? voltYaz(d.volt).split(' ')[0] : '', 'Gerilim'],
+      ['A', d ? amperYaz(d.amper).split(' ')[0] : '', 'Akım'],
+      ['W', d ? gucYaz(d.guc).split(' ')[0] : '', 'Güç'],
     ]
     const a = `${ibre.toFixed(1)}|${satir.map((s) => s[1]).join()}`
     if (a === son) return

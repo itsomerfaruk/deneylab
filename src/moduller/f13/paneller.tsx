@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { ArrowLeftRight, BatteryFull, CircleCheck, Divide, Power, TriangleAlert } from 'lucide-react'
+import { Bos, Olcumler, Secim } from '@/bilesenler/deney'
 import { Grafik } from '@/bilesenler/Grafik'
 import { Button } from '@/bilesenler/ui/button'
 import { cn } from '@/kutuphane/cn'
@@ -10,84 +11,9 @@ import { GOREVLER, NOT, om, sayi } from './icerik'
 import { useLab } from './lab'
 import { DEVRELER, G1_DIRENC, G2_DIRENC, G2_VOLT, G5_BAG, PIL_ADI, esdeger, g2Bitti, olc, type F13Veri } from './veri'
 
-const Bos = () => <span className="text-slate-500" aria-label="henüz ölçülmedi">?</span>
 // Sayı ile birimi ayrı satırlara düşmez
 const amp = (x: number, basamak = 2) => `${sayi(x, basamak)}\u00A0A`
 const volt = (x: number) => `${sayi(x, 2)}\u00A0V`
-
-interface Satir {
-  id: string
-  ad: ReactNode
-  hucreler: ReactNode[]
-  vurgu?: boolean
-}
-/** Yer varsa tablo, dar alanda satır başına bir kart */
-function Olcumler({ baslik, basliklar, satirlar, kart = true }: { baslik: string; basliklar: ReactNode[]; satirlar: Satir[]; kart?: boolean }) {
-  return (
-    <div className="@container mt-4">
-      <div className={cn('overflow-x-auto rounded-lg border', kart && 'hidden @lg:block')} tabIndex={0} role="region" aria-label={baslik}>
-        <table className="w-full text-left text-sm tabular-nums sm:text-[0.95rem]">
-          <caption className="sr-only">{baslik}</caption>
-          <thead className="bg-muted text-xs sm:text-sm">
-            <tr>
-              {basliklar.map((b, i) => (
-                <th key={i} scope="col" className="px-1.5 py-2 align-bottom font-semibold first:pl-3 sm:px-2">{b}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody className="divide-y">
-            {satirlar.map((s) => (
-              <tr key={s.id} data-satir={s.id} className={cn(s.vurgu && 'bg-emerald-50')}>
-                <th scope="row" className="py-2 pr-1 pl-3 font-semibold">{s.ad}</th>
-                {s.hucreler.map((h, i) => <td key={i} className="px-1.5 py-2 sm:px-2">{h}</td>)}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      {kart && (
-        <ul className="space-y-2.5 @lg:hidden" aria-label={baslik}>
-          {satirlar.map((s) => (
-            <li key={s.id} data-satir={s.id} className={cn('rounded-lg border px-3.5 py-2.5', s.vurgu && 'border-emerald-600 bg-emerald-50')}>
-              <p className="font-semibold">{s.ad}</p>
-              <dl className="mt-1 text-[0.95rem] tabular-nums">
-                {s.hucreler.map((h, i) => (
-                  <div key={i} className="flex justify-between gap-4 py-0.5">
-                    <dt className="text-slate-700">{basliklar[i + 1]}</dt>
-                    <dd className="shrink-0 text-right font-semibold">{h}</dd>
-                  </div>
-                ))}
-              </dl>
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
-  )
-}
-
-function Secim<T extends string | number>({ ad, secenekler, deger, sec }: { ad: string; secenekler: { id: T; ad: ReactNode; alt?: string; kapali?: boolean }[]; deger: T | null; sec: (id: T) => void }) {
-  return (
-    <fieldset className="mt-4">
-      <legend className="mb-1.5 font-semibold">{ad}</legend>
-      <div className="flex flex-wrap gap-2">
-        {secenekler.map((s) => (
-          <button
-            key={s.id}
-            type="button"
-            disabled={s.kapali}
-            aria-pressed={s.id === deger}
-            onClick={() => sec(s.id)}
-            className="min-h-11 cursor-pointer rounded-lg border border-input bg-white px-3.5 py-1.5 text-left font-semibold transition-colors hover:border-primary hover:bg-primary-soft disabled:cursor-not-allowed disabled:border-border disabled:bg-muted disabled:text-muted-foreground aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-white"
-          >
-            {s.ad}
-            {s.alt && <span className="block text-sm font-normal">{s.alt}</span>}
-          </button>
-        ))}
-      </div>
-    </fieldset>
-  )
-}
 
 /** Kurulan devrenin karşılığı; değiştirilen düğmelerin hemen altında durur */
 function Uyari() {

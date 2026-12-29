@@ -58,6 +58,9 @@ export const akiArtisi = (k: number) => 6 * k * (1 - k)
 /** Mıknatıs verilen hızla (yol/s) giderken bobinin uçlarındaki anlık gerilim */
 export const hareketGerilimi = (sarim: number, m: MiknatisId, k: number, hiz: number) => sarim * MIKNATIS[m] * 1e-3 * akiArtisi(k) * hiz
 
+/** Seçilen bobin ve mıknatısın en kısa süredeki tepesini içine alan yuvarlak eksen ucu; süre değişince eksen değişmez */
+export const gerilimUcu = (sarim: number, m: MiknatisId) => [0.5, 1, 2, 4].find((x) => x >= hareketGerilimi(sarim, m, 0.5, yol(0.5).hiz / SURELER[0])) ?? 4
+
 /** Dönen çerçeve: derece, alana dik duruştan başlayarak dönülen açı. Gerilim, akının zamanla değişiminden gelir. */
 export function donen(derece: number, sarim: number, hiz: number) {
   const s = Math.sin(derece * RAD)

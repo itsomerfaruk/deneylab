@@ -3,16 +3,13 @@ import { FIS, KABLO_R, fisYap, fisYonu, silikon } from '@/sahne3b/baglanti'
 import { YAZI, golge, rastgele, tuval } from '@/sahne3b/dokular'
 import { canliEkran, golgeli, krom, kutu, mesh, plastik, silZ } from '@/sahne3b/parca'
 import type { Benzetim } from '../benzetim'
-import { yuvarla } from '../fizik'
+import { sayi } from '../icerik'
 
 export const DUVAR = -40
 /** Derslerdeki ortak lacivert plastik */
 export const LACIVERT = '#24406e'
 /** Mıknatıs kutuplarının renkleri; harfle birlikte kullanılır */
 export const KUTUP = { N: '#c4192b', S: '#1f55c4' } as const
-
-/** Ekrandaki sayı: virgüllü, eksi işareti tam boy */
-export const sayi = (x: number, basamak: number) => yuvarla(x, basamak).toFixed(basamak).replace('.', ',').replace('-', '−')
 
 /** Bir düzeneğin sahnedeki hâli */
 export interface Duzen {
@@ -22,6 +19,13 @@ export interface Duzen {
   kadraj: (b: Benzetim) => { n: THREE.Vector3[]; egim: number }
   /** Sahnenin üstünde yazan adlar ve yerleri */
   adlar: (b: Benzetim) => Record<string, THREE.Vector3>
+  /** Elle sürüklenen parça: şimdiki yeri ve yolun iki ucu */
+  tutamak?: (b: Benzetim) => Tutamak
+}
+export interface Tutamak {
+  yer: THREE.Vector3
+  dis: THREE.Vector3
+  ic: THREE.Vector3
 }
 export const kose = (x0: number, x1: number, y1: number, z0: number, z1: number, y0 = 0) => {
   const n: THREE.Vector3[] = []

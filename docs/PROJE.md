@@ -249,3 +249,19 @@ Fizik öğretmeni bitmiş simülasyonu 29 Aralık 2026'da onayladı (onay proje 
   hipotezden önce görünen soru (`hipotezMetni`), öğretmen görünümü. Ortak 3B oda ve dokular `src/sahne3b/` klasörüne taşındı.
 - **Öğretmen görünümü:** Simülasyon sayfasının altındaki "Bir görevi doğrudan aç" bağlantıları (adres eki `?gorev=3`) bütün adımları kilitsiz
   açar. Yanıtlar kaydedilmez, öğrencinin ilerlemesine dokunulmaz. Bütün simülasyonlarda çalışır.
+
+## 18. F24 kodlanırken alınan kararlar (29 Aralık 2026)
+
+Görünümü proje sahibi 29 Aralık 2026'da onayladı. Deneme ve öğretmenin son kontrolü bekleniyor.
+
+- **Hareket ve gerilim:** Mıknatısın yolu ve akı eğrisi `fizik.ts` içindedir; grafikteki eğrinin ortalamasının tablodaki değeri verdiği
+  testle denetlenir. Mıknatıs ve bobin cetvelli ray üzerinde kayar; 0,1 saniyelik hareket böylece inandırıcı olur.
+- **Sürükleme:** Elle sürüklerken ibre kıpırdar, tabloya değer girmez. Yol tamamlanınca hareket, seçilen sürede baştan yapılır ve o ölçülür.
+- **Karşılaştırma:** Yeni ölçüm, bir öncekiyle birlikte kendiliğinden işaretlenir; öğrenci tablodan başka iki satır da seçebilir.
+  Geçerli çift saklanır, Görev 3'ün geri bildirimleri o çiftin sayılarıyla yazılır.
+- **Görev 4:** Öğrenci işaretli konumu seçer, çerçeve yavaş çekimde oraya kadar döner ve görüntü durur; değerler o anındır. Gerçek hızda LED'ler ve
+  grafik durağandır, yanıp sönen görüntü yoktur.
+- **Metinler:** Senaryodan betikle çıkarıldı, `icerik.test.ts` her metni ve her tablo satırını senaryoyla karşılaştırır. Senaryoda olmayan kısa
+  düğme adları ve "Adil karşılaştırma" onayı (F5'ten) `paneller.tsx` içindedir.
+- **Ortak parçalara eklenenler:** görev tabloları ve düğmeleri (`src/bilesenler/deney.tsx`), zaman grafiği (`src/bilesenler/ZamanGrafigi.tsx`),
+  3B kablo fişi, masa ve kamera (`src/sahne3b/`), şablonda kalın yazı. Sonuncusu, F13'te "Ohm Yasası"nın yıldızlı görünmesini de düzeltir.

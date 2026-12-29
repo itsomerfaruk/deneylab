@@ -9,7 +9,7 @@ import type { Benzetim, Duzenek } from '../benzetim'
 import { alanDuzeni, uretecDuzeni } from './duzenKutu'
 import { rayDuzeni } from './duzenRay'
 import { trafoDuzeni } from './duzenTrafo'
-import { DUVAR, type Duzen } from './ortak'
+import { DUVAR, type Duzen, type Tutamak } from './ortak'
 
 export type Kalite = 0 | 1 | 2
 const KALITE = [
@@ -70,7 +70,7 @@ export interface SahneOzellik {
   uyandir: { current: () => void }
   etiket: string
   /** Her çizimde çağrılır; sahnenin üstündeki yazılar için */
-  kare?: (yansit: Yansit, adlar: Record<string, THREE.Vector3>) => void
+  kare?: (yansit: Yansit, adlar: Record<string, THREE.Vector3>, tutamak: Tutamak | null) => void
 }
 
 const azHareket = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -113,6 +113,8 @@ function Dongu({ benzetim: b, kalite, kaliteDus, sabit, kare }: SahneOzellik) {
     if (!s) return
     const hareketli = b.hareketli
     if (hareketli) b.ilerle(Math.min(dt, 0.1))
+    // Az hareket isteyen öğrencide çerçeve gerçek hızda dönmez, durağan görünür
+    if (b.donus === 'gercek' && azHareket()) b.aci = 0
     const d = s.duzen(b.duzenek)
     d.guncelle(b)
 
@@ -139,7 +141,7 @@ function Dongu({ benzetim: b, kalite, kaliteDus, sabit, kare }: SahneOzellik) {
       const uzak = -v.z
       v.applyMatrix4(c.projectionMatrix)
       return { sol: ((v.x + 1) / 2) * size.width, ust: ((1 - v.y) / 2) * size.height, cm: size.height / (2 * tv * uzak) }
-    }, b.yakin ? {} : d.adlar(b))
+    }, b.yakin ? {} : d.adlar(b), d.tutamak?.(b) ?? null)
     gl.render(scene, c)
 
     if (hareketli || p.distanceTo(hedef) > 0.03) {

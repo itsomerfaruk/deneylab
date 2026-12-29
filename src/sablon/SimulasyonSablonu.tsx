@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { ArrowLeft, ArrowRight, Check, CircleCheck, Info, Lock, MessageCircle, RotateCcw, ShieldAlert, TriangleAlert } from 'lucide-react'
 import { ADIMLAR } from '@/bilesenler/adimlar'
+import { Kalin } from '@/bilesenler/deney'
 import { Button } from '@/bilesenler/ui/button'
 import { RadioCard, RadioGroup } from '@/bilesenler/ui/radio-group'
 import { cn } from '@/kutuphane/cn'
@@ -80,7 +81,7 @@ function BildirimKutusu({ b, tur, ust }: { b: Bildirim; tur: keyof typeof TUR; u
       <div>
         {baslik && <p className="text-sm font-semibold">{baslik}</p>}
         <p className="font-display text-lg font-semibold">{b.baslik}</p>
-        <p className="mt-1">{b.metin}</p>
+        <p className="mt-1"><Kalin>{b.metin}</Kalin></p>
       </div>
     </div>
   )
@@ -153,11 +154,11 @@ function GorevKarti({ g, no, d, acik, simdi, ac, degistir, son, ileri, ozellik }
         {isaret}
         {ad}
       </h4>
-      <p className="mt-3">{g.metin}</p>
+      <p className="mt-3"><Kalin>{g.metin}</Kalin></p>
       {g.ipucu && !tamam && (
         <details className="mt-1">
           <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold text-primary">İpucu göster</summary>
-          <p className="text-slate-700">{g.ipucu}</p>
+          <p className="text-slate-700"><Kalin>{g.ipucu}</Kalin></p>
         </details>
       )}
       {hipotez && g.hipotezMetni && <p className="mt-3 text-lg font-semibold">{g.hipotezMetni}</p>}
@@ -267,7 +268,7 @@ function BildirimSabit({ b, tur }: { b: Bildirim; tur: 'dogru' | 'bilgi' }) {
       <t.Simge className="mt-0.5 size-6 shrink-0" aria-hidden />
       <div>
         <p className="font-display text-lg font-semibold">{b.baslik}</p>
-        <p className="mt-1">{b.metin}</p>
+        <p className="mt-1"><Kalin>{b.metin}</Kalin></p>
       </div>
     </div>
   )
@@ -434,7 +435,7 @@ export function SimulasyonSablonu({ modul: m, gorev }: { modul: Modul; gorev?: n
                 {m.aciklama.ozet.map((p) => (
                   <li key={p} className="flex gap-3 text-lg">
                     <Check className="mt-1 size-5 shrink-0 text-primary" aria-hidden />
-                    <span>{p}</span>
+                    <span><Kalin>{p}</Kalin></span>
                   </li>
                 ))}
               </ul>
@@ -443,7 +444,7 @@ export function SimulasyonSablonu({ modul: m, gorev }: { modul: Modul; gorev?: n
                   <summary className="flex min-h-12 cursor-pointer items-center font-semibold text-primary">Matematiksel modeli göster</summary>
                   <ul className="mb-3 space-y-2">
                     {m.aciklama.matematik.map((p) => (
-                      <li key={p}>{p}</li>
+                      <li key={p}><Kalin>{p}</Kalin></li>
                     ))}
                   </ul>
                 </details>

@@ -9,4 +9,5 @@ import type { Modul } from '@/sablon/tipler'
 export const moduller: Record<string, () => Promise<Modul>> = {
   F5: () => import('./f5').then((m) => m.modul),
   F13: () => import('./f13').then((m) => m.modul),
+  F24: () => import('./f24').then((m) => m.modul),
 }

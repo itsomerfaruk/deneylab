@@ -237,6 +237,8 @@ Fizik öğretmeni 29 Aralık 2026'da onayladı. Ayrıntı: `docs/senaryolar/f13.
 
 ## 17. F13 kodlanırken alınan kararlar (29 Aralık 2026)
 
+Fizik öğretmeni bitmiş simülasyonu 29 Aralık 2026'da onayladı (onay proje sahibince iletildi).
+
 - **Tek kaynak:** Sahnedeki kablolar ile hesaptaki devre aynı listeden çıkar (`devre.ts`). Hesap, eşdeğer direnç formülüyle değil,
   devredeki noktaların potansiyelleri çözülerek yapılır; yanlış bağlanan alet de gerçekteki gibi davranır.
 - **Kablo boyu:** Uzun kablolar gerçek boya yakındır. Yan yana duran iki parça kısa ara kabloyla bağlanır; 50 cm'lik kablo masayı karıştırıyordu.

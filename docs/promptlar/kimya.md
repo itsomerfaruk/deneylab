@@ -7,9 +7,7 @@ Ortak kurallar `docs/PROJE.md` bölüm 22'dedir.
 
 ```text
 DEPO: https://github.com/itsomerfaruk/deneylab
-Yazma izniyle ekle, ana daldan başla. CLAUDE.md'yi baştan sona oku ve okuma sırasını izle. docs/PROJE.md bölüm 5, 6, 12, 14, 21 ve 22'ye uy.
-
-ÖNCE: "kimya-senaryolari" dalı ana dalda değilse onu ana dalla birleştir; buna izin veriyorum.
+Yazma izniyle ekle, ana daldan başla. Önce "kimya-senaryolari" dalı ana dalda değilse onu ana dalla birleştir; buna izin veriyorum. Sonra CLAUDE.md'yi baştan sona oku ve okuma sırasını izle. docs/PROJE.md bölüm 5, 6, 12, 14, 21 ve 22'ye uy.
 
 GÖREV: "Titrasyon Ustası" (K21, 11. sınıf kimya) simülasyonunu yap. Senaryosu onaylı: docs/senaryolar/k21.md. Metinleri, sayıları ve görev koşullarını oradan aynen al.
 

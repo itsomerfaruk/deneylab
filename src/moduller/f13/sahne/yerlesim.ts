@@ -1,5 +1,6 @@
 /** Masadaki yerler (cm). x sağa, y yukarı, z öğrenciye doğru. Ölçüler gerçek aletlerin ölçüleridir (senaryo, bölüm 6). */
 import * as THREE from 'three'
+import { FIS, KABLO_R } from '@/sahne3b/baglanti'
 import { YUVA_SAYISI, kablolar, type Duzen, type Kurulum, type PilBag, type Uc } from '../devre'
 import type { DirencId } from '../fizik'
 
@@ -9,9 +10,6 @@ export const GUC = { x: -18.5, z: -5, en: 11, boy: 15.5, derinlik: 26, ucY: 2.5,
 export const METRE = { en: 9.1, boy: 18.3, kalin: 4.95, yatik: (37 * Math.PI) / 180, z: 0.4 }
 export const ALTLIK = { en: 6, derinlik: 4, boy: 1.1, uc: 2.38, ucY: 1.42 }
 export const PILLIK = { en: 9.6, derinlik: 2.9, uc: 4.1, ucY: 1.45 }
-/** Fişin üst üste takılabilen gövdesi */
-export const FIS = { boy: 1.75, r: 0.5, bilek: 1.25 }
-export const KABLO_R = 0.19
 
 type XZ = [number, number]
 const YUVA: Record<Duzen, XZ[]> = {

@@ -1,7 +1,8 @@
 import * as THREE from 'three'
 import { YAZI, golge, rastgele, tuval } from '@/sahne3b/dokular'
 import { DIRENCLER, type DirencId } from '../fizik'
-import { golgeli, krom, kutu, mesh, plastik } from './aletler'
+import { yuva } from '@/sahne3b/baglanti'
+import { golgeli, krom, kutu, mesh, plastik } from '@/sahne3b/parca'
 import { ALTLIK, PILLIK } from './yerlesim'
 
 const silX = (r: number, h: number, m: THREE.Material, x: number, y: number, z = 0, parca = 32) => {
@@ -9,17 +10,6 @@ const silX = (r: number, h: number, m: THREE.Material, x: number, y: number, z =
   o.rotation.z = Math.PI / 2
   return o
 }
-/** Altlıktaki 4 mm'lik kablo yuvası */
-function yuva(x: number, y: number, renk = '#11151b') {
-  const g = new THREE.Group()
-  g.add(mesh(new THREE.CylinderGeometry(0.56, 0.62, 0.34, 32), plastik(renk, 0.42, 0.5), x, y - 0.15, 0))
-  g.add(mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.36, 24), new THREE.MeshStandardMaterial({ color: '#050608', roughness: 0.9 }), x, y - 0.145, 0))
-  const t = mesh(new THREE.TorusGeometry(0.27, 0.05, 8, 26), krom(0.28, '#d8b566'), x, y + 0.03, 0)
-  t.rotation.x = Math.PI / 2
-  g.add(t)
-  return g
-}
-
 /** Beyaz taş direnç (5 W, 22 × 10 × 9 mm), iki ucunda kablo yuvası olan 6 × 4 cm'lik altlığında */
 export function direncYap(id: DirencId) {
   const g = new THREE.Group()

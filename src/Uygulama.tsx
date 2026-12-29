@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react'
 import { Route, Routes } from 'react-router'
 import { AltBilgi } from './bilesenler/AltBilgi'
 import { UstMenu } from './bilesenler/UstMenu'
@@ -8,6 +9,9 @@ import { SablonOnizleme } from './sayfalar/SablonOnizleme'
 import { SimulasyonListesi } from './sayfalar/SimulasyonListesi'
 import { SimulasyonSayfasi } from './sayfalar/SimulasyonSayfasi'
 import { SinifSayfasi } from './sayfalar/SinifSayfasi'
+
+/** Görünüm onayı bekleyen sahne. Yayın sürümüne girmez; onaydan sonra kaldırılır. */
+const F24Onizleme = import.meta.env.MODE === 'production' ? null : lazy(() => import('./moduller/f24/Onizleme'))
 
 export function Uygulama() {
   return (
@@ -31,6 +35,7 @@ export function Uygulama() {
           <Route path="/sinif/:sinif/:ders" element={<SimulasyonListesi />} />
           <Route path="/sinif/:sinif/:ders/:id" element={<SimulasyonSayfasi />} />
           <Route path="/sablon" element={<SablonOnizleme />} />
+          {F24Onizleme && <Route path="/onizleme/f24" element={<Suspense><F24Onizleme /></Suspense>} />}
           <Route path="*" element={<Bulunamadi />} />
         </Routes>
       </main>

@@ -25,7 +25,7 @@ const ADIM = 1 / 480
 /** İbrenin en uca vardığı gerilim. Kadran sayısızdır; küçük gerilimlerde de kıpırdasın diye karekök ölçeklidir. */
 const IBRE_TAM = 6
 /** Beklet: durgun mıknatısla ölçüm süresi (s) */
-const BEKLEME = 1
+const BEKLEME = 0.8
 
 /** Düzeneğin zaman içindeki hâli. Çizimden bağımsızdır; benzetim.test.ts ile denetlenir. */
 export class Benzetim {

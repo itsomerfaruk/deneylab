@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import { rastgele, tuval, YAZI } from '@/sahne3b/dokular'
+import { YAZI } from '@/sahne3b/dokular'
+import { sigdir } from '@/sahne3b/kadraj'
+import { masaMalzemesi } from '@/sahne3b/masa'
 import { cevreYap, odaYap } from '@/sahne3b/ortam'
 import type { Benzetim } from '../benzetim'
 import { YUVA_SAYISI, type Kurulum } from '../devre'
@@ -18,45 +20,6 @@ const KALITE = [
   { dpr: 2, golge: 4096 },
 ] as const
 const DIRENC_SIRA: DirencId[] = ['r10a', 'r10b', 'r20', 'r30']
-
-/** Kayın kaplama laboratuvar masası */
-function masaMalzemesi() {
-  const r = rastgele(41)
-  const d = tuval(2048, 1024, (c, w, h) => {
-    c.fillStyle = '#d3b48c'
-    c.fillRect(0, 0, w, h)
-    // Geniş, yumuşak ton farkları
-    for (let i = 0; i < 26; i++) {
-      const y = r() * h
-      const g = c.createLinearGradient(0, y - 70, 0, y + 70)
-      const k = r() > 0.5 ? '176,136,92' : '232,205,168'
-      g.addColorStop(0, `rgba(${k},0)`)
-      g.addColorStop(0.5, `rgba(${k},.28)`)
-      g.addColorStop(1, `rgba(${k},0)`)
-      c.fillStyle = g
-      c.fillRect(0, y - 70, w, 140)
-    }
-    // Damarlar ve kayına özgü kısa koyu çizgiler
-    for (let i = 0; i < 260; i++) {
-      const y = r() * h
-      c.strokeStyle = `rgba(140,98,58,${0.05 + r() * 0.12})`
-      c.lineWidth = 0.6 + r() * 1.6
-      c.beginPath()
-      c.moveTo(0, y)
-      const a = (r() - 0.5) * 22
-      c.bezierCurveTo(w * 0.3, y + a, w * 0.7, y - a, w, y)
-      c.stroke()
-    }
-    for (let i = 0; i < 5200; i++) {
-      c.fillStyle = `rgba(120,78,44,${0.12 + r() * 0.24})`
-      c.fillRect(r() * w, r() * h, 6 + r() * 20, 1.4)
-    }
-  })
-  d.wrapS = d.wrapT = THREE.RepeatWrapping
-  d.repeat.set(7, 5.6)
-  d.anisotropy = 16
-  return new THREE.MeshPhysicalMaterial({ map: d, roughness: 0.52, clearcoat: 0.28, clearcoatRoughness: 0.32, envMapIntensity: 0.72 })
-}
 
 function kur(gl: THREE.WebGLRenderer, scene: THREE.Scene, kalite: Kalite) {
   const cevre = cevreYap(gl)
@@ -169,25 +132,6 @@ function yerlestir(s: Sahne, b: Benzetim) {
       })
     }
   }
-}
-
-/**
- * Bütün noktaları kareye sığdıran kamera yeri: yönü verilir, uzaklığı ve kayması hesaplanır.
- * th, tv: yarı açıların tanjantı; alt: karenin altında yazı için boş kalan pay (0-1)
- */
-function sigdir(noktalar: THREE.Vector3[], q: THREE.Quaternion, th: number, tv: number, alt: number) {
-  const r = new THREE.Vector3(1, 0, 0).applyQuaternion(q)
-  const u = new THREE.Vector3(0, 1, 0).applyQuaternion(q)
-  const f = new THREE.Vector3(0, 0, -1).applyQuaternion(q)
-  const eksen = (a: THREE.Vector3, ustT: number, altT: number) => {
-    const ust = Math.max(...noktalar.map((p) => p.dot(a) - ustT * p.dot(f)))
-    const dip = Math.min(...noktalar.map((p) => p.dot(a) + altT * p.dot(f)))
-    return { der: (dip - ust) / (ustT + altT), kay: (c: number) => (ust + ustT * c + dip - altT * c) / 2 }
-  }
-  const h = eksen(r, th, th)
-  const d = eksen(u, tv, tv * (1 - 2 * alt))
-  const c = Math.min(h.der, d.der)
-  return new THREE.Vector3().addScaledVector(r, h.kay(c)).addScaledVector(u, d.kay(c)).addScaledVector(f, c)
 }
 
 function kadraj(b: Benzetim) {

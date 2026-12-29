@@ -1,12 +1,13 @@
 import * as THREE from 'three'
 import { YAZI, firca, golge, tuval } from '@/sahne3b/dokular'
-import { golgeli, krom, kutu, mesh, plastik, silZ } from '@/sahne3b/parca'
+import { golgeli, kose, krom, kutu, mesh, plastik, silZ } from '@/sahne3b/parca'
+import { Tel, ucYap } from '@/sahne3b/tel'
 import type { Benzetim } from '../benzetim'
 import { gerilimUcu, type MiknatisId } from '../fizik'
 import { BOBIN, bobinYap } from './bobin'
 import { miknatisCizgileri } from './cizgiler'
 import { takas } from './duzenKutu'
-import { KUTUP, Tel, VOLTMETRE, akrilik, kose, ucYap, voltmetreYap, yatir, type Duzen } from './ortak'
+import { KUTUP, VOLTMETRE, akrilik, voltmetreYap, yatir, type Duzen } from './ortak'
 
 /** Alüminyum ray boyunca kayan iki araba. Bobinin yeri ile mıknatısın dışarıdaki yeri arası (cm) */
 const YOL = 16

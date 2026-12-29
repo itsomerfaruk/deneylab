@@ -32,7 +32,7 @@ describe('ekrandaki tanecikler ampermetreyle aynı şeyi söyler', () => {
       b.ilerle(0.1)
       expect(b.elektronlar).toHaveLength(0)
     }
-    expect(b.fotonlar.length).toBeGreaterThan(5)
+    expect(b.fotonlar.length).toBeGreaterThan(3)
   })
   it('durdurma geriliminde elektronlar geri döner, hiçbiri ulaşmaz', () => {
     const b = kur('sezyum', 'morotesi1', 4, -durdurma('sezyum', 'morotesi1')!)
@@ -61,7 +61,7 @@ describe('düzenek', () => {
     b.oynat(false)
     expect(b.hareketli).toBe(false)
     b.degistir({ parlaklik: 4 })
-    expect(b.fotonlar.length).toBeGreaterThan(15)
+    expect(b.fotonlar.length).toBeGreaterThan(8)
     expect(b.elektronlar.length).toBeGreaterThan(5)
     b.isikSec('kirmizi')
     expect(b.elektronlar).toHaveLength(0)

@@ -1,37 +1,16 @@
 import * as THREE from 'three'
-import { FIS, KABLO_R, fisYap, fisYonu, silikon } from '@/sahne3b/baglanti'
 import { YAZI, golge, rastgele, tuval } from '@/sahne3b/dokular'
-import { canliEkran, golgeli, krom, kutu, mesh, plastik, silZ } from '@/sahne3b/parca'
+import { canliEkran, golgeli, kutu, mesh, onYuva, plastik, silZ, yaziBaski } from '@/sahne3b/parca'
+import type { Duzen as OrtakDuzen } from '@/sahne3b/SahneTuvali'
 import type { Benzetim } from '../benzetim'
 import { sayi } from '../icerik'
 
-export const DUVAR = -40
 /** Derslerdeki ortak lacivert plastik */
 export const LACIVERT = '#24406e'
 /** Mıknatıs kutuplarının renkleri; harfle birlikte kullanılır */
 export const KUTUP = { N: '#c4192b', S: '#1f55c4' } as const
 
-/** Bir düzeneğin sahnedeki hâli */
-export interface Duzen {
-  grup: THREE.Group
-  guncelle: (b: Benzetim) => void
-  /** Kareye sığması gereken noktalar ve kameranın eğimi (radyan) */
-  kadraj: (b: Benzetim) => { n: THREE.Vector3[]; egim: number }
-  /** Sahnenin üstünde yazan adlar ve yerleri */
-  adlar: (b: Benzetim) => Record<string, THREE.Vector3>
-  /** Elle sürüklenen parça: şimdiki yeri ve yolun iki ucu */
-  tutamak?: (b: Benzetim) => Tutamak
-}
-export interface Tutamak {
-  yer: THREE.Vector3
-  dis: THREE.Vector3
-  ic: THREE.Vector3
-}
-export const kose = (x0: number, x1: number, y1: number, z0: number, z1: number, y0 = 0) => {
-  const n: THREE.Vector3[] = []
-  for (const x of [x0, x1]) for (const y of [y0, y1]) for (const z of [z0, z1]) n.push(new THREE.Vector3(x, y, z))
-  return n
-}
+export type Duzen = OrtakDuzen<Benzetim>
 
 /** Yuvarlak köşeli dikdörtgenin çevresi: nokta ve dışa bakan yön */
 function cevre(w: number, h: number, r: number, parca = 10) {
@@ -137,96 +116,9 @@ export function halkaLevha(w: number, h: number, r: number, bw: number, bh: numb
   const g = new THREE.ExtrudeGeometry(s, { depth: kalin - 2 * pah, bevelEnabled: true, bevelSize: pah, bevelThickness: pah, bevelSegments: 2, curveSegments: 8 })
   return g.translate(0, 0, -kalin / 2 + pah)
 }
-export const silY = (r: number, h: number, m: THREE.Material, x = 0, y = 0, z = 0, r2 = r, parca = 40) => mesh(new THREE.CylinderGeometry(r2, r, h, parca), m, x, y, z)
-/** Kısa yazı veya işaret basılı saydam levha */
-export function baski(w: number, h: number, ciz: (c: CanvasRenderingContext2D, W: number, H: number) => void, px = 90) {
-  return new THREE.Mesh(
-    new THREE.PlaneGeometry(w, h),
-    new THREE.MeshStandardMaterial({ transparent: true, depthWrite: false, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2, map: tuval(Math.round(w * px), Math.round(h * px), (c, W, H) => {
-      c.textAlign = 'center'
-      c.textBaseline = 'middle'
-      ciz(c, W, H)
-    }) }),
-  )
-}
-export const yaziBaski = (yazi: string, w: number, h: number, renk = '#ffffff', kalinlik = 800, oran = 0.78) =>
-  baski(w, h, (c, W, H) => {
-    let p = H * oran
-    c.font = `${kalinlik} ${p}px ${YAZI}`
-    const en = c.measureText(yazi).width
-    if (en > W * 0.96) p *= (W * 0.96) / en
-    c.font = `${kalinlik} ${p}px ${YAZI}`
-    c.fillStyle = renk
-    c.fillText(yazi, W / 2, H / 2 + p * 0.05)
-  })
 /** Saydam akrilik */
 export const akrilik = (renk = '#dcebff', mat = 0.34) =>
   new THREE.MeshPhysicalMaterial({ color: renk, transparent: true, opacity: mat, roughness: 0.08, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.6, depthWrite: false, side: THREE.DoubleSide })
-
-/** Bağlantı ucu: yeri, fişin takıldığı yön ve kablonun çıktığı yön (dünya koordinatı) */
-export interface Uc {
-  p: THREE.Vector3
-  n: THREE.Vector3
-  e: THREE.Vector3
-}
-/** Grubun içindeki bir ucu dünya koordinatına çevirir */
-export function ucYap(o: THREE.Object3D, p: [number, number, number], n: [number, number, number], e: [number, number, number]): Uc {
-  o.updateWorldMatrix(true, false)
-  const y = (v: [number, number, number]) => new THREE.Vector3(...v).transformDirection(o.matrixWorld)
-  return { p: new THREE.Vector3(...p).applyMatrix4(o.matrixWorld), n: y(n), e: y(e) }
-}
-const ORNEK = 56
-const fisOrta = (u: Uc, t: number) => u.p.clone().addScaledVector(u.n, FIS.boy * 0.52).addScaledVector(u.e, t)
-/** İki uç arasındaki kablo: fişlerden çıkar, masaya iner, ara noktalardan geçer */
-export class Tel {
-  grup = new THREE.Group()
-  private boru: THREE.Mesh
-  private fis: THREE.Group[]
-  private son = ''
-  constructor(renk: 'kirmizi' | 'siyah') {
-    const r = renk === 'kirmizi' ? '#cf1526' : '#1a1d22'
-    this.boru = new THREE.Mesh(new THREE.BufferGeometry(), silikon(r))
-    const m = plastik(r, 0.4, 0.45)
-    this.fis = [fisYap(m), fisYap(m)]
-    this.grup.add(this.boru, ...this.fis)
-    golgeli(this.grup)
-  }
-  /** yer: kablonun masadan yüksekliği; üst üste gelen kablolarda biraz artırılır */
-  bagla(a: Uc, b: Uc, ara: [number, number][], yer = KABLO_R + 0.03) {
-    const im = [a.p, b.p, a.e, b.e].map((v) => v.toArray().map((x) => x.toFixed(2))).join() + ara.join()
-    if (im === this.son) return
-    this.son = im
-    const in_ = (u: Uc) => {
-      const c = fisOrta(u, FIS.bilek + 0.8)
-      const yatay = new THREE.Vector3(u.e.x + u.n.x * 0.5, 0, u.e.z + u.n.z * 0.5)
-      if (yatay.lengthSq() > 0.01) yatay.normalize()
-      return [c, new THREE.Vector3(c.x + yatay.x * (0.8 + c.y * 0.3), yer, c.z + yatay.z * (0.8 + c.y * 0.3))]
-    }
-    const n = [fisOrta(a, 0.3), fisOrta(a, FIS.bilek), ...in_(a), ...ara.map(([x, z]) => new THREE.Vector3(x, yer, z)), ...in_(b).reverse(), fisOrta(b, FIS.bilek), fisOrta(b, 0.3)]
-    const egri = new THREE.CatmullRomCurve3(n, false, 'centripetal')
-    egri.arcLengthDivisions = 200
-    const s = egri.getSpacedPoints(ORNEK)
-    // Keskin dönüşler yumuşar; bükülmeye direnen gerçek kablo gibi
-    for (let t = 0; t < 46; t++)
-      for (let i = 3; i < s.length - 3; i++) {
-        const [o, p, q] = [s[i - 1], s[i], s[i + 1]]
-        p.set(p.x + ((o.x + q.x) / 2 - p.x) * 0.6, Math.max(yer, p.y + ((o.y + q.y) / 2 - p.y) * 0.6 - 0.012), p.z + ((o.z + q.z) / 2 - p.z) * 0.6)
-      }
-    this.boru.geometry.dispose()
-    this.boru.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(s), 100, KABLO_R, 10)
-    ;[a, b].forEach((u, i) => {
-      this.fis[i].position.copy(u.p)
-      this.fis[i].quaternion.copy(fisYonu(u))
-    })
-  }
-}
-/** Ön yüzdeki 4 mm'lik yuva; ekseni z */
-export function onYuva(x: number, y: number, z: number, renk: string) {
-  const g = new THREE.Group()
-  g.add(silZ(0.66, 0.34, plastik(renk, 0.4, 0.5), x, y, z + 0.1, 0.6), silZ(0.3, 0.36, new THREE.MeshStandardMaterial({ color: '#050608', roughness: 0.9 }), x, y, z + 0.11))
-  g.add(mesh(new THREE.TorusGeometry(0.31, 0.055, 8, 26), krom(0.3, '#d8b566'), x, y, z + 0.28))
-  return g
-}
 
 /** Eğik duran bir alet: yerel y yüz boyunca yukarı, z yüzden dışarı; başlangıç alt kenarın ortası */
 export function yatir(g: THREE.Object3D, x: number, z: number, kalin: number, egim: number) {

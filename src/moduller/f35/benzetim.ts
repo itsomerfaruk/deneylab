@@ -8,8 +8,8 @@ export const YOL = { foton: 14, elektron: 5.6 }
 export const GECIS = 1.1
 export const BEKLEME = 3
 /** Modelde parlaklık 1 iken saniyede gönderilen foton. Eşik aşılıyorsa her iki fotondan biri elektron söker. */
-export const FOTON_SANIYE = 3
-const FOTON_HIZ = 8
+export const FOTON_SANIYE = 1.8
+const FOTON_HIZ = 10
 /** 1 eV'luk elektronun ekrandaki hızı (cm/s) */
 const ELEKTRON_HIZ = 3.6
 /** Çok yavaş elektronlar ekranda takılı kalmasın diye en küçük enerji (eV) */
@@ -119,7 +119,7 @@ export class Benzetim implements Ayar {
   /** Animasyon durdurulmuşken ayar değişirse, görüntü yeni ayarın yerleşmiş hâline geçer */
   private tazele() {
     if (this.oynuyor || this.gecis < 1 || this.fotonlar.length + this.elektronlar.length) return
-    this.akit(9)
+    this.akit(12)
   }
   private akit(sure: number) {
     const n = Math.max(1, Math.round(sure / ADIM))

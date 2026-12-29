@@ -1,12 +1,13 @@
 import * as THREE from 'three'
 import { golge } from '@/sahne3b/dokular'
-import { golgeli, krom, kutu, plastik } from '@/sahne3b/parca'
+import { golgeli, kose, krom, kutu, plastik } from '@/sahne3b/parca'
+import { Tel, ucYap } from '@/sahne3b/tel'
 import type { Benzetim } from '../benzetim'
 import { ALANLAR, YUZEYLER, donen, tepe, type Alan, type Yuzey } from '../fizik'
 import { kutuCizgileri } from './cizgiler'
 import { K, UC_YERI, aciKadraniYap, cerceveYap, govdeYap, kolektorYap, levhaYap, levhalarYap } from './kutu'
 import { KART, ledKartiYap } from './ledKarti'
-import { Tel, VOLTMETRE, kose, ucYap, voltmetreYap, yatir, type Duzen } from './ortak'
+import { VOLTMETRE, voltmetreYap, yatir, type Duzen } from './ortak'
 
 /** Eski parça yukarı kalkar, yenisi iner. t: 0-1 */
 export class Takas<T extends string | number> {

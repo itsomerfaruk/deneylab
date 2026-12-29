@@ -1,46 +1,18 @@
-import { lazy, Suspense, useCallback, useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
-import { CircuitBoard, Magnet, Settings2, TriangleAlert, ZoomIn } from 'lucide-react'
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type PointerEvent } from 'react'
+import { CircuitBoard, Magnet, TriangleAlert, ZoomIn } from 'lucide-react'
 import type * as THREE from 'three'
-import { cn } from '@/kutuphane/cn'
+import { Gosterge, KaliteSecimi, SahneDugmesi } from '@/bilesenler/sahne'
+import { adlariYaz } from '@/sahne3b/adlar'
+import { ilkKalite, webglVar, type Kalite } from '@/sahne3b/cihaz'
+import type { Tutamak, Yansit } from '@/sahne3b/SahneTuvali'
 import type { SahneProps } from '@/sablon/tipler'
 import type { Benzetim } from './benzetim'
 import { tepe } from './fizik'
 import { NOT, akiYaz, sayi, voltYaz, yonlu } from './icerik'
 import { useLab } from './lab'
-import type { Kalite, Yansit } from './sahne/Sahne3B'
-import type { Tutamak } from './sahne/ortak'
 import { Sema, tarif } from './Sema'
 
 const Sahne3B = lazy(() => import('./sahne/Sahne3B'))
-
-function webglVar() {
-  try {
-    return !!document.createElement('canvas').getContext('webgl2')
-  } catch {
-    return false
-  }
-}
-function ilkKalite(): Kalite {
-  const telefon = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 700
-  return telefon || (navigator.hardwareConcurrency ?? 8) <= 4 ? 1 : 2
-}
-
-const Gosterge = ({ ad, children }: { ad: string; children: ReactNode }) => (
-  <div className="rounded-lg bg-muted px-2.5 py-1 sm:px-3">
-    <dt className="text-xs text-slate-700 sm:text-sm">{ad}</dt>
-    <dd className="font-display text-lg leading-tight font-semibold whitespace-nowrap tabular-nums sm:text-xl">{children}</dd>
-  </div>
-)
-const Ac = ({ basili, tikla, ad, className, children }: { basili: boolean; tikla: () => void; ad: ReactNode; className?: string; children: ReactNode }) => (
-  <button
-    type="button"
-    aria-pressed={basili}
-    onClick={tikla}
-    className={cn('inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border border-input bg-white px-2.5 text-sm font-semibold hover:border-primary hover:bg-primary-soft aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-white sm:px-3.5 sm:text-base [&_svg]:size-5', className)}
-  >
-    {children} {ad}
-  </button>
-)
 
 const mWb = (x: number) => (akiYaz(x) === '0' ? '0 mWb' : `${akiYaz(x)} mWb`)
 
@@ -70,18 +42,7 @@ function useKatman(b: Benzetim, yap: (is: (b: Benzetim) => void) => void) {
   const tut = useRef<{ x: number; y: number; k: number } | null>(null)
   const tazele = useCallback((f: Yansit, l: Record<string, THREE.Vector3>, t: Tutamak | null) => {
     const k = adlar.current
-    if (k) {
-      const l2 = Object.entries(l)
-      while (k.children.length < l2.length) k.appendChild(Object.assign(document.createElement('span'), { className: 'absolute top-0 left-0 rounded bg-slate-950/85 px-1.5 py-0.5 text-[0.6875rem] font-semibold whitespace-nowrap text-white sm:px-2 sm:text-sm' }))
-      ;[...k.children].forEach((e, i) => {
-        const s = e as HTMLElement
-        s.hidden = !l2[i]
-        if (!l2[i]) return
-        const p = f(l2[i][1])
-        s.textContent = l2[i][0]
-        s.style.transform = `translate(${p.sol}px, ${p.ust}px) translate(-50%, -100%)`
-      })
-    }
+    if (k) adlariYaz(k, f, l)
     const h = el.current
     if (!h) return
     h.hidden = !t || (!b.suruklenebilir && !tut.current)
@@ -183,9 +144,9 @@ export function LabSahne(_: SahneProps) {
         </dl>
         {hazir && (
           <div className="flex gap-1.5 sm:ml-auto sm:gap-2">
-            <Ac ad="Şema" className="lg:hidden" basili={semaAcik} tikla={() => setSemaAcik((x) => !x)}><CircuitBoard aria-hidden /></Ac>
-            <Ac ad={<span>Yakın<span className="max-sm:hidden">dan bak</span></span>} basili={b.yakin} tikla={() => yap((x) => (x.yakin = !x.yakin))}><ZoomIn aria-hidden /></Ac>
-            {b.duzenek !== 'trafo' && <Ac ad={<><span className="max-sm:hidden">Alan çizgileri</span><span className="sm:hidden">Çizgiler</span></>} basili={b.cizgiler} tikla={() => yap((x) => (x.cizgiler = !x.cizgiler))}><Magnet aria-hidden /></Ac>}
+            <SahneDugmesi ad="Şema" className="lg:hidden" basili={semaAcik} tikla={() => setSemaAcik((x) => !x)}><CircuitBoard aria-hidden /></SahneDugmesi>
+            <SahneDugmesi ad={<span>Yakın<span className="max-sm:hidden">dan bak</span></span>} basili={b.yakin} tikla={() => yap((x) => (x.yakin = !x.yakin))}><ZoomIn aria-hidden /></SahneDugmesi>
+            {b.duzenek !== 'trafo' && <SahneDugmesi ad={<><span className="max-sm:hidden">Alan çizgileri</span><span className="sm:hidden">Çizgiler</span></>} basili={b.cizgiler} tikla={() => yap((x) => (x.cizgiler = !x.cizgiler))}><Magnet aria-hidden /></SahneDugmesi>}
           </div>
         )}
       </div>
@@ -197,26 +158,7 @@ export function LabSahne(_: SahneProps) {
           <figcaption className="px-3 pb-2 text-sm text-slate-700">Şema. {NOT.model}.</figcaption>
         </figure>
       )}
-      <details className="mt-1 hidden text-slate-700 lg:block">
-        <summary className="inline-flex min-h-11 cursor-pointer items-center gap-2 px-1 text-sm font-semibold">
-          <Settings2 className="size-4" aria-hidden /> Görüntü kalitesi: {otomatik ? 'otomatik' : ['düşük', 'orta', 'yüksek'][kalite]}
-        </summary>
-        <div className="flex flex-wrap gap-2 pb-2" role="group" aria-label="Görüntü kalitesi">
-          {(['Otomatik', 'Düşük', 'Orta', 'Yüksek'] as const).map((ad, i) => (
-            <Ac
-              key={ad}
-              ad={ad}
-              basili={i === 0 ? otomatik : !otomatik && kalite === i - 1}
-              tikla={() => {
-                setOtomatik(i === 0)
-                setKalite(i === 0 ? ilkKalite() : ((i - 1) as Kalite))
-              }}
-            >
-              {null}
-            </Ac>
-          ))}
-        </div>
-      </details>
+      <KaliteSecimi kalite={kalite} otomatik={otomatik} sec={(k, o) => { setOtomatik(o); setKalite(k) }} />
     </div>
   )
 }

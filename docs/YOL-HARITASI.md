@@ -65,7 +65,13 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
   - [x] Proje sahibinin onayı (29 Aralık 2026)
   - [x] Fizik öğretmeninin son kontrolü (onay, proje sahibince iletildi)
   - [x] `main` ile birleştirme
-- [ ] Işık Elektron Söker mi? (F35)
+- [ ] Işık Elektron Söker mi? (F35), `f35` dalında
+  - [x] Hesaplar ve testleri (`src/moduller/f35/fizik.ts`, `benzetim.ts`)
+  - [x] 3B sahne: fotosel, ışık kaynağı, gerilim kaynağı, nanoampermetre, voltmetre (`src/moduller/f35/sahne/`)
+  - [ ] Proje sahibinin görünüm onayı (geçici sayfa: `src/sayfalar/F35Deneme.tsx`, onaydan sonra silinir)
+  - [ ] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
+  - [ ] Proje sahibinin onayı
+  - [ ] Fizik öğretmeninin son kontrolü
 - [ ] Deprem ve Rezonans (F16)
 - [ ] Kalan simülasyonlar. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar
 

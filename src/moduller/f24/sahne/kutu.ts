@@ -1,9 +1,9 @@
 import * as THREE from 'three'
 import { YAZI, firca, golge, rastgele, tuval } from '@/sahne3b/dokular'
-import { krom, kutu, mesh, plastik, silZ } from '@/sahne3b/parca'
+import { baski, krom, kutu, mesh, plastik, silY, silZ, yaziBaski } from '@/sahne3b/parca'
 import { yuva } from '@/sahne3b/baglanti'
 import type { Alan, Yuzey } from '../fizik'
-import { KUTUP, akrilik, bakirTel, baski, halkaLevha, sarimGeo, silY, yaziBaski } from './ortak'
+import { KUTUP, akrilik, bakirTel, halkaLevha, sarimGeo } from './ortak'
 
 /** Alan kutusunun ölçüleri (cm). x: alan yönü, y: yukarı, z: çerçevenin dönme ekseni. Karşılıklı levhaların arası 12 cm. */
 export const K = { aralik: 12, levha: 12, kalin: 1.6, demir: 1.8, taban: 1.4, eksen: 9.6 }

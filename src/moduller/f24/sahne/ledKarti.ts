@@ -1,8 +1,8 @@
 import * as THREE from 'three'
 import { YAZI, golge, tuval } from '@/sahne3b/dokular'
 import { yuva } from '@/sahne3b/baglanti'
-import { golgeli, krom, kutu, mesh, plastik } from '@/sahne3b/parca'
-import { LACIVERT, baski, silY } from './ortak'
+import { baski, golgeli, krom, kutu, mesh, plastik, silY } from '@/sahne3b/parca'
+import { LACIVERT } from './ortak'
 
 export const KART = { en: 15, derinlik: 8.4, boy: 1.3, ucX: -6.1, ucZ: 2.1 }
 

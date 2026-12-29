@@ -1,8 +1,8 @@
 import * as THREE from 'three'
 import { YAZI } from '@/sahne3b/dokular'
 import { yuva } from '@/sahne3b/baglanti'
-import { kutu, plastik } from '@/sahne3b/parca'
-import { LACIVERT, baski, bakirTel, halkaLevha, sarimGeo } from './ortak'
+import { baski, kutu, plastik } from '@/sahne3b/parca'
+import { LACIVERT, bakirTel, halkaLevha, sarimGeo } from './ortak'
 
 /** Bobin 12 × 9 × 7 cm: ekseni x yönünde 7 cm, sargı kesiti 9 × 9 cm, üstünde 3 cm'lik uç bloğu (y yönünde) */
 export const BOBIN = { uzun: 7, en: 9, delik: 3.4, blok: 3, ucX: 2.1, ucY: 7.72 }

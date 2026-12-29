@@ -1,12 +1,13 @@
 import * as THREE from 'three'
 import { YAZI, golge, rastgele, tuval } from '@/sahne3b/dokular'
 import { yuva } from '@/sahne3b/baglanti'
-import { canliEkran, golgeli, krom, kutu, mesh, plastik, silZ } from '@/sahne3b/parca'
+import { baski, canliEkran, golgeli, kose, krom, kutu, mesh, onYuva, plastik, silY, silZ, yaziBaski } from '@/sahne3b/parca'
+import { Tel, ucYap } from '@/sahne3b/tel'
 import { SARIMLAR2, trafo } from '../fizik'
 import { amperYaz, gucYaz, voltYaz } from '../icerik'
 import { BOBIN, bobinYap } from './bobin'
 import { takas } from './duzenKutu'
-import { EKRAN_ZEMIN, LACIVERT, Tel, baski, kose, onYuva, silY, ucYap, yatir, yaziBaski, type Duzen } from './ortak'
+import { EKRAN_ZEMIN, LACIVERT, yatir, type Duzen } from './ortak'
 
 /** Demir çekirdek (cm): 3 × 3 cm kesit, bacakların arası bobinlere göre */
 const C = { x: 1.5, z: 9, kesit: 3.1, ara: 9.6, taban: 1.3, bacak: 7.5 }

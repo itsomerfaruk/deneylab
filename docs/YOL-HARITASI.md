@@ -3,7 +3,8 @@
 Son güncelleme: 29 Aralık 2026
 
 **Şu an:** Aşama 1 proje sahibince onaylandı (29 Aralık 2026) ve `main` dalında. Yayın adresinin açılması bekleniyor.
-**Sıradaki iş:** Aşama 2'nin ilk adımı: "Yüzer mi, Batar mı?" (F5) öğrenme senaryosu.
+**Sıradaki iş:** "Yüzer mi, Batar mı?" (F5) senaryosu yazıldı (`docs/senaryolar/f5.md`, `f5` dalı). Fizik öğretmeninin
+onayı bekleniyor; onaydan önce simülasyon kodlanmaz.
 
 ## Aşama 0: Planlama
 
@@ -30,7 +31,7 @@ Bu aşamada simülasyonun kendisi kodlanmaz.
 
 Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
 
-- [ ] Öğrenme senaryosu: görevler, tahmin soruları, değişkenler, geri bildirimler
+- [x] Öğrenme senaryosu: görevler, tahmin soruları, değişkenler, geri bildirimler
 - [ ] Fizik öğretmeninin senaryo onayı
 - [ ] Fizik hesapları ve testleri
 - [ ] Gerçekçi 3B sahne: su, cam kap, cisimler, dinamometre, taşan sıvı

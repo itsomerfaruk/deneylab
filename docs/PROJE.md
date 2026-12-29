@@ -163,3 +163,16 @@ yenilenir.
   ekranda görünür olmalıdır.
 - **Cam ve su:** Yüzey yönleri ters olursa kenarlar kararır. Cam ile su arasındaki yüzeyde kırılma indislerinin oranı kullanılır.
 - **Deneme bağlantısı:** `npm run build:deneme` çıktısı, proje sahibinin aynı özel bağlantısında güncellenir.
+
+## 13. F5 senaryosunda alınan kararlar (29 Aralık 2026)
+
+Fizik öğretmeninin onayını bekler. Ayrıntı: `docs/senaryolar/f5.md`.
+
+- **Kap:** 1000 mL uzun biçim beher (9,5 × 18 cm), 900 mL düzeyinde taşma borusu. Derinlik deneyi için kısa beher yetmiyor.
+- **Cisimler:** Kütle veya hacim sırası sonucu ele vermeyecek biçimde seçildi. Tahminde aynı malzemeden iki kapalı kutu var.
+- **Hesap düzeyi:** Program orantısal ilişkiyle sınırlı. Bağıntı sözle verilir, isteyen öğrenci matematiksel modeli açar.
+- **Seçime anında karşılık:** 1. ve 2. adımda sonuç söylenmez; doğru veya yanlış bilgisi 4. adımda, deneyin sayılarıyla verilir.
+- **Şablona eklenecekler (Bölüm B):** soru yanıtına geri bildirim, birden fazla tahmin ve aktarma sorusu, görev sonunda sonuç
+  sorusu, isteğe bağlı matematiksel model. Beş adım değişmez.
+- **`siradaki` simülasyon:** Karşılama sayfası artık "planlandı" ile "yayında" arasındaki ilk kaydı gösterir; durum ilerleyince
+  kart kaybolmaz.

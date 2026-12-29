@@ -66,8 +66,8 @@ export function ilkSurum(ders: Ders): Simulasyon[] {
     .sort((a, b) => a.ilkSurumSirasi! - b.ilkSurumSirasi!)
 }
 
-/** Geliştirme sırası gelen simülasyon (durum: "siradaki"). */
-export const siradaki = simulasyonlar.find((s) => s.durum === 'siradaki')
+/** Üzerinde çalışılan simülasyon: planlama bitmiş, yayın başlamamış ilk kayıt. */
+export const siradaki = simulasyonlar.find((s) => s.durum !== 'planlandi' && !yayinda(s))
 
 export const yol = (s: Simulasyon, sinif: Sinif = s.siniflar[0]) =>
   `/sinif/${sinif}/${s.ders}/${s.id.toLowerCase()}`

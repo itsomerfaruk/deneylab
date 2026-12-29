@@ -207,12 +207,26 @@ Fizik öğretmeni 29 Aralık 2026'da onayladı; F5 yayında. Ayrıntı: `docs/se
   simülasyonlar aynı anda denenir; yalnızca değişen simülasyon, ortak kod değiştiyse hepsi denenir.
 - **Öğrencinin sırayı bozması beklenir.** Düzenek kendini yeniden hazırlar; tabloya yanlış ölçüm girmez.
 
-## 15. F13 senaryosunda alınan kararlar (29 Aralık 2026, taslak)
+## 15. F13 senaryosunda alınan kararlar (29 Aralık 2026)
 
-Proje sahibinin ve fizik öğretmeninin onayını bekliyor. Ayrıntı: `docs/senaryolar/f13.md`.
+Fizik öğretmeni 29 Aralık 2026'da onayladı. Ayrıntı: `docs/senaryolar/f13.md`.
 
 - **Ampul yerine direnç:** Ampulün direnci ısındıkça değişir, Ohm Yasası'nı bulduran deneyi bozar. Program da direnç kullanıyor.
 - **Üreteç:** Görev 1-4'te ayarlı güç kaynağı (en çok 6 V), Görev 5'te özdeş AA piller. İç direnç ve elektromotor kuvvet yok (program sınırı).
 - **Terim:** "Potansiyel fark (gerilim)" ile başlanır, "potansiyel fark" ile sürdürülür.
 - **Serbest kablolama yok:** Öğrenci parçanın yerini seçer, kablo kendiliğinden bağlanır; telefonda da kurulabilsin diye.
-- **Şablonda eksik:** ortak grafik parçası, devre şeması, hipotez sorusunun kökünün ölçümden önce görünmesi.
+- **Süre:** İlk öğretimde üç ders saati önerilir; 40 dakikalık akış tekrar dersi içindir.
+- **Şablonda eksik:** ortak grafik parçası, devre şeması, hipotez sorusunun kökünün ölçümden önce görünmesi, öğretmenin istediği
+  görevi doğrudan açabileceği bir yol.
+
+## 16. F24, F35 ve F16 senaryolarında alınan kararlar (29 Aralık 2026, taslak)
+
+Üçü de fizik öğretmeninin onayını bekliyor. Ayrıntı: `docs/senaryolar/f24.md`, `f35.md`, `f16.md`.
+
+- **Ders saati:** Önerilen akış F24 için dört, F35 için üç, F16 için iki ders; her birinde 40 dakikalık tekrar dersi de var.
+- **F24:** Ekranda "indüksiyon gerilimi" denir; elektromotor kuvvet, Faraday ve Lenz adları geçmez (program sınırı). Çerçevenin duruşu,
+  dönen çerçeve için Görev 1'e bizim eklememizdir.
+- **F35:** 12. sınıf önceki programı izlediği için kazanımlar 2018 programındandır. "Parlaklık", saniyede gelen foton sayısı olarak tanımlanır.
+- **F16:** Yıkım, ses ve gerçek deprem görüntüsü yok; harita kurgu, kamera sallanmaz. Büyüklük 5,0 ve 6,0 ile sınırlı. Şiddetler
+  yayımlanmış bir bağıntıyla hesaplandı. Ekranda formül yok.
+- **Şablonda eksik:** zamana bağlı grafik (F24), birden fazla doğru çizen grafik ve sayı kutusu (F35), modüle özel uyarı cümlesi (F16).

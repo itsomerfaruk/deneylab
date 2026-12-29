@@ -43,7 +43,7 @@ En yüksek puanlılardan “Dalgadan Işığa” (No 31) listede yok, çünkü k
 | 10 | Grafiği Sür | 10.1.1, 10.1.2, 10.1.3 | 1–7 | Arabayı sürerek verilen grafiği tutturmaya çalışır; konum, hız ve ivme grafikleri aynı anda çizilir | “Konum-zaman grafiği, gidilen yolun resmidir.” | 20 |
 | 11 | Hız Treni | 10.2.1, 10.2.2, 10.2.4 | 8–11, 14–15 | Motorun yaptığı işi ve gücünü ölçer, treni bırakıp enerji dönüşümünü izler | “Sürtünme yoksa da ağır tren aynı tepeden daha hızlı iner.” | 19 |
 | 12 | Telin İçinde | 10.3.1, 10.3.2 | 17–18, 22 | Su tesisatı ile devreyi yan yana çalıştırır, sonra telin içindeki yük akışını inceler | “Akım ampulde harcanır, dönüşte azalır.” | 20 |
-| 13 | Devre Laboratuvarı | 10.3.3, 10.3.4, 10.3.5 | 23–25, 27–29 | Gerçekçi pil, ampul ve ölçü aletleriyle devre kurar; tahmin eder, ölçer, grafiğini çizer | “Pil her devreye aynı akımı verir.” | 22 |
+| 13 | Devre Laboratuvarı | 10.3.3, 10.3.4, 10.3.5 | 23–25, 27–29 | Gerçekçi pil, direnç ve ölçü aletleriyle devre kurar; tahmin eder, ölçer, grafiğini çizer | “Pil her devreye aynı akımı verir.” | 22 |
 | 14 | Dalganın Anatomisi | 10.4.1, 10.4.2, 10.4.3, 10.4.4 | 32–36 | İp ve yayda dalga üretir; frekansı, genliği ve ortamı ayrı ayrı değiştirir | “Frekansı artırırsam dalga aynı ortamda hızlanır.” | 19 |
 | 15 | Dalga Leğeni | 10.4.5 | 36–37 | Su dalgasını engele ve sığ bölgeye gönderir, açıları ölçer | “Dalga sığ suya geçince frekansı değişir.” | 20 |
 | 16 | Deprem ve Rezonans | 10.4.6, 10.4.7 | 38–39 | Sarsma tablasında farklı yükseklikte bina modellerini dener, rezonansa giren modeli bulur | “Her depremde en çok yüksek bina sallanır.” “Büyüklük ile şiddet aynıdır.” | 21 |

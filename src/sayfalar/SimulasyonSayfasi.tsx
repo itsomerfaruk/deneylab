@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
-import { ArrowLeft } from 'lucide-react'
+import { Link, useParams, useSearchParams } from 'react-router'
+import { ArrowLeft, Presentation } from 'lucide-react'
 import { Bulunamadi } from './Bulunamadi'
 import { ADIMLAR } from '@/bilesenler/adimlar'
 import { DERS_STILI } from '@/bilesenler/dersler'
@@ -61,14 +61,22 @@ function Icerik({ s, sinif }: { s: Simulasyon; sinif: Sinif }) {
         </div>
       </div>
       <div className="kap py-10 sm:py-12">
-        {yukle ? <HazirModul yukle={yukle} /> : <Tanitim s={s} sinif={sinif} />}
-        <OgretmenBilgisi s={s} sinif={sinif} />
+        {yukle ? (
+          <HazirModul yukle={yukle} s={s} sinif={sinif} />
+        ) : (
+          <>
+            <Tanitim s={s} sinif={sinif} />
+            <OgretmenBilgisi s={s} sinif={sinif} />
+          </>
+        )}
       </div>
     </>
   )
 }
 
-function HazirModul({ yukle }: { yukle: () => Promise<Modul> }) {
+function HazirModul({ yukle, s, sinif }: { yukle: () => Promise<Modul>; s: Simulasyon; sinif: Sinif }) {
+  const [arama] = useSearchParams()
+  const gorev = /^[1-9]$/.test(arama.get('gorev') ?? '') ? Number(arama.get('gorev')) : undefined
   const [modul, setModul] = useState<Modul | null>(null)
   const [hata, setHata] = useState(false)
   useEffect(() => {
@@ -83,7 +91,19 @@ function HazirModul({ yukle }: { yukle: () => Promise<Modul> }) {
   }, [yukle])
   if (hata) return <p className="text-xl">Simülasyon yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.</p>
   return modul ? (
-    <SimulasyonSablonu modul={modul} />
+    <>
+      {gorev !== undefined && (
+        <div className="mb-8 flex flex-wrap items-center gap-x-5 gap-y-2 rounded-lg bg-primary-soft px-4 py-3 text-blue-950">
+          <p className="flex items-start gap-3">
+            <Presentation className="mt-0.5 size-5 shrink-0" aria-hidden />
+            <span><strong>Öğretmen görünümü.</strong> Bütün adımlar ve görevler açık. Buradaki yanıtlar kaydedilmez.</span>
+          </p>
+          <Link to={yol(s, sinif)} className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Öğrenci görünümüne dön</Link>
+        </div>
+      )}
+      <SimulasyonSablonu key={gorev ?? 'ogrenci'} modul={modul} gorev={gorev} />
+      <OgretmenBilgisi s={s} sinif={sinif} modul={modul} />
+    </>
   ) : (
     <div className="min-h-96 text-xl">
       <p className="yalniz-js">Simülasyon yükleniyor…</p>
@@ -136,7 +156,7 @@ function Tanitim({ s, sinif }: { s: Simulasyon; sinif: Sinif }) {
   )
 }
 
-function OgretmenBilgisi({ s, sinif }: { s: Simulasyon; sinif: Sinif }) {
+function OgretmenBilgisi({ s, sinif, modul }: { s: Simulasyon; sinif: Sinif; modul?: Modul }) {
   return (
     <section className="mt-14 border-t pt-8">
       <h2 className="text-xl">Öğretmenler için</h2>
@@ -156,6 +176,21 @@ function OgretmenBilgisi({ s, sinif }: { s: Simulasyon; sinif: Sinif }) {
           </div>
         )}
       </dl>
+      {modul && (
+        <>
+          <h3 className="mt-7 text-lg">Bir görevi doğrudan aç</h3>
+          <p className="mt-1 max-w-2xl text-slate-700">Konuyu birkaç derse bölerken veya tahtada kullanırken önceki adımları geçmeden istediğin görevden başlayabilirsin. Açılan sayfanın adresini kaydedebilirsin.</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {modul.deney.gorevler.map((g, i) => (
+              <li key={g.id}>
+                <Button asChild variant="outline" className="px-4 text-left">
+                  <Link to={`${yol(s, sinif)}?gorev=${i + 1}`}>{i + 1}. {g.baslik ?? 'görev'}</Link>
+                </Button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   )
 }

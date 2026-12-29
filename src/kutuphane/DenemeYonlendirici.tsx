@@ -1,26 +1,25 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { NavigationType, Router, type To } from 'react-router'
+import { NavigationType, Router, parsePath, type To } from 'react-router'
 
 /**
  * Yalnızca "deneme" sürümünde kullanılır. Deneme bağlantısı tek sayfadan açıldığı için
- * /sinif/9/fizik adresi #sinif-9-fizik olarak yazılır.
+ * /sinif/9/fizik adresi #sinif-9-fizik, /sinif/9/fizik/f5?gorev=2 adresi #sinif-9-fizik-f5-gorev2 olarak yazılır.
  */
 const hashten = (h: string) => {
-  const ad = h.replace(/^#/, '')
+  const [, ad, gorev] = h.match(/^#?(.*?)(?:-gorev(\d))?$/)!
   return /^sinif-|^sablon$/.test(ad)
-    ? { pathname: '/' + ad.replaceAll('-', '/'), hash: '' }
-    : { pathname: '/', hash: ad ? '#' + ad : '' }
+    ? { pathname: '/' + ad.replaceAll('-', '/'), hash: '', search: gorev ? `?gorev=${gorev}` : '' }
+    : { pathname: '/', hash: ad ? '#' + ad : '', search: '' }
 }
 
 const hashe = (to: To) => {
-  const { pathname = '/', hash = '' } =
-    typeof to === 'string' ? { pathname: to.split('#')[0] || '/', hash: to.includes('#') ? '#' + to.split('#')[1] : '' } : to
-  return pathname === '/' ? hash || '#' : '#' + pathname.slice(1).replaceAll('/', '-')
+  const { pathname = '/', hash = '', search = '' } = typeof to === 'string' ? parsePath(to) : to
+  const gorev = search.match(/gorev=(\d)/)?.[1]
+  return pathname === '/' ? hash || '#' : '#' + pathname.slice(1).replaceAll('/', '-') + (gorev ? `-gorev${gorev}` : '')
 }
 
 const konum = () => ({
   ...hashten(location.hash),
-  search: '',
   state: null,
   key: (history.state as { k?: string } | null)?.k ?? 'ilk',
   unstable_mask: undefined,

@@ -9,7 +9,7 @@ import type { DirencId } from '../fizik'
 import { gucYap, metreYap } from './aletler'
 import { Kablolar, Oklar } from './kablo'
 import { direncYap, pillikYap } from './parcalar'
-import { BEKLEME, DUVAR, GUC, METRE, metreMatrisi, pilYeri, yollar, yuvaYeri } from './yerlesim'
+import { BEKLEME, DUVAR, GUC, METRE, PIL_BEKLEME, metreMatrisi, pilYeri, yollar, yuvaYeri } from './yerlesim'
 
 export type Kalite = 0 | 1 | 2
 const KALITE = [
@@ -117,7 +117,7 @@ function yerlestir(s: Sahne, b: Benzetim) {
     }
     s.pillik.forEach(({ grup, pil }, i) => {
       const bag = k.uretec.tur === 'pil' ? k.uretec.bag : null
-      hedefle(grup, bag && pilYeri(bag, i))
+      hedefle(grup, bag && (pilYeri(bag, i) ?? PIL_BEKLEME))
       const ters = i === 1 && !!bag?.endsWith('ters')
       s.yol.set(pil, { p0: pil.position.clone(), p1: pil.position.clone().setX(ters ? 0.08 : -0.08).setY(1.28), r0: ilk ? (ters ? Math.PI : 0) : pil.rotation.y, r1: ters ? Math.PI : 0 })
     })
@@ -131,16 +131,21 @@ function yerlestir(s: Sahne, b: Benzetim) {
     o.position.y += Math.sin(Math.PI * t) * Math.min(3.4, y.p0.distanceTo(y.p1) * 0.5 + Math.abs(y.r1 - y.r0))
     o.rotation.y = y.r0 + (y.r1 - y.r0) * e
   }
+  if (b.elde) {
+    const { ad, x, z } = b.elde
+    const o = ad === 'pil' ? s.pillik[1].grup : s.direncler[ad]
+    o.position.set(x, 2.6, z)
+  }
   s.kablolar.ciz(t)
 
   s.amper.yaz(b.ampermetre)
   s.volt.yaz(b.voltmetre)
   if (k.uretec.tur === 'guc') {
     const acik = b.gucAcik
-    s.guc.yaz(acik ? k.uretec.volt : k.uretec.acik ? 0 : k.uretec.volt, acik ? b.durum.anaKol : 0, acik, b.durum.asiriAkim && !b.hareketli, k.uretec.volt)
+    s.guc.yaz(b.durum.asiriAkim && !b.tasiniyor ? 0 : k.uretec.volt, acik ? b.durum.anaKol : 0, acik, b.durum.asiriAkim && !b.tasiniyor, k.uretec.volt)
   }
 
-  s.oklar.grup.visible = b.oklar && !b.hareketli
+  s.oklar.grup.visible = b.oklar && !b.tasiniyor && !b.bitti
   if (s.oklar.grup.visible) {
     const anahtar = JSON.stringify(k)
     if (anahtar !== s.okAnahtar) {
@@ -166,19 +171,23 @@ function yerlestir(s: Sahne, b: Benzetim) {
   }
 }
 
-/** Bütün noktaları kareye sığdıran kamera yeri: yönü verilir, uzaklığı ve kayması hesaplanır. */
-function sigdir(noktalar: THREE.Vector3[], q: THREE.Quaternion, th: number, tv: number) {
+/**
+ * Bütün noktaları kareye sığdıran kamera yeri: yönü verilir, uzaklığı ve kayması hesaplanır.
+ * th, tv: yarı açıların tanjantı; alt: karenin altında yazı için boş kalan pay (0-1)
+ */
+function sigdir(noktalar: THREE.Vector3[], q: THREE.Quaternion, th: number, tv: number, alt: number) {
   const r = new THREE.Vector3(1, 0, 0).applyQuaternion(q)
   const u = new THREE.Vector3(0, 1, 0).applyQuaternion(q)
   const f = new THREE.Vector3(0, 0, -1).applyQuaternion(q)
-  const eksen = (a: THREE.Vector3, t: number) => {
-    const ust = Math.max(...noktalar.map((p) => p.dot(a) - t * p.dot(f)))
-    const alt = Math.min(...noktalar.map((p) => p.dot(a) + t * p.dot(f)))
-    return { der: (alt - ust) / (2 * t), kay: (alt + ust) / 2 }
+  const eksen = (a: THREE.Vector3, ustT: number, altT: number) => {
+    const ust = Math.max(...noktalar.map((p) => p.dot(a) - ustT * p.dot(f)))
+    const dip = Math.min(...noktalar.map((p) => p.dot(a) + altT * p.dot(f)))
+    return { der: (dip - ust) / (ustT + altT), kay: (c: number) => (ust + ustT * c + dip - altT * c) / 2 }
   }
-  const h = eksen(r, th)
-  const d = eksen(u, tv)
-  return new THREE.Vector3().addScaledVector(r, h.kay).addScaledVector(u, d.kay).addScaledVector(f, Math.min(h.der, d.der))
+  const h = eksen(r, th, th)
+  const d = eksen(u, tv, tv * (1 - 2 * alt))
+  const c = Math.min(h.der, d.der)
+  return new THREE.Vector3().addScaledVector(r, h.kay(c)).addScaledVector(u, d.kay(c)).addScaledVector(f, c)
 }
 
 function kadraj(b: Benzetim) {
@@ -200,7 +209,10 @@ function kadraj(b: Benzetim) {
     return { n, egim: 0.78 }
   }
   if (k.uretec.tur === 'guc') kutu(GUC.x - 5.6, GUC.x + 5.6, GUC.boy + 0.5, GUC.z - GUC.derinlik * 0.72, GUC.z)
-  else kutu(-24.4, -20, 3, 8, 16)
+  else {
+    kutu(-24.4, -20, 3, 8, 16)
+    if (!pilYeri(k.uretec.bag, 1)) kutu(16, 19.8, 2, 8, 21.6)
+  }
   for (const h of ['A', 'V'] as const) {
     const m = metreMatrisi(h, k.uretec.tur === 'guc')
     for (const x of [-4.6, 4.6]) n.push(new THREE.Vector3(x, METRE.boy + 2, 0).applyMatrix4(m))
@@ -213,6 +225,8 @@ function kadraj(b: Benzetim) {
 
 /** Sahnedeki bir noktayı (cm) piksele çevirir */
 export type Yansit = (x: number, y: number, z: number) => { sol: number; ust: number; cm: number }
+/** Ekrandaki noktanın masadaki yerini (cm) bulur */
+export type Isin = (sol: number, ust: number) => { x: number; z: number }
 export interface SahneOzellik {
   benzetim: Benzetim
   kalite: Kalite
@@ -223,7 +237,7 @@ export interface SahneOzellik {
   uyandir: { current: () => void }
   etiket: string
   /** Her çizimde çağrılır; sahnenin üstündeki yazı ve tutamaklar için */
-  kare?: (yansit: Yansit) => void
+  kare?: (yansit: Yansit, isin: Isin) => void
 }
 
 const azHareket = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -276,7 +290,7 @@ function Dongu({ benzetim: b, kalite, kaliteDus, sabit, kare }: SahneOzellik) {
     const yumusak = e && !azHareket() ? Math.min(1, dt * 4.5) : 1
     const eg = e ? e.egim + (egim - e.egim) * yumusak : egim
     c.quaternion.setFromAxisAngle(v.set(1, 0, 0), -eg)
-    const hedef = sigdir(n, new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -egim), tv * c.aspect * 0.97, tv * 0.95)
+    const hedef = sigdir(n, new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -egim), tv * c.aspect * 0.97, tv * 0.95, b.altBosluk / size.height)
     const p = e ? e.p.lerp(hedef, yumusak) : hedef
     kam.current = { p, egim: eg }
     c.position.copy(p)
@@ -289,6 +303,10 @@ function Dongu({ benzetim: b, kalite, kaliteDus, sabit, kare }: SahneOzellik) {
       const uzak = -v.z
       v.applyMatrix4(c.projectionMatrix)
       return { sol: ((v.x + 1) / 2) * size.width, ust: ((1 - v.y) / 2) * size.height, cm: size.height / (2 * tv * uzak) }
+    }, (sol, ust) => {
+      v.set((sol / size.width) * 2 - 1, 1 - (ust / size.height) * 2, 0.5).unproject(c).sub(c.position)
+      const t = (2.6 - c.position.y) / v.y
+      return { x: c.position.x + v.x * t, z: c.position.z + v.z * t }
     })
     gl.render(scene, c)
 

@@ -160,10 +160,11 @@ function GorevKarti({ g, no, d, acik, simdi, ac, degistir, son, ileri, ozellik }
           <p className="text-slate-700">{g.ipucu}</p>
         </details>
       )}
+      {hipotez && g.hipotezMetni && <p className="mt-3 text-lg font-semibold">{g.hipotezMetni}</p>}
       {hipotez && (
         <Secenekler
           dar
-          etiket={g.soru!.metin}
+          etiket={g.hipotezMetni ?? g.soru!.metin}
           secenekler={g.soru!.secenekler}
           deger={secim}
           sec={sec}
@@ -193,7 +194,7 @@ function GorevKarti({ g, no, d, acik, simdi, ac, degistir, son, ileri, ozellik }
 
 const Bos = ({ children }: { children?: ReactNode }) => <>{children}</>
 
-function DeneyAdimi({ m, d, setD }: { m: Modul; d: Ilerleme; setD: (f: (e: Ilerleme) => Ilerleme) => void }) {
+function DeneyAdimi({ m, d, setD, serbest }: { m: Modul; d: Ilerleme; setD: (f: (e: Ilerleme) => Ilerleme) => void; serbest: boolean }) {
   const { Sahne, Saglayici = Bos, gorevler } = m.deney
   const liste = useRef<HTMLOListElement>(null)
   const gorevTamamla = useCallback((id: string) => setD((e) => (e.olcumler.includes(id) ? e : { ...e, olcumler: [...e.olcumler, id] })), [setD])
@@ -229,7 +230,7 @@ function DeneyAdimi({ m, d, setD }: { m: Modul; d: Ilerleme; setD: (f: (e: Ilerl
                 no={i + 1}
                 d={d}
                 simdi={i === d.gorev}
-                acik={gorevler.slice(0, i).every((x) => gorevBittiMi(x, d))}
+                acik={serbest || gorevler.slice(0, i).every((x) => gorevBittiMi(x, d))}
                 ac={() => gec(i)}
                 degistir={setD}
                 son={i === gorevler.length - 1}
@@ -272,20 +273,25 @@ function BildirimSabit({ b, tur }: { b: Bildirim; tur: 'dogru' | 'bilgi' }) {
   )
 }
 
-/** Bütün simülasyonların ortak sayfası: soru, tahmin, deney, neden, aktarma. */
-export function SimulasyonSablonu({ modul: m }: { modul: Modul }) {
-  const [d, setD] = useState<Ilerleme>(BOS)
+/**
+ * Bütün simülasyonların ortak sayfası: soru, tahmin, deney, neden, aktarma.
+ * gorev verilirse (öğretmen görünümü) o görev doğrudan açılır; kilit yoktur, öğrencinin kayıtlı ilerlemesine dokunulmaz.
+ */
+export function SimulasyonSablonu({ modul: m, gorev }: { modul: Modul; gorev?: number }) {
+  const serbest = gorev !== undefined
+  const bas = useMemo<Ilerleme>(() => (gorev === undefined ? BOS : { ...BOS, adim: 2, deneyBasladi: true, gorev: Math.min(gorev, m.deney.gorevler.length) - 1 }), [m, gorev])
+  const [d, setD] = useState<Ilerleme>(bas)
   const [okundu, setOkundu] = useState(false)
   const baslik = useRef<HTMLHeadingElement>(null)
   const kutu = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    setD(oku(m))
+    setD(serbest ? bas : oku(m))
     setOkundu(true)
-  }, [m])
+  }, [m, serbest, bas])
   useEffect(() => {
-    if (okundu) yaz(m, d)
-  }, [m, d, okundu])
+    if (okundu && !serbest) yaz(m, d)
+  }, [m, d, okundu, serbest])
 
   const degistir = (yeni: Partial<Ilerleme>) => setD((e) => ({ ...e, ...yeni }))
   const git = (adim: number) => {
@@ -297,14 +303,15 @@ export function SimulasyonSablonu({ modul: m }: { modul: Modul }) {
     })
   }
   const bitti = bittiMi(m, d, d.adim)
+  const gecebilir = bitti || (serbest && d.adim < 4)
   const Adim = ADIMLAR[d.adim]
   return (
     <section ref={kutu} aria-label="Simülasyon" className="scroll-mt-22">
       <ol className="grid grid-cols-5 gap-1.5 sm:gap-3" aria-label="Öğrenme adımları">
         {ADIMLAR.map((a, i) => {
           const simdi = i === d.adim
-          const acik = acikMi(m, d, i)
-          const tamam = acik && bittiMi(m, d, i) && (i !== 3 || d.adim > 3 || Object.keys(d.aktarmalar).length > 0)
+          const acik = serbest || acikMi(m, d, i)
+          const tamam = !serbest && acik && bittiMi(m, d, i) && (i !== 3 || d.adim > 3 || Object.keys(d.aktarmalar).length > 0)
           return (
             <li key={a.kisa}>
               <button
@@ -393,7 +400,7 @@ export function SimulasyonSablonu({ modul: m }: { modul: Modul }) {
                 </Not>
               </div>
             )}
-            <DeneyAdimi m={m} d={d} setD={setD} />
+            <DeneyAdimi m={m} d={d} setD={setD} serbest={serbest} />
           </>
         )}
 
@@ -448,7 +455,7 @@ export function SimulasyonSablonu({ modul: m }: { modul: Modul }) {
         {d.adim === 4 && (
           <>
             {m.aktarmalar.map((a, i) => {
-              const acik = m.aktarmalar.slice(0, i).every((x) => secilen(x, d.aktarmalar[x.id])?.dogru)
+              const acik = serbest || m.aktarmalar.slice(0, i).every((x) => secilen(x, d.aktarmalar[x.id])?.dogru)
               return acik && (
                 <section key={a.id} className="mt-6 max-w-2xl border-t pt-6 first-of-type:border-t-0 first-of-type:pt-0">
                   <p className="text-xl">{a.metin}</p>
@@ -468,20 +475,20 @@ export function SimulasyonSablonu({ modul: m }: { modul: Modul }) {
           </Button>
         )}
         {d.adim < 4 && (
-          <Button disabled={!bitti} onClick={() => git(d.adim + 1)} aria-describedby="eksik">
+          <Button disabled={!gecebilir} onClick={() => git(d.adim + 1)} aria-describedby="eksik">
             Devam: {ADIMLAR[d.adim + 1].kisa} <ArrowRight aria-hidden />
           </Button>
         )}
         <p id="eksik" className="text-slate-700">
-          {!bitti && EKSIK[d.adim]}
+          {!gecebilir && EKSIK[d.adim]}
         </p>
-        {d.soru !== null && (
+        {(serbest || d.soru !== null) && (
           <Button
             variant="ghost"
             className="ml-auto"
             onClick={() => {
-              setD(BOS)
-              git(0)
+              setD(bas)
+              git(bas.adim)
             }}
           >
             <RotateCcw aria-hidden /> Baştan başla

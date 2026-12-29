@@ -234,3 +234,16 @@ Fizik öğretmeni 29 Aralık 2026'da onayladı. Ayrıntı: `docs/senaryolar/f13.
   bilyeli altlıktır; yüksek modelin boyu 31 cm'dir. Şiddetler
   yayımlanmış bir bağıntıyla hesaplandı. Ekranda formül yok.
 - **Şablonda eksik:** zamana bağlı grafik (F24), birden fazla doğru çizen grafik ve sayı kutusu (F35), modüle özel uyarı cümlesi (F16).
+
+## 17. F13 kodlanırken alınan kararlar (29 Aralık 2026)
+
+- **Tek kaynak:** Sahnedeki kablolar ile hesaptaki devre aynı listeden çıkar (`devre.ts`). Hesap, eşdeğer direnç formülüyle değil,
+  devredeki noktaların potansiyelleri çözülerek yapılır; yanlış bağlanan alet de gerçekteki gibi davranır.
+- **Kablo boyu:** Uzun kablolar gerçek boya yakındır. Yan yana duran iki parça kısa ara kabloyla bağlanır; 50 cm'lik kablo masayı karıştırıyordu.
+- **Metinler elle yazılmadı:** Senaryo dosyasından çıkarıldı; `icerik.test.ts` ikisinin aynı kaldığını denetler. Senaryoda olmayan kısa
+  düğme adları ("Çıkışı aç", "Birleşik 1" gibi) `paneller.tsx` içindedir.
+- **Tablolar:** Dar alanda satır başına bir karta dönüşür; telefonda yana taşma olmaz.
+- **Şablona eklenenler:** ortak grafik (`src/bilesenler/Grafik.tsx`, birden fazla doğru çizer; F24 ve F35'te de kullanılabilir),
+  hipotezden önce görünen soru (`hipotezMetni`), öğretmen görünümü. Ortak 3B oda ve dokular `src/sahne3b/` klasörüne taşındı.
+- **Öğretmen görünümü:** Simülasyon sayfasının altındaki "Bir görevi doğrudan aç" bağlantıları (adres eki `?gorev=3`) bütün adımları kilitsiz
+  açar. Yanıtlar kaydedilmez, öğrencinin ilerlemesine dokunulmaz. Bütün simülasyonlarda çalışır.

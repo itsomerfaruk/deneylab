@@ -49,6 +49,8 @@ export interface Gorev {
   soru?: Soru
   /** Soru ölçümden önce hipotez olarak sorulur; geri bildirimi ölçümden sonra gelir. */
   hipotez?: boolean
+  /** Hipotezden önce, seçeneklerin üstünde görünen soru. Verilmezse soru görev metninin içindedir. */
+  hipotezMetni?: string
 }
 
 /** Bir simülasyonun bütün içeriği. Metinler öğretmen onaylı senaryodan gelir. */

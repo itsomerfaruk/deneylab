@@ -10,7 +10,8 @@ bir öğrenme sitesidir. Öğrenci önce tahmin eder, sonra adım adım dener ve
 
 ## Durum
 
-İlk simülasyon açık: **Yüzer mi, Batar mı?** (9. sınıf Fizik, kaldırma kuvveti). Güncel durum:
+Açık simülasyonlar: **Yüzer mi, Batar mı?** (9. sınıf Fizik, kaldırma kuvveti) ve **Devre Laboratuvarı** (10. sınıf Fizik,
+Ohm Yasası, dirençlerin ve üreteçlerin bağlanması). Güncel durum:
 [yol haritası](docs/YOL-HARITASI.md).
 
 | Ders | Planlanan simülasyon | Karşılanan kazanım |

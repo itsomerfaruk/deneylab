@@ -36,6 +36,8 @@ const PILYERI: Record<PilBag, XZ[]> = {
   paralel: [[-13.5, 9.2], [-13.5, 15.6]],
   'paralel-ters': [[-13.5, 9.2], [-13.5, 15.6]],
 }
+/** Devrede olmayan ikinci pilin bekleme yeri */
+export const PIL_BEKLEME: XZ = [14.6, 20]
 export const pilYeri = (b: PilBag, i: number): XZ | null => PILYERI[b][i] ?? null
 
 /** Bir ucun yeri, fişin takıldığı yön ve kablonun fişten çıkarken baktığı yön */

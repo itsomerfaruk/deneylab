@@ -119,7 +119,6 @@ yenilenir.
 
 ## 9. Açık sorular
 
-- GitHub Pages açılacak mı? (bölüm 11)
 
 - "DeneyLab" adı ve deneylab.com alan adı proje sahibine mi ait?
 - Lisans önerisi (kod MIT, içerik CC BY-SA) onaylanıyor mu? Onaylanınca LICENSE dosyası eklenir.
@@ -144,7 +143,7 @@ yenilenir.
   400 mL'dir. Cisimler suyun üstünde asılıdır; sonuç gösterilmez. Görseller kodla üretilir (`docs/KAYNAKLAR.md`).
 - **Şablon önizlemesi:** `/sablon` adresindedir, örnek metin içerir, menülerde yer almaz ve arama motorlarına kapalıdır.
 - **Sayfalar önceden HTML olarak yazılır:** JavaScript kapalıyken de okunur; her sayfa kendi adresiyle doğrudan açılır.
-- **Yayın:** GitHub Pages. Depo ayarlarında bir kez `Settings > Pages > Source: GitHub Actions` seçilir. Sonrasında
+- **Yayın:** GitHub Pages, https://itsomerfaruk.github.io/deneylab/ (29 Aralık 2026'da açıldı). Depo ayarlarında bir kez `Settings > Pages > Source: GitHub Actions` seçilir. Sonrasında
   `main` dalına giren her değişiklik önce denenir, sonra yayımlanır.
 
 ## 12. Simülasyon yaparken uyulacak çalışma biçimi (29 Aralık 2026)

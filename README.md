@@ -1,5 +1,7 @@
 # DeneyLab
 
+**Site:** https://itsomerfaruk.github.io/deneylab/
+
 Lise öğrencileri için ücretsiz Fizik, Kimya ve Biyoloji simülasyonları.
 
 DeneyLab, laboratuvara erişemeyen veya soyut konularda zorlanan 9-12. sınıf öğrencileri için hazırlanan

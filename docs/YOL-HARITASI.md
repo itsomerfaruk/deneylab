@@ -22,7 +22,7 @@ Neden fizik: F13'ün konusu 15 Şubat'ta başlıyor. B17'nin konusu 19 Nisan'da.
 - [x] Sınıf > ders > simülasyon listesi > simülasyon sayfası yolu
 - [x] İlk 15 simülasyonun listede görünmesi; hazır olmayanlar "Yakında"
 - [x] Beş adımlı ortak simülasyon sayfası şablonu
-- [ ] Ücretsiz yayın adresi (hazırlandı; bir kez açılması gerekiyor, bkz. `docs/PROJE.md` bölüm 11)
+- [x] Ücretsiz yayın adresi: https://itsomerfaruk.github.io/deneylab/
 - [x] Proje sahibinin testi ve onayı
 
 Bu aşamada simülasyonun kendisi kodlanmaz.

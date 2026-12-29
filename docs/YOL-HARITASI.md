@@ -9,7 +9,8 @@ Elektriği Üret (F24) de fizik öğretmenince onaylandı ve `main` dalında aç
 Işık Elektron Söker mi? (F35) de fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
 Deprem ve Rezonans (F16) da fizik öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026). İlk sürümün beş fizik simülasyonu tamamlandı.
 Beş kimya senaryosunun (K4, K14, K6, K21, K23) hepsi kimya öğretmenince onaylandı ve `main` dalında (30 Aralık 2026).
-**Sıradaki iş:** Beş kimya simülasyonunun kodlanması; tek sohbette, sırayla: K21, K6, K14, K4, K23. Prompt `docs/promptlar/kimya.md` içinde hazır; açık karar kalmadı.
+Titrasyon Ustası (K21) `main` dalında açık (30 Aralık 2026); kimya öğretmeninin son kontrolü bekleniyor.
+**Sıradaki iş:** Kalan kimya simülasyonlarının kodlanması; tek sohbette, sırayla: K6, K14, K4, K23. Prompt `docs/promptlar/kimya.md` içinde.
 **Ondan sonra:** Biyoloji senaryoları (ders başına bir sohbet, `docs/PROJE.md` bölüm 12). Simülasyonların kodlanması öğretmen onayından sonradır.
 Teker teker; biri yayına girmeden ötekine başlanmaz.
 
@@ -92,7 +93,14 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
   - [x] Öğretmen için Word dosyaları
   - [x] Kimya öğretmeninin onayı (30 Aralık 2026, proje sahibince iletildi)
 - [x] Kimya senaryolarının `main` ile birleştirilmesi (30 Aralık 2026, proje sahibinin onayıyla)
-- [ ] Titrasyon Ustası (K21)
+- [x] Titrasyon Ustası (K21): yayında, **kimya öğretmeninin son kontrolü bekleniyor**
+  - [x] Hesaplar ve testleri (`src/moduller/k21/fizik.ts`, `benzetim.ts`)
+  - [x] 3B sahne: büret, erlenmayer, manyetik karıştırıcı, pH metre, iletkenlik ölçer (`src/moduller/k21/sahne/`)
+  - [x] Görünümün üç ekran boyutunda denetlenmesi (yapay zekâ; `docs/PROJE.md` bölüm 22'deki istisna)
+  - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
+  - [x] `main` ile birleştirme (30 Aralık 2026)
+  - [ ] Proje sahibinin denemesi
+  - [ ] Kimya öğretmeninin son kontrolü
 - [ ] Dağda Çay Demlemek (K6)
 - [ ] Kristal Bahçesi (K14)
 - [ ] Molekül Atölyesi (K4)

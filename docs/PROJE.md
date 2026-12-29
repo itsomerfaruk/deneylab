@@ -346,3 +346,20 @@ Kimya öğretmeni beşini de 30 Aralık 2026'da onayladı (onay proje sahibince 
 | Kart sıralama | K21 | K6, K23 |
 | Kutulara ayırma | K14 | K4 |
 | Sınıfa göre görev ve ayrı ilerleme | K4 | İki sınıfta kullanılan öteki simülasyonlar |
+
+## 23. K21 kodlanırken alınan kararlar (30 Aralık 2026)
+
+Simülasyon yayında; **kimya öğretmeninin son kontrolü bekleniyor.**
+
+- **Tek hesap:** pH, iletkenlik, iyon sayaçları, renk ve tanecik sayıları `durum()` işlevinden çıkar (`src/moduller/k21/fizik.ts`). Tanecikler testte sayaçlarla karşılaştırılır.
+- **Musluk çizgide durur:** "Yavaş" bir sonraki 0,5 mL, "Hızlı" bir sonraki 5 mL çizgisinde kapanır. Böylece öğrenci 25,05 mL'den sonra 26,00 ve 30,00 mL'yi okuyabilir.
+- **Noktanın bulunması:** Renk bir damlayla döndüyse nokta bulunmuş sayılır. 0,5 mL'lik adımda yalnızca Görev 4'ün kaba denemesi geçerlidir; daha büyük adımda "kaçtı" yazar ve "Yeni örnek al" ile baştan başlanır.
+- **Görev 1 tablosu** yalnızca öğrencinin geldiği satırları gösterir; 24,95-25,05 mL satırları baştan görünüp yanıtı ele vermez. Bütün okumalar grafiktedir.
+- **Bilinmeyen örnekte (Görev 4 ve 5)** iyon sayaçları derişim bulunana kadar "?" yazar.
+- **Sahne:** Varsayılan görüntü erlenmayere yakındır; büretin okunan yeri ayrıca büyütülür. "Bütün düzenek" 84 cm'lik düzeneğin tamamını gösterir. 25 mL asit, 250 mL'lik
+  erlenmayerde gerçekte olduğu gibi yaklaşık yarım santimetre yüksekliktedir. Arkadaki beyaz kart, renk değişimi seçilsin diyedir.
+- **Kimyanın ortak parçaları:** üç görünüm (`src/bilesenler/KimyaSahnesi.tsx`), tanecik modeli (`src/kutuphane/tanecik.ts`, `src/bilesenler/TanecikTuvali.tsx`), tanım kartı
+  (`TanimKarti.tsx`), kart sıralama (`KartSiralama.tsx`), canlı düzenek (`src/kutuphane/tezgah.ts`), cam kap, sıvı ve hacim ölçeği (`src/sahne3b/kap.ts`,
+  `src/kutuphane/kapHacmi.ts`), karıştırıcı, statif, kıskaç, elektrot ve masa ölçeri (`src/sahne3b/labAletleri.ts`), senaryo karşılaştırma (`src/kutuphane/senaryo.ts`),
+  tarayıcı denemesi araçları (`araclar/yuruyus-araclari.mjs`). Ortak grafiğe eğri, düşey ve yatay işaret çizgisi eklendi.
+- **Telefonda** yalnızca "Kapta" görünümü ekranda kalır; "Taneciklerde" ve "Denklemde" altında akar.

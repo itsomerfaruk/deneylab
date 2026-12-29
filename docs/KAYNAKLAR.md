@@ -24,8 +24,10 @@ Yeniden üretmek için betikler çalıştırılır, ardından `araclar/gorseller
 ## Siteyle dağıtılan kütüphaneler
 
 React, React Router, Radix UI, class-variance-authority, clsx, tailwind-merge ve Tailwind CSS. Simgeler: Lucide.
-3B sahne: three.js ve React Three Fiber (ikisi de MIT). F5, F13, F16, F24 ve F35'teki bütün modeller ve dokular kodla üretilir; hazır model kullanılmadı. F13'teki aletler gerçek ölçülerdedir
+3B sahne: three.js ve React Three Fiber (ikisi de MIT). F5, F13, F16, F24, F35 ve K21'deki bütün modeller ve dokular kodla üretilir; hazır model kullanılmadı. F13'teki aletler gerçek ölçülerdedir
 (kaynaklar `docs/senaryolar/f13.md`, bölüm 6), yüz tasarımları bizimdir ve marka taşımaz. F24'teki bobinlerin ölçüsü `docs/senaryolar/f24.md`, bölüm 6'daki kaynaktandır; alan kutusu, ray ve üreteç bizim tasarımımızdır. F35'teki fotoselin ışık alan yüzeyi
 gerçek ölçüdedir (kaynak `docs/senaryolar/f35.md`, bölüm 6); tüp, ışık kaynağı ve ölçü aletlerinin tasarımı bizimdir. F16'daki sarsma tablası, bina modelleri, izolatör ve sönümleyici bizim tasarımımızdır; ölçüleri
 `docs/senaryolar/f16.md`, bölüm 6 ve 9'dadır. Yer kesiti ve harita kurgudur, gerçek bir yerin verisi kullanılmadı.
+K21'deki büret, erlenmayer ve ölçü aletlerinin tasarımı bizimdir; kapların ölçüleri
+`docs/senaryolar/k21.md`, bölüm 6'dadır.
 Düğme, sekme gibi temel bileşenler shadcn/ui düzenindedir. Lisans metinleri paketlerin kendi içindedir.

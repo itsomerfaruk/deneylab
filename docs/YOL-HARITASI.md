@@ -5,9 +5,10 @@ Son güncelleme: 29 Aralık 2026
 **Şu an:** Pilot tamam. "Yüzer mi, Batar mı?" (F5) fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
 Dört fizik senaryosunun (F13, F24, F35, F16) hepsi onaylandı; senaryo aşaması bitti.
 Devre Laboratuvarı (F13) da fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
-**Sıradaki iş:** Elektriği Üret (F24) simülasyonu, `f24` dalında. Kodlandı, üç ekran boyutunda baştan sona denendi;
-proje sahibinin denemesini ve fizik öğretmeninin son kontrolünü bekliyor. Onay gelmeden `main` ile birleştirilmez.
-**Sonrası:** F35, F16. Teker teker; biri yayına girmeden ötekine başlanmaz.
+Elektriği Üret (F24) proje sahibince onaylandı ve `main` ile birleştirildi (29 Aralık 2026). Senaryosu öğretmen onaylıdır; bitmiş
+simülasyon için öğretmenin son kontrolü henüz kayda geçmedi.
+**Sıradaki iş:** Işık Elektron Söker mi? (F35) simülasyonu. Yeni sohbette, `f35` dalında; önce sahne, görünüm onayından sonra görevler.
+**Sonrası:** F16. Teker teker; biri yayına girmeden ötekine başlanmaz.
 
 ## Aşama 0: Planlama
 
@@ -62,9 +63,9 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
   - [x] 3B sahne: alan kutusu, mıknatıs ve bobin, elle çevrilen üreteç, transformatör (`src/moduller/f24/sahne/`)
   - [x] Proje sahibinin görünüm onayı (29 Aralık 2026)
   - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
-  - [ ] Proje sahibinin denemesi
+  - [x] Proje sahibinin onayı (29 Aralık 2026)
   - [ ] Fizik öğretmeninin son kontrolü
-  - [ ] `main` ile birleştirme
+  - [x] `main` ile birleştirme
 - [ ] Işık Elektron Söker mi? (F35)
 - [ ] Deprem ve Rezonans (F16)
 - [ ] Kalan simülasyonlar. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar

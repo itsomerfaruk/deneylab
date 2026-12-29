@@ -304,7 +304,7 @@ Proje sahibi ve fizik öğretmeni bitmiş simülasyonu 30 Aralık 2026'da onayla
 
 ## 21. K4, K14, K6, K21 ve K23 senaryolarında alınan kararlar (30 Aralık 2026)
 
-Beşi de taslaktır; K4'ün biçimini proje sahibi onayladı, kimya öğretmeninin onayı bekleniyor. Ayrıntı: `docs/senaryolar/k4.md`, `k14.md`, `k6.md`, `k21.md`, `k23.md`.
+Kimya öğretmeni beşini de 30 Aralık 2026'da onayladı (onay proje sahibince iletildi). Ayrıntı: `docs/senaryolar/k4.md`, `k14.md`, `k6.md`, `k21.md`, `k23.md`.
 
 - **Üç görünüm:** Beş simülasyonda da sahnede "Kapta", "Taneciklerde" ve "Denklemde" birlikte durur (K4'te tepkime olmadığı için "Simgede"). Ortak parça olarak
   yapılacak; önce hangi kimya simülasyonu kodlanırsa onunla eklenir.
@@ -315,4 +315,9 @@ Beşi de taslaktır; K4'ün biçimini proje sahibi onayladı, kimya öğretmenin
 - **K21:** Yalnızca HCl ve NaOH (program sınırı). Eş değerlik noktası ile indikatörün renk değiştirdiği an ayrılır; aralarında bir damla (0,05 mL) vardır.
 - **K23:** Tuz köprüsü denemesinde gerilim değil akım ölçülür. Ekranda "gerilim (voltaj)" denir. 12.1.1.1'in denkleştirme bölümü simülasyonda yok.
 - **Araştırma kaynağı bulunamayan yanılgılar** senaryoların 2. bölümünde açıkça yazılıdır.
-- **Word dosyaları** senaryolardan betikle üretildi; metinler aynıdır. Senaryo değişirse Word dosyası da yeniden üretilir.
+- **Word dosyaları** senaryolardan betikle üretildi; metinler aynıdır. Onaydan gelen değişiklikler işlendi (2. sürüm). Senaryo değişirse Word dosyası da yeniden üretilir.
+- **Onayla gelen kararlar:** K14'te çözünme denklemleri tek yönlü okla yazılır. K4'te CCl₄ ve H₂S soruları 12. sınıfta isteğe bağlıdır. K6'da "denge buhar basıncı" terimi
+  ve 760 mmHg karşılığı var. K23'te standart koşullar 25 °C, 1 M ve 1 atm olarak tanımlanır.
+- **Açık kalanlar:** Onay dosyalarında on madde işaretlenmeden bırakıldı; altı öneri de metne işlenmedi. İkisi de senaryoların 14. bölümündedir; her simülasyon kodlanmaya
+  başlarken sorulacak.
+- **Kodlama sırası (öneri):** K21, K6, K14, K4, K23; haritadaki ilk sürüm sırası. Teker teker, her biri kendi sohbetinde.

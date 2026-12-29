@@ -146,3 +146,16 @@ yenilenir.
 - **Sayfalar önceden HTML olarak yazılır:** JavaScript kapalıyken de okunur; her sayfa kendi adresiyle doğrudan açılır.
 - **Yayın:** GitHub Pages. Depo ayarlarında bir kez `Settings > Pages > Source: GitHub Actions` seçilir. Sonrasında
   `main` dalına giren her değişiklik önce denenir, sonra yayımlanır.
+
+## 12. Simülasyon yaparken uyulacak çalışma biçimi (29 Aralık 2026)
+
+- **Her simülasyon ayrı sohbette ve ayrı dalda** (örneğin `f5`) yapılır. Proje sahibi onaylayınca `main` ile birleştirilir.
+- **Senaryo dosyası:** `docs/senaryolar/<numara>.md`. İçinde beş adımın metinleri, seçenekler, her yanlışa özel geri
+  bildirim, görevler, değiştirilebilen değerler ve aralıkları, kullanılan formüller ve sabitler (kaynağıyla), modelin
+  sadeleştirdiği noktalar ve öğretmen kontrol listesi bulunur.
+- **Gerçek ölçüler:** Kap, alet ve cisimler gerçek boyutlarından modellenir; ölçü çizgileri hacimden hesaplanır.
+  İlk giriş görselindeki geniş kap doğru çizildiği halde "esnetilmiş" gibi göründü; tanınan bir laboratuvar kabı seçilir.
+- **Her yanıtın kendi bildirimi olur.** Renkle birlikte simge ve başlık da değişir. Bildirim, dokunulan yerin yanında ve
+  ekranda görünür olmalıdır.
+- **Cam ve su:** Yüzey yönleri ters olursa kenarlar kararır. Cam ile su arasındaki yüzeyde kırılma indislerinin oranı kullanılır.
+- **Deneme bağlantısı:** `npm run build:deneme` çıktısı, proje sahibinin aynı özel bağlantısında güncellenir.

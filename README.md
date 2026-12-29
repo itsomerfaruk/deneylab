@@ -8,7 +8,7 @@ bir öğrenme sitesidir. Öğrenci önce tahmin eder, sonra adım adım dener ve
 
 ## Durum
 
-Proje hazırlık aşamasındadır; henüz çalışan bir site yoktur. Güncel durum:
+Site iskeleti hazır; henüz açık bir simülasyon yoktur. Güncel durum:
 [yol haritası](docs/YOL-HARITASI.md).
 
 | Ders | Planlanan simülasyon | Karşılanan kazanım |
@@ -30,7 +30,20 @@ Proje hazırlık aşamasındadır; henüz çalışan bir site yoktur. Güncel du
 | [docs/YOL-HARITASI.md](docs/YOL-HARITASI.md) | Yapılacaklar ve ilerleme |
 | [docs/haritalar/](docs/haritalar/) | Ders ders seçilen simülasyonlar ve gerekçeleri |
 | [veri/simulasyonlar.json](veri/simulasyonlar.json) | Aynı listenin sitenin kullanacağı veri hali |
+| [src/](src/) | Sitenin kodu |
+| [docs/KAYNAKLAR.md](docs/KAYNAKLAR.md) | Görsel, yazı tipi ve kütüphane kaynakları |
 | [arsiv/eski-karsilama/](arsiv/eski-karsilama/) | İlk karşılama sayfası ve yeniden yapım notları. İçindeki sayılar ve yorumlar gerçek değildir |
+
+## Bilgisayarında çalıştırma
+
+Node.js 22 veya üstü gerekir.
+
+```
+npm install
+npm run dev
+```
+
+Testler: `npm test`, ardından `npm run build` ve `npm run test:site`.
 
 ## Katkı
 

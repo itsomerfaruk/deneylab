@@ -50,7 +50,29 @@ React, TypeScript, Vite, Tailwind CSS ve shadcn/ui. 3B için React Three Fiber. 
 modeller sitenin içinden sunulur. Hazır model eklerken lisansını ve kaynağını `docs/KAYNAKLAR.md`
 dosyasına yaz; dosya yoksa oluştur.
 
-Kod henüz yazılmadı. Site iskeleti kurulunca kurulum, çalıştırma ve test komutlarını buraya ekle.
+### Komutlar
+
+| Komut | Ne yapar |
+|---|---|
+| `npm install` | Kurulum (Node 22 veya üstü) |
+| `npm run dev` | Geliştirme sunucusu |
+| `npm test` | Veri dosyası ve hesap testleri |
+| `npm run build` | Tür denetimi, derleme ve bütün sayfaların HTML olarak yazılması (`dist/`) |
+| `npm run test:site` | Derlenen siteyi 390, 1440 ve 1920 pikselde gerçek tarayıcıda dener. Önce `npm run build` |
+| `npm run build:deneme` | Tek sayfadan açılan deneme sürümü (`dist-deneme/`) |
+
+Site alt klasörde yayımlanacaksa derlerken `SITE_KOKU=/deneylab/` verilir.
+
+### Kod nerede?
+
+| Yol | İçerik |
+|---|---|
+| `src/veri/` | `veri/simulasyonlar.json` dosyasını okur; listeler buradan gelir, elle yazılmaz |
+| `src/sayfalar/` | Karşılama, sınıf, liste ve simülasyon sayfaları |
+| `src/sablon/` | Beş adımlı ortak şablon. İçerik biçimi `tipler.ts`, örnek `ornekModul.tsx` |
+| `src/moduller/` | Biten simülasyonlar. Yeni modülün nasıl ekleneceği `index.ts` içinde yazar |
+| `src/bilesenler/ui/` | shadcn/ui düzenindeki temel bileşenler |
+| `araclar/` | Sayfa yazma, tarayıcı testi ve görsel üretme betikleri |
 
 ## Çalışma şekli
 

@@ -119,9 +119,27 @@ yenilenir.
 
 ## 9. Açık sorular
 
+- GitHub Pages açılacak mı? (bölüm 11)
+
 - "DeneyLab" adı ve deneylab.com alan adı proje sahibine mi ait?
 - Lisans önerisi (kod MIT, içerik CC BY-SA) onaylanıyor mu? Onaylanınca LICENSE dosyası eklenir.
 
 ## 10. Sıradaki adımlar
 
 `docs/YOL-HARITASI.md` dosyasında.
+
+## 11. Aşama 1'de alınan kararlar (29 Aralık 2026)
+
+- **Adresler:** `/sinif/9`, `/sinif/9/fizik`, `/sinif/9/fizik/f5`. İki sınıfta işlenen simülasyon iki listede de görünür.
+- **Hazır olmayan simülasyon:** "Yakında" rozetiyle listelenir. Tıklanınca boş sayfa değil tanıtım sayfası açılır:
+  yanılgısı soru olarak sorulur, sonucu söylenmez. Yanıt kaydedilmez.
+- **"Açık" olma koşulu:** `durum` alanı `yayinda` olmalı ve `src/moduller/index.ts` içinde modülü bulunmalıdır.
+  İkisi uyuşmazsa testler hata verir.
+- **Tahmin kilidi:** Öğrenci deneye geçince sorudaki yanıtı ve tahmini değişmez. 4. adımda tahminine özel geri bildirim alır.
+- **Adım sırası:** Bir adım bitmeden sonraki açılmaz. İlerleme yalnızca öğrencinin tarayıcısında kalır.
+- **Akıllı tahta:** 1800 pikselden geniş ekranda yazı, düğme ve boşluklar birlikte büyür.
+- **Giriş görseli:** Cisimler suyun üstünde asılıdır; sonuç gösterilmez. Görseller kodla üretilir (`docs/KAYNAKLAR.md`).
+- **Şablon önizlemesi:** `/sablon` adresindedir, örnek metin içerir, menülerde yer almaz ve arama motorlarına kapalıdır.
+- **Sayfalar önceden HTML olarak yazılır:** JavaScript kapalıyken de okunur; her sayfa kendi adresiyle doğrudan açılır.
+- **Yayın:** GitHub Pages. Depo ayarlarında bir kez `Settings > Pages > Source: GitHub Actions` seçilir. Sonrasında
+  `main` dalına giren her değişiklik önce denenir, sonra yayımlanır.

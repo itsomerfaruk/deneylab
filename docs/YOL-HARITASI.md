@@ -2,8 +2,9 @@
 
 Son güncelleme: 29 Aralık 2026
 
-**Şu an:** Aşama 1. Kod henüz yazılmadı.
-**Sıradaki iş:** Site iskeleti ve düzeltilmiş karşılama sayfası.
+**Şu an:** Aşama 1 kodlandı, `asama-1` dalında proje sahibinin testini ve onayını bekliyor.
+**Sıradaki iş:** Onaydan sonra `asama-1` dalını `main` ile birleştirmek ve yayın adresini açmak. Ardından Aşama 2'nin
+öğrenme senaryosu.
 
 ## Aşama 0: Planlama
 
@@ -16,12 +17,12 @@ Son güncelleme: 29 Aralık 2026
 
 ## Aşama 1: Site iskeleti
 
-- [ ] React, TypeScript, Vite, Tailwind CSS ve shadcn/ui kurulumu
-- [ ] Karşılama sayfasının yeniden kurulması (`arsiv/eski-karsilama/NOTLAR.md`)
-- [ ] Sınıf > ders > simülasyon listesi > simülasyon sayfası yolu
-- [ ] İlk 15 simülasyonun listede görünmesi; hazır olmayanlar "Yakında"
-- [ ] Beş adımlı ortak simülasyon sayfası şablonu
-- [ ] Ücretsiz yayın adresi
+- [x] React, TypeScript, Vite, Tailwind CSS ve shadcn/ui kurulumu
+- [x] Karşılama sayfasının yeniden kurulması (`arsiv/eski-karsilama/NOTLAR.md`)
+- [x] Sınıf > ders > simülasyon listesi > simülasyon sayfası yolu
+- [x] İlk 15 simülasyonun listede görünmesi; hazır olmayanlar "Yakında"
+- [x] Beş adımlı ortak simülasyon sayfası şablonu
+- [ ] Ücretsiz yayın adresi (hazırlandı; bir kez açılması gerekiyor, bkz. `docs/PROJE.md` bölüm 11)
 - [ ] Proje sahibinin testi ve onayı
 
 Bu aşamada simülasyonun kendisi kodlanmaz.

@@ -1,0 +1,27 @@
+# Kaynaklar ve lisanslar
+
+Siteye eklenen her görsel, model, yazı tipi ve kütüphane buraya yazılır.
+
+## Görseller
+
+| Dosya | Kaynak | Not |
+|---|---|---|
+| `src/gorseller/yuzer-mi-genis.webp`, `yuzer-mi-kare.webp` | Bu proje; `araclar/gorseller/yuzer_mi.py` | Hazır model veya fotoğraf kullanılmadı |
+| `src/gorseller/fizik.webp`, `kimya.webp`, `biyoloji.webp` | Bu proje; `araclar/gorseller/ders.py` | Hazır model veya fotoğraf kullanılmadı |
+
+Görseller Blender'ın Cycles ışık hesabıyla üretildi. Blender yalnızca üretim aracıdır, siteyle dağıtılmaz.
+Yeniden üretmek için betikler çalıştırılır, ardından `araclar/gorseller/son-islem.py` ile WebP'ye çevrilir.
+
+"Yüzer mi, Batar mı?" görselinde cisimler bilerek suyun üstündedir; deneyin sonucu gösterilmez.
+
+## Yazı tipleri
+
+| Yazı tipi | Lisans | Paket |
+|---|---|---|
+| Space Grotesk | SIL Open Font License 1.1 | `@fontsource-variable/space-grotesk` |
+| Inter | SIL Open Font License 1.1 | `@fontsource-variable/inter` |
+
+## Siteyle dağıtılan kütüphaneler
+
+React, React Router, Radix UI, class-variance-authority, clsx, tailwind-merge ve Tailwind CSS. Simgeler: Lucide.
+Düğme, sekme gibi temel bileşenler shadcn/ui düzenindedir. Lisans metinleri paketlerin kendi içindedir.

@@ -46,7 +46,7 @@ function Giris() {
             className="absolute inset-0 size-full object-cover object-right-bottom"
           />
         </picture>
-        <div className="kap relative flex flex-col justify-center pt-12 pb-10 lg:h-full lg:pt-0 lg:pb-24">
+        <div className="kap relative flex flex-col justify-center pt-12 pb-10 lg:h-full lg:pt-0 lg:pb-32">
           <div className="lg:w-[44%]">
             <h1 tabIndex={-1} className="text-[2.75rem] leading-[1.04] sm:text-6xl lg:text-5xl xl:text-[4rem]">
               Tahmin et, dene, nedenini keşfet

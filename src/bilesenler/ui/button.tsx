@@ -11,7 +11,7 @@ const buttonVariants = cva(
         default: 'bg-primary text-primary-foreground hover:bg-blue-700',
         outline: 'border border-input bg-background hover:border-primary hover:bg-primary-soft',
         beyaz: 'bg-white text-blue-700 hover:bg-blue-50',
-        cizgi: 'border border-white/70 bg-blue-700/40 text-white hover:bg-blue-800/60',
+        cizgi: 'border border-white/70 bg-blue-700 text-white hover:bg-blue-800',
         ghost: 'hover:bg-muted',
       },
       size: {

@@ -252,7 +252,7 @@ Fizik öğretmeni bitmiş simülasyonu 29 Aralık 2026'da onayladı (onay proje 
 
 ## 18. F24 kodlanırken alınan kararlar (29 Aralık 2026)
 
-Görünümü ve bitmiş simülasyonu proje sahibi 29 Aralık 2026'da onayladı. Bitmiş simülasyon için öğretmenin son kontrolü henüz kayda geçmedi.
+Fizik öğretmeni bitmiş simülasyonu 29 Aralık 2026'da onayladı (onay proje sahibince iletildi).
 
 - **Hareket ve gerilim:** Mıknatısın yolu ve akı eğrisi `fizik.ts` içindedir; grafikteki eğrinin ortalamasının tablodaki değeri verdiği
   testle denetlenir. Mıknatıs ve bobin cetvelli ray üzerinde kayar; 0,1 saniyelik hareket böylece inandırıcı olur.

@@ -5,7 +5,7 @@ Son güncelleme: 29 Aralık 2026
 **Şu an:** Pilot tamam. "Yüzer mi, Batar mı?" (F5) fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
 Dört fizik senaryosunun (F13, F24, F35, F16) hepsi onaylandı; senaryo aşaması bitti.
 Devre Laboratuvarı (F13) `f13` dalında hazır; henüz `main` ile birleştirilmedi.
-**Sıradaki iş:** Proje sahibinin F13 denemesi, fizik öğretmeninin son kontrolü, sonra `main` ile birleştirme.
+**Sıradaki iş:** Fizik öğretmeninin F13 son kontrolü, sonra proje sahibinin onayıyla `main` ile birleştirme.
 **Sonrası:** F24, F35, F16. Teker teker; biri yayına girmeden ötekine başlanmaz.
 Neden fizik: F13'ün konusu 15 Şubat'ta başlıyor. B17'nin konusu 19 Nisan'da.
 
@@ -54,7 +54,7 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
   - [x] Hesaplar ve testleri (`src/moduller/f13/fizik.ts`, `devre.ts`)
   - [x] Sahne ve proje sahibinin görünüm onayı (29 Aralık 2026)
   - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
-  - [ ] Proje sahibinin denemesi
+  - [x] Proje sahibinin denemesi (29 Aralık 2026)
   - [ ] Fizik öğretmeninin son kontrolü
   - [ ] `main` ile birleştirme ve yayın
 - [ ] Elektriği Üret (F24)

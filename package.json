@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:site": "node araclar/site-testi.mjs",
+    "test:modul": "node araclar/modul-testi.mjs",
     "build:deneme": "tsc --noEmit && vite build --mode deneme --outDir dist-deneme"
   },
   "dependencies": {

@@ -1,6 +1,8 @@
-// F5'i bir öğrenci gibi baştan sona yürür. site-testi.mjs kullanır; tek başına da ekran görüntüsü almak için çağrılabilir.
-/** @param {import('playwright-core').Page} s */
-export async function f5Yuru(s, { bak, etiket, foto = async () => {}, surukle = false, ucBoyut = true }) {
+// F5'in tarayıcı denemesi. modul-testi.mjs çalıştırır: npm run test:modul -- f5
+export const yol = '/sinif/9/fizik/f5'
+
+/** Bir öğrenci gibi baştan sona yürür. 3B kapalıdır; hareketler hızlandırılmıştır. */
+export async function yuru(s, { bak, etiket, foto }) {
   const dugme = (ad, tam = true) => s.getByRole('button', { name: ad, exact: tam })
   const sec = (ad) => s.getByRole('radio', { name: ad }).click()
   const devam = s.getByRole('button', { name: /^Devam/ })
@@ -23,21 +25,15 @@ export async function f5Yuru(s, { bak, etiket, foto = async () => {}, surukle = 
   await foto('2-tahmin')
   await devam.click()
   // 3. Deney
-  if (ucBoyut) {
-    await s.waitForSelector('canvas', { timeout: 60000 })
-    await s.waitForTimeout(2500)
-  } else await gorunur('3B görüntüyü açamıyor', '3B açılmayan cihaz uyarısı')
+  await gorunur('3B görüntüyü açamıyor', '3B açılmayan cihaz uyarısı')
   await foto('3-gorev1')
   // Görev 1: önce tartmadan suya bırakılamaz
   bak(await dugme('Suya bırak').isDisabled(), `${etiket} F5: tartmadan suya bırakılıyor`)
   const beklenen = { 'Tahta küp': ['14 g', 'Yüzdü', '714 mL'], 'Çelik bilye': ['20 g', 'Battı', '702,6 mL'], 'Küçük kutu': ['60 g', 'Battı', '750 mL'], 'Büyük kutu': ['120 g', 'Yüzdü', '820 mL'] }
   for (const [ad, [g, sonuc, ml]] of Object.entries(beklenen)) {
-    if (surukle && ad === 'Tahta küp') await surukleTahta(s)
-    else {
-      await dugme(ad).click()
-      await dugme('Teraziye koy').click()
-      await dugme('Suya bırak').click()
-    }
+    await dugme(ad).click()
+    await dugme('Teraziye koy').click()
+    await dugme('Suya bırak').click()
     const satir = s.getByRole('row', { name: ad })
     await satir.getByText(sonuc).waitFor({ timeout: 90000 }).catch(() => {})
     const t = await satir.innerText()
@@ -134,6 +130,24 @@ export async function f5Yuru(s, { bak, etiket, foto = async () => {}, surukle = 
   await foto('11-aktarma')
   await sec(/^Değişmez, çünkü/)
   await gorunur('Beş adımı da tamamladın.', 'bitiş')
+}
+
+/** 3B sahnenin olduğu ekrana kadar ilerler */
+export async function sahneyeGit(s) {
+  await s.getByRole('radio').first().click()
+  await s.getByRole('button', { name: /^Devam/ }).click()
+  await s.getByRole('radio', { name: 'İkisi de batar.' }).click()
+  await s.getByRole('radio', { name: 'Değişmez.' }).click()
+  await s.getByRole('button', { name: /^Devam/ }).click()
+}
+
+/** Yalnızca 3B'de denenebilen iş: tahta küp sürüklenerek tartılır, suya bırakılır ve ölçümü tabloya geçer. */
+export async function ucBoyut(s, { bak, etiket }) {
+  await surukleTahta(s)
+  const satir = s.getByRole('row', { name: 'Tahta küp' })
+  await satir.getByText('Yüzdü').waitFor({ timeout: 90000 }).catch(() => {})
+  const t = await satir.innerText()
+  for (const x of ['14 g', 'Yüzdü', '714 mL']) bak(t.includes(x), `${etiket} F5 sürükleme: ${x} yok (${t.replace(/\s+/g, ' ')})`)
 }
 
 /** Tahta küpü fareyle önce teraziye, sonra suya taşır. Terazi ile beherin yeri, masadaki iki kutunun yerinden bulunur. */

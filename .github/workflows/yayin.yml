@@ -1,5 +1,6 @@
 # main dalına gelen her değişikliği dener. Depo ayarlarında Pages açıksa siteyi yayımlar;
-# kapalıysa yalnızca denemeleri çalıştırır.
+# kapalıysa yalnızca denemeleri çalıştırır. Site ve simülasyonlar aynı anda, ayrı makinelerde denenir:
+# simülasyon sayısı artınca bekleme süresi artmaz.
 name: Dene ve yayımla
 
 on:
@@ -17,12 +18,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  dene:
+  derle:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     outputs:
       acik: ${{ steps.pages.outputs.acik }}
+      moduller: ${{ steps.secim.outputs.moduller }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -39,18 +44,72 @@ jobs:
             echo "acik=hayir" >> "$GITHUB_OUTPUT"
             echo "SITE_KOKU=/${GITHUB_REPOSITORY#*/}/" >> "$GITHUB_ENV"
           fi
+      - id: secim
+        name: Hangi simülasyonlar denenecek?
+        env:
+          ONCEKI: ${{ github.event.before }}
+        run: |
+          liste=$( (git diff --name-only "$ONCEKI" HEAD 2>/dev/null || true) | node araclar/denenecekler.mjs)
+          echo "Denenecek: $liste"
+          echo "moduller=$liste" >> "$GITHUB_OUTPUT"
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - run: npm run test:site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          retention-days: 3
       - if: steps.pages.outputs.acik == 'evet'
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
+  site:
+    needs: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - run: npm run test:site
+
+  simulasyon:
+    needs: derle
+    if: needs.derle.outputs.moduller != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJSON(needs.derle.outputs.moduller) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          path: dist
+      - run: npm run test:modul -- ${{ matrix.id }}
+
   yayimla:
-    needs: dene
-    if: needs.dene.outputs.acik == 'evet'
+    needs: [derle, site, simulasyon]
+    # Denenecek simülasyon yoksa o iş atlanır; bu yayına engel değildir
+    if: >-
+      !cancelled() && needs.derle.outputs.acik == 'evet' && needs.derle.result == 'success' &&
+      needs.site.result == 'success' && contains(fromJSON('["success", "skipped"]'), needs.simulasyon.result)
     runs-on: ubuntu-latest
     environment:
       name: github-pages

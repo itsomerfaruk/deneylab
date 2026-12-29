@@ -58,7 +58,8 @@ dosyasına yaz; dosya yoksa oluştur.
 | `npm run dev` | Geliştirme sunucusu |
 | `npm test` | Veri dosyası ve hesap testleri |
 | `npm run build` | Tür denetimi, derleme ve bütün sayfaların HTML olarak yazılması (`dist/`) |
-| `npm run test:site` | Derlenen siteyi 390, 1440 ve 1920 pikselde gerçek tarayıcıda dener. Önce `npm run build` |
+| `npm run test:site` | Sayfaları, menüleri ve şablonu 390, 1440 ve 1920 pikselde gerçek tarayıcıda dener. Önce `npm run build` |
+| `npm run test:modul -- f5` | Yalnızca yazılan simülasyonu baştan sona dener (yaklaşık 1 dakika). Önce `npm run build` |
 | `npm run build:deneme` | Tek sayfadan açılan deneme sürümü (`dist-deneme/`) |
 
 Site alt klasörde yayımlanacaksa derlerken `SITE_KOKU=/deneylab/` verilir.
@@ -75,6 +76,11 @@ Site alt klasörde yayımlanacaksa derlerken `SITE_KOKU=/deneylab/` verilir.
 | `araclar/` | Sayfa yazma, tarayıcı testi ve görsel üretme betikleri |
 
 ## Çalışma şekli
+
+- **Süreyi iyi kullan.** Yalnızca değişen yeri dene: simülasyon değiştiyse `test:modul`, sayfalar veya şablon değiştiyse
+  `test:site`, yalnızca belge değiştiyse hiçbiri. Ana dala girdikten sonra GitHub denetiminin başında bekleme; proje sahibine
+  haber ver. GitHub aynı denemeleri kendisi yapar, sorun varsa siteyi yayımlamaz.
+- Bir komut beklenenden uzun sürerse nedenini ara; aynı uzun işi yineleme. 10 dakikayı aşacak iş varsa önceden söyle.
 
 - Bir seferde tek iş yap: önce senaryo, sonra onay, sonra simülasyon.
 - Senaryosu öğretmence onaylanmamış simülasyonu kodlamaya başlama.

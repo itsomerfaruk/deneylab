@@ -1,63 +1,9 @@
-// Siteyi gerçek tarayıcıda, yayın ortamındaki gibi bir alt klasörden açıp dener.
+// Sitenin sayfalarını, menülerini ve ortak şablonu gerçek tarayıcıda dener. Simülasyonlar: modul-testi.mjs
 // Kullanım: npm run build && npm run test:site
-// Tarayıcı yolu gerekirse: TARAYICI=/yol/chrome npm run test:site
-import { createServer } from 'node:http'
-import { readFile, stat } from 'node:fs/promises'
-import { existsSync } from 'node:fs'
-import { extname, join } from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
-import { chromium } from 'playwright-core'
-import { f5Yuru } from './f5-yuru.mjs'
+import { BOYUT, KOK, TABAN, bak, bitir, yeni } from './ortak-tarayici.mjs'
 
-// Sitenin alt klasörü derlenen sayfadan okunur
-const KOK = (await readFile('dist/index.html', 'utf8')).match(/src="([^"]*)assets\//)[1]
-const TUR = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.woff2': 'font/woff2' }
-const sunucu = createServer(async (i, y) => {
-  const yol = decodeURIComponent(new URL(i.url, 'http://x').pathname)
-  let dosya = join('dist', yol.startsWith(KOK) ? yol.slice(KOK.length) : 'yok')
-  try {
-    if ((await stat(dosya)).isDirectory()) {
-      if (!yol.endsWith('/')) return y.writeHead(301, { location: yol + '/' }).end()
-      dosya = join(dosya, 'index.html')
-    }
-    y.writeHead(200, { 'content-type': TUR[extname(dosya)] ?? 'application/octet-stream' }).end(await readFile(dosya))
-  } catch {
-    y.writeHead(404, { 'content-type': TUR['.html'] }).end(await readFile('dist/404.html'))
-  }
-})
-await new Promise((r) => sunucu.listen(0, r))
-const TABAN = `http://localhost:${sunucu.address().port}${KOK.replace(/\/$/, '')}`
-
-const executablePath = process.env.TARAYICI ?? ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync)
-const b = await chromium.launch(executablePath ? { executablePath, args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } : { channel: 'chrome' })
-const hatalar = []
-let sonSayfa
-process.on('uncaughtException', async (e) => {
-  console.error(e.message, '\nAdres:', sonSayfa?.url(), '\nBaşlık:', await sonSayfa?.locator('h1').allTextContents(), '\nÖnceki sorunlar:', hatalar)
-  process.exit(1)
-})
-let sayi = 0
-const bak = (kosul, ne) => {
-  sayi++
-  if (!kosul) hatalar.push(ne)
-}
-
-const BOYUT = { telefon: [390, 844], bilgisayar: [1440, 900], tahta: [1920, 1080] }
 const SAYFALAR = ['/', '/sinif/9', '/sinif/12', '/sinif/9/fizik', '/sinif/11/kimya', '/sinif/10/biyoloji', '/sinif/9/fizik/f5', '/sinif/12/kimya/k4', '/sinif/11/biyoloji/b17', '/sablon', '/olmayan-sayfa']
-
-async function yeni(boyut, ek = {}) {
-  const [width, height] = BOYUT[boyut]
-  const ctx = await b.newContext({ viewport: { width, height }, hasTouch: boyut !== 'bilgisayar', reducedMotion: 'reduce', ...ek })
-  const s = (sonSayfa = await ctx.newPage())
-  s.on('pageerror', (e) => hatalar.push(`${boyut} ${s.url()}: ${e.message}`))
-  s.on('console', (m) => {
-    if (m.type() === 'error' && !m.text().includes('404')) hatalar.push(`${boyut} ${s.url()}: ${m.text()}`)
-  })
-  s.on('request', (r) => {
-    if (!r.url().startsWith(TABAN) && !r.url().startsWith('data:')) hatalar.push(`Dış adrese istek: ${r.url()}`)
-  })
-  return s
-}
 
 // 1. Her boyutta her sayfa: taşma, erişilebilirlik, dokunma alanı, tek başlık
 for (const boyut of Object.keys(BOYUT)) {
@@ -225,55 +171,6 @@ for (const boyut of Object.keys(BOYUT)) {
   await s.context().close()
 }
 
-// F5 baştan sona, bir öğrenci gibi (araclar/f5-yuru.mjs). Telefonda 3B sahneyle ve sürükleyerek; öteki iki boyutta
-// 3B'siz yürünür: ekran kartı olmayan test makinesinde hızlıdır ve 3B açamayan cihazdaki yedek yolu da dener.
-for (const boyut of Object.keys(BOYUT)) {
-  const ucBoyut = boyut === 'telefon'
-  const s = await yeni(boyut)
-  if (!ucBoyut)
-    await s.addInitScript(() => {
-      const asil = HTMLCanvasElement.prototype.getContext
-      HTMLCanvasElement.prototype.getContext = function (tur, ...a) {
-        return String(tur).startsWith('webgl') ? null : asil.call(this, tur, ...a)
-      }
-    })
-  await s.goto(TABAN + '/sinif/9/fizik/f5')
-  await s.getByText('Bir arkadaşın şöyle diyor').waitFor()
-  await f5Yuru(s, {
-    etiket: boyut,
-    bak,
-    surukle: ucBoyut,
-    ucBoyut,
-    foto: async (ad) => {
-      const tasan = await s.evaluate(() =>
-        [...document.querySelectorAll('main p, main button, main [role=region], main table, main input')]
-          .filter((e) => e.offsetParent && e.getBoundingClientRect().right > innerWidth + 1)
-          .map((e) => e.textContent.trim().slice(0, 40) || e.id),
-      )
-      bak(!tasan.length, `${boyut} F5 ${ad}: yana taşan: ${tasan.join(' / ')}`)
-      const axe = await new AxeBuilder({ page: s }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
-      bak(!axe.violations.length, `${boyut} F5 ${ad}: ${axe.violations.map((v) => `${v.id} → ${v.nodes[0].target}`).join('; ')}`)
-    },
-  }).catch((e) => hatalar.push(`${boyut} F5 yarıda kaldı: ${e.message.slice(0, 300)}`))
-  await s.context().close()
-}
-
-// 3B sahne bilgisayar ve tahta boyutunda da gerçekten çizilir
-for (const boyut of ['bilgisayar', 'tahta']) {
-  const s = await yeni(boyut)
-  await s.goto(TABAN + '/sinif/9/fizik/f5')
-  await s.getByRole('radio').first().click()
-  await s.getByRole('button', { name: /^Devam/ }).click()
-  await s.getByRole('radio', { name: 'İkisi de batar.' }).click()
-  await s.getByRole('radio', { name: 'Değişmez.' }).click()
-  await s.getByRole('button', { name: /^Devam/ }).click()
-  await s.waitForSelector('canvas', { timeout: 60000 })
-  await s.waitForTimeout(6000)
-  const png = await s.locator('canvas').screenshot({ timeout: 120000 })
-  bak(png.length > 60000, `${boyut} F5: sahne boş görünüyor (${png.length} bayt)`)
-  await s.context().close()
-}
-
 // 6. Bütün iç bağlantılar gerçek bir sayfaya gider
 {
   const s = await yeni('bilgisayar')
@@ -302,10 +199,4 @@ for (const boyut of ['bilgisayar', 'tahta']) {
   await s.context().close()
 }
 
-await b.close()
-sunucu.close()
-if (hatalar.length) {
-  console.error(`${hatalar.length} sorun:\n- ${[...new Set(hatalar)].join('\n- ')}`)
-  process.exit(1)
-}
-console.log(`${sayi} denetimin tamamı geçti`)
+await bitir()

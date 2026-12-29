@@ -186,7 +186,7 @@ Fizik öğretmeni 29 Aralık 2026'da onayladı; F5 yayında. Ayrıntı: `docs/se
   "planlandı" ile "yayında" arasındaki ilk kaydı yazar. Listelerde açık simülasyonlar en üsttedir.
 - **Metinler tek kaynaktan:** `icerik.test.ts`, ekrandaki her metni `docs/senaryolar/f5.md` ile karşılaştırır. Senaryo değişirse
   ikisi birlikte değiştirilir.
-- **Baştan sona deneme:** `araclar/f5-yuru.mjs` simülasyonu üç ekran boyutunda bir öğrenci gibi yürür.
+- **Baştan sona deneme:** `araclar/yuruyus/f5.mjs` simülasyonu üç ekran boyutunda bir öğrenci gibi yürür.
 - **Yanlış sırada ölçüm:** Cisim daha az batırılacaksa önce havaya çıkar, kap yeniden dolar, terazi sıfırlanır; böylece tablo
   her zaman doğru kalır.
 
@@ -202,5 +202,8 @@ Fizik öğretmeni 29 Aralık 2026'da onayladı; F5 yayında. Ayrıntı: `docs/se
 - **Önce sahne, sonra ders akışı.** Görünüm onayı alınmadan görevler bağlanmaz.
 - **3B görüntü açılmasa da ders yürür:** ölçümler düğme ve tabloyla yapılabilir.
 - **Baştan sona yürüyen test** her simülasyon için yazılır; telefonda yana taşma en çok tablolarda çıkar.
-  Ekran kartı olmayan makinede 3B yavaştır: tam yürüyüş tek boyutta 3B'yle, ötekilerde 3B'siz yapılır; sahnenin çizildiği ayrıca bakılır.
+  Dosyası `araclar/yuruyus/<numara>.mjs`; `yol`, `yuru`, `sahneyeGit` ve isteğe bağlı `ucBoyut` dışa aktarır.
+- **Deneme süresi simülasyon sayısıyla büyümez.** Ekran kartı olmayan makinede 3B çok yavaştır. Bu yüzden ders akışı 3B'siz ve
+  hızlandırılmış yürünür, 3B sahne kısa bir denemeyle ayrıca bakılır (F5: 9 dakika yerine 1 dakika). GitHub'da site ve
+  simülasyonlar aynı anda denenir; yalnızca değişen simülasyon, ortak kod değiştiyse hepsi denenir.
 - **Öğrencinin sırayı bozması beklenir.** Düzenek kendini yeniden hazırlar; tabloya yanlış ölçüm girmez.

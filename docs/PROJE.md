@@ -202,4 +202,5 @@ Fizik öğretmeni 29 Aralık 2026'da onayladı; F5 yayında. Ayrıntı: `docs/se
 - **Önce sahne, sonra ders akışı.** Görünüm onayı alınmadan görevler bağlanmaz.
 - **3B görüntü açılmasa da ders yürür:** ölçümler düğme ve tabloyla yapılabilir.
 - **Baştan sona yürüyen test** her simülasyon için yazılır; telefonda yana taşma en çok tablolarda çıkar.
+  Ekran kartı olmayan makinede 3B yavaştır: tam yürüyüş tek boyutta 3B'yle, ötekilerde 3B'siz yapılır; sahnenin çizildiği ayrıca bakılır.
 - **Öğrencinin sırayı bozması beklenir.** Düzenek kendini yeniden hazırlar; tabloya yanlış ölçüm girmez.

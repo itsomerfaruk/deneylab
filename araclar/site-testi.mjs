@@ -225,17 +225,25 @@ for (const boyut of Object.keys(BOYUT)) {
   await s.context().close()
 }
 
-// F5 baştan sona: her boyutta bir öğrenci gibi yürünür (araclar/f5-yuru.mjs)
+// F5 baştan sona, bir öğrenci gibi (araclar/f5-yuru.mjs). Telefonda 3B sahneyle ve sürükleyerek; öteki iki boyutta
+// 3B'siz yürünür: ekran kartı olmayan test makinesinde hızlıdır ve 3B açamayan cihazdaki yedek yolu da dener.
 for (const boyut of Object.keys(BOYUT)) {
+  const ucBoyut = boyut === 'telefon'
   const s = await yeni(boyut)
+  if (!ucBoyut)
+    await s.addInitScript(() => {
+      const asil = HTMLCanvasElement.prototype.getContext
+      HTMLCanvasElement.prototype.getContext = function (tur, ...a) {
+        return String(tur).startsWith('webgl') ? null : asil.call(this, tur, ...a)
+      }
+    })
   await s.goto(TABAN + '/sinif/9/fizik/f5')
   await s.getByText('Bir arkadaşın şöyle diyor').waitFor()
-  // Yavaş makinede çizim beklenmesin diye en düşük kalite seçilir (telefonda kendiliğinden düşer)
   await f5Yuru(s, {
     etiket: boyut,
     bak,
-    surukle: true,
-    dusukKalite: boyut !== 'telefon',
+    surukle: ucBoyut,
+    ucBoyut,
     foto: async (ad) => {
       const tasan = await s.evaluate(() =>
         [...document.querySelectorAll('main p, main button, main [role=region], main table, main input')]
@@ -247,6 +255,22 @@ for (const boyut of Object.keys(BOYUT)) {
       bak(!axe.violations.length, `${boyut} F5 ${ad}: ${axe.violations.map((v) => `${v.id} → ${v.nodes[0].target}`).join('; ')}`)
     },
   }).catch((e) => hatalar.push(`${boyut} F5 yarıda kaldı: ${e.message.slice(0, 300)}`))
+  await s.context().close()
+}
+
+// 3B sahne bilgisayar ve tahta boyutunda da gerçekten çizilir
+for (const boyut of ['bilgisayar', 'tahta']) {
+  const s = await yeni(boyut)
+  await s.goto(TABAN + '/sinif/9/fizik/f5')
+  await s.getByRole('radio').first().click()
+  await s.getByRole('button', { name: /^Devam/ }).click()
+  await s.getByRole('radio', { name: 'İkisi de batar.' }).click()
+  await s.getByRole('radio', { name: 'Değişmez.' }).click()
+  await s.getByRole('button', { name: /^Devam/ }).click()
+  await s.waitForSelector('canvas', { timeout: 60000 })
+  await s.waitForTimeout(6000)
+  const png = await s.locator('canvas').screenshot({ timeout: 120000 })
+  bak(png.length > 60000, `${boyut} F5: sahne boş görünüyor (${png.length} bayt)`)
   await s.context().close()
 }
 

@@ -1,6 +1,6 @@
 // F5'i bir öğrenci gibi baştan sona yürür. site-testi.mjs kullanır; tek başına da ekran görüntüsü almak için çağrılabilir.
 /** @param {import('playwright-core').Page} s */
-export async function f5Yuru(s, { bak, etiket, foto = async () => {}, surukle = false, dusukKalite = false }) {
+export async function f5Yuru(s, { bak, etiket, foto = async () => {}, surukle = false, ucBoyut = true }) {
   const dugme = (ad, tam = true) => s.getByRole('button', { name: ad, exact: tam })
   const sec = (ad) => s.getByRole('radio', { name: ad }).click()
   const devam = s.getByRole('button', { name: /^Devam/ })
@@ -23,14 +23,10 @@ export async function f5Yuru(s, { bak, etiket, foto = async () => {}, surukle = 
   await foto('2-tahmin')
   await devam.click()
   // 3. Deney
-  await s.waitForSelector('canvas', { timeout: 60000 })
-  await s.waitForTimeout(2500)
-  if (dusukKalite) {
-    await s.getByText('Görüntü kalitesi:').click()
-    await dugme('Düşük').click()
-    await s.getByText('Görüntü kalitesi:').click()
-    await s.waitForTimeout(1500)
-  }
+  if (ucBoyut) {
+    await s.waitForSelector('canvas', { timeout: 60000 })
+    await s.waitForTimeout(2500)
+  } else await gorunur('3B görüntüyü açamıyor', '3B açılmayan cihaz uyarısı')
   await foto('3-gorev1')
   // Görev 1: önce tartmadan suya bırakılamaz
   bak(await dugme('Suya bırak').isDisabled(), `${etiket} F5: tartmadan suya bırakılıyor`)

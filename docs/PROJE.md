@@ -206,3 +206,13 @@ Fizik öğretmeni 29 Aralık 2026'da onayladı; F5 yayında. Ayrıntı: `docs/se
   hızlandırılmış yürünür, 3B sahne kısa bir denemeyle ayrıca bakılır (F5: 9 dakika yerine 1 dakika). GitHub'da site ve
   simülasyonlar aynı anda denenir; yalnızca değişen simülasyon, ortak kod değiştiyse hepsi denenir.
 - **Öğrencinin sırayı bozması beklenir.** Düzenek kendini yeniden hazırlar; tabloya yanlış ölçüm girmez.
+
+## 15. F13 senaryosunda alınan kararlar (29 Aralık 2026, taslak)
+
+Proje sahibinin ve fizik öğretmeninin onayını bekliyor. Ayrıntı: `docs/senaryolar/f13.md`.
+
+- **Ampul yerine direnç:** Ampulün direnci ısındıkça değişir, Ohm Yasası'nı bulduran deneyi bozar. Program da direnç kullanıyor.
+- **Üreteç:** Görev 1-4'te ayarlı güç kaynağı (en çok 6 V), Görev 5'te özdeş AA piller. İç direnç ve elektromotor kuvvet yok (program sınırı).
+- **Terim:** "Potansiyel fark (gerilim)" ile başlanır, "potansiyel fark" ile sürdürülür.
+- **Serbest kablolama yok:** Öğrenci parçanın yerini seçer, kablo kendiliğinden bağlanır; telefonda da kurulabilsin diye.
+- **Şablonda eksik:** ortak grafik parçası, devre şeması, hipotez sorusunun kökünün ölçümden önce görünmesi.

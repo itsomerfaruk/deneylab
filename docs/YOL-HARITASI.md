@@ -4,6 +4,8 @@ Son güncelleme: 29 Aralık 2026
 
 **Şu an:** Pilot tamam. "Yüzer mi, Batar mı?" (F5) fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
 **Sıradaki iş:** İlk sürümdeki kalan dört fizik senaryosu: F13, F24, F35, F16. Yeni sohbette ve ayrı dalda yazılır; önce F13.
+F13 senaryosu taslak olarak yazıldı (`fizik-senaryolar` dalı); proje sahibinin onayını bekliyor. Onaydan sonra F24, F35 ve F16
+aynı düzende yazılır.
 Neden fizik: F13'ün konusu 15 Şubat'ta başlıyor. B17'nin konusu 19 Nisan'da.
 
 ## Aşama 0: Planlama
@@ -45,6 +47,8 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
 
 - [ ] "Kalbin Yolculuğu" (B17): gerçekçi insan modelinin ilk sınavı
 - [ ] Fizik senaryoları: F13, F24, F35, F16
+  - [x] F13 taslağı ve öğretmen onay dosyası
+  - [ ] F13 öğretmen onayı
 - [ ] Devre Laboratuvarı (F13)
 - [ ] Kalan 12 simülasyon. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar
 

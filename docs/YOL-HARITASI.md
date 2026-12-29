@@ -7,8 +7,8 @@ Dört fizik senaryosunun (F13, F24, F35, F16) hepsi onaylandı; senaryo aşamas�
 Devre Laboratuvarı (F13) da fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
 Elektriği Üret (F24) de fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
 Işık Elektron Söker mi? (F35) de fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
-Deprem ve Rezonans (F16) `f16` dalında bitti; proje sahibinin denemesini ve fizik öğretmeninin son kontrolünü bekliyor.
-**Sıradaki iş:** F16'nın iki onayı ve `main` ile birleştirilmesi. İlk sürümün beş fizik simülasyonu böylece tamamlanır.
+Deprem ve Rezonans (F16) da fizik öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026). İlk sürümün beş fizik simülasyonu tamamlandı.
+**Sıradaki iş:** Kimya veya biyoloji senaryoları (ders başına bir sohbet, `docs/PROJE.md` bölüm 12). Hangi dersle başlanacağını proje sahibi seçer.
 Teker teker; biri yayına girmeden ötekine başlanmaz.
 
 ## Aşama 0: Planlama
@@ -75,14 +75,14 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
   - [x] Proje sahibinin onayı (29 Aralık 2026)
   - [x] Fizik öğretmeninin son kontrolü (onay, proje sahibince iletildi)
   - [x] `main` ile birleştirme
-- [ ] Deprem ve Rezonans (F16)
+- [x] Deprem ve Rezonans (F16)
   - [x] Hesaplar ve testleri (`src/moduller/f16/fizik.ts`, `benzetim.ts`)
   - [x] 3B sahne: sarsma tablası, üç bina modeli, izolatör, sönümleyici, konum algılayıcı, yer kesiti, kurgu harita (`src/moduller/f16/sahne/`)
   - [x] Proje sahibinin görünüm onayı (30 Aralık 2026)
   - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
-  - [ ] Proje sahibinin denemesi
-  - [ ] Fizik öğretmeninin son kontrolü
-  - [ ] `main` ile birleştirme
+  - [x] Proje sahibinin onayı (30 Aralık 2026)
+  - [x] Fizik öğretmeninin son kontrolü (onay, proje sahibince iletildi)
+  - [x] `main` ile birleştirme
 - [ ] Kalan simülasyonlar. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar
 
 ## Aşama 4: Büyüme

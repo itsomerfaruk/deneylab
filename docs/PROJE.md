@@ -285,7 +285,7 @@ Proje sahibi ve fizik öğretmeni bitmiş simülasyonu 29 Aralık 2026'da onayla
 
 ## 20. F16 kodlanırken alınan kararlar (30 Aralık 2026)
 
-Proje sahibi sahnelerin görünümünü 30 Aralık 2026'da onayladı. Bitmiş simülasyon iki onayı bekliyor: proje sahibi ve fizik öğretmeni.
+Proje sahibi ve fizik öğretmeni bitmiş simülasyonu 30 Aralık 2026'da onayladı (öğretmenin onayı proje sahibince iletildi).
 
 - **Hareket gerçek hesaptır:** Tepeler hareket denklemiyle adım adım yürütülür (`benzetim.ts`). Tablodaki genlik bağıntıdan gelir; ikisinin uyuştuğu
   testle denetlenir. Ölçüm, hareket yerleşince kendiliğinden yazılır; bekleme en çok 9 saniyedir.

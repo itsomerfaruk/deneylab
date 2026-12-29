@@ -7,7 +7,7 @@ export const TABLA = { en: 60, derin: 40, kalin: 1.2, ust: 9.4 }
 /** Tablanın altındaki sabit gövde */
 export const GOVDE = { en: 58, derin: 38, alt: 0.8, ust: 6.2 }
 /** Düzenek hafif çapraz durur: şeridin geniş yüzü ve ince kenarı birlikte görünür */
-export const CAPRAZ = 0.42
+export const CAPRAZ = 0.36
 
 /** Yay çeliği şerit: 25 mm geniş, 1 mm kalın */
 export const SERIT = { en: 2.5, kalin: 0.1 }
@@ -35,5 +35,5 @@ export const fayX = (derinlik: number) => FAY.x + derinlik / Math.tan(FAY.egim)
 /** Harita: 1 km = 0,4 cm */
 export const HARITA = { olcek: 0.4, en: 56, derin: 38, kalin: 1.3 }
 /** Merkez üssünün haritadaki yeri (cm) ve ilçelerin yönü (derece, doğudan saat yönünün tersine) */
-export const USSU = { x: -15.5, z: 3 }
-export const YON = { akcaduz: 0, pinarli: 128, taskoy: -24, uzunova: 13 } as const
+export const USSU = { x: -15.5, z: 5 }
+export const YON = { akcaduz: 0, pinarli: 96, taskoy: -14, uzunova: 13 } as const

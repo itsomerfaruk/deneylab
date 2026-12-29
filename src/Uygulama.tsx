@@ -3,6 +3,7 @@ import { AltBilgi } from './bilesenler/AltBilgi'
 import { UstMenu } from './bilesenler/UstMenu'
 import { GecisYonetimi } from './kutuphane/GecisYonetimi'
 import { Bulunamadi } from './sayfalar/Bulunamadi'
+import { F16Deneme } from './sayfalar/F16Deneme'
 import { Karsilama } from './sayfalar/Karsilama'
 import { SablonOnizleme } from './sayfalar/SablonOnizleme'
 import { SimulasyonListesi } from './sayfalar/SimulasyonListesi'
@@ -31,6 +32,8 @@ export function Uygulama() {
           <Route path="/sinif/:sinif/:ders" element={<SimulasyonListesi />} />
           <Route path="/sinif/:sinif/:ders/:id" element={<SimulasyonSayfasi />} />
           <Route path="/sablon" element={<SablonOnizleme />} />
+          {/* Geçici: F16 görünüm onayı */}
+          <Route path="/f16/deneme" element={<F16Deneme />} />
           <Route path="*" element={<Bulunamadi />} />
         </Routes>
       </main>

@@ -129,6 +129,7 @@ for (const boyut of ['telefon', 'bilgisayar', 'tahta']) {
   bak((await s.evaluate(() => document.activeElement.textContent)) === 'İçeriğe geç', 'İlk Tab "İçeriğe geç" bağlantısına gitmedi')
   await s.getByRole('tab', { name: '9' }).focus()
   await s.keyboard.press('ArrowRight')
+  await s.waitForTimeout(200)
   bak((await s.getByRole('tab', { selected: true }).textContent())?.startsWith('10'), 'Ok tuşu sekmeyi değiştirmedi')
   await s.setViewportSize({ width: 390, height: 844 })
   await s.getByRole('button', { name: 'Menüyü aç' }).press('Enter')

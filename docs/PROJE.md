@@ -233,7 +233,7 @@ Fizik öğretmeni 29 Aralık 2026'da onayladı. Ayrıntı: `docs/senaryolar/f13.
 - **F16:** Yıkım, ses ve gerçek deprem görüntüsü yok; harita kurgu, kamera sallanmaz. Büyüklük 5,0 ve 6,0 ile sınırlı. İzolatör
   bilyeli altlıktır; yüksek modelin boyu 31 cm'dir. Şiddetler
   yayımlanmış bir bağıntıyla hesaplandı. Ekranda formül yok.
-- **Şablonda eksik:** zamana bağlı grafik (F24), birden fazla doğru çizen grafik ve sayı kutusu (F35), modüle özel uyarı cümlesi (F16).
+- **Şablonda eksik:** modüle özel uyarı cümlesi (F16). F24 ve F35 için gerekenler eklendi (bölüm 18 ve 19).
 
 ## 17. F13 kodlanırken alınan kararlar (29 Aralık 2026)
 
@@ -265,3 +265,20 @@ Fizik öğretmeni bitmiş simülasyonu 29 Aralık 2026'da onayladı (onay proje 
   düğme adları ve "Adil karşılaştırma" onayı (F5'ten) `paneller.tsx` içindedir.
 - **Ortak parçalara eklenenler:** görev tabloları ve düğmeleri (`src/bilesenler/deney.tsx`), zaman grafiği (`src/bilesenler/ZamanGrafigi.tsx`),
   3B kablo fişi, masa ve kamera (`src/sahne3b/`), şablonda kalın yazı. Sonuncusu, F13'te "Ohm Yasası"nın yıldızlı görünmesini de düzeltir.
+
+## 19. F35 kodlanırken alınan kararlar (29 Aralık 2026)
+
+Görünümü proje sahibi 29 Aralık 2026'da onayladı. Bitmiş simülasyon için proje sahibinin ve fizik öğretmeninin onayı ayrı ayrı bekleniyor.
+
+- **Tanecikler hesapla aynı şeyi söyler:** Elektronların kinetik enerjileri 0 ile en büyük değer arasında eşit dağılır; eksi gerilimde akımın düzgün
+  azalması buradan çıkar. Ekranda karşı uca ulaşan elektron sayısının ampermetreyle uyuştuğu testle denetlenir.
+- **Modelin seçimi (öğretmene sorulacak):** Enerjisi yeten her iki fotondan biri elektron söker. Metal yüzey ve toplayıcı halka, görünsünler
+  diye birbirine paralel ve 30° öne dönüktür.
+- **Tüpün arkasındaki siyah ışık siperi** demeti ve tanecikleri görünür kılar. Morötesinde demet çizilmez; kesikli çizgi ve "gözle görülmez" yazar.
+- **Hareket durdurulabilir.** Az hareket isteyen cihazda durağan başlar; durağanken ayar değişirse görüntü yeni duruma geçer.
+- **Kayıt:** Görev 1 ve 2'de okunan akım tabloya kendiliğinden girer; durdurma gerilimini öğrenci kendisi kaydeder. Görev 2'de −0,90 V satırı,
+  öğrenci değeri bulunca görünür. "Akım yok" düğmesi yalnızca 0 V'ta veya artı gerilimde, akım sıfırken çalışır.
+- **Metinler:** Senaryodan betikle çıkarıldı. Tablolar `fizik.test.ts` içinde senaryo dosyasından satır satır okunup hesapla karşılaştırılır.
+- **Ortak parçalara eklenenler:** 3B sahne döngüsü (`src/sahne3b/SahneTuvali.tsx`), kablo (`tel.ts`), ince cam (`cam.ts`), sahnenin altındaki
+  göstergeler (`src/bilesenler/sahne.tsx`), sayı kutusu (`src/bilesenler/SayiKutusu.tsx`), grafikte üçgen işaret, eksen altı değer ve eğik ad,
+  şablonda ön bilgi ve tahminlerde kalın yazı, sayı ile birimi ayırmayan `src/kutuphane/birim.ts`.

@@ -73,7 +73,30 @@ describe('düzenek', () => {
     b.beklet()
     expect(b.bekleme).toBe(0)
     for (let t = 0; t < 4; t += 0.05) b.ilerle(0.05)
-    expect([b.bekleme, b.akim]).toEqual([null, 0])
+    expect([b.bekleme, b.akim, b.beklendi]).toEqual([null, 0, 4])
+    b.beklet()
+    b.ilerle(0.5)
+    b.degistir({ parlaklik: 1 })
+    expect([b.bekleme, b.beklendi]).toEqual([null, null])
+  })
+  it('"Sıfır noktasını ara" sıfırdan önceki 0,10 V adımında durur; son adım öğrenciye kalır', () => {
+    for (const [m, i, bas, son] of [
+      ['sezyum', 'mor', 6, -0.8], ['sezyum', 'mor', -0.37, -0.8], ['sezyum', 'mor', -2, -0.8], ['magnezyum', 'morotesi1', 0, -0.3],
+      ['kalsiyum', 'mor', 0, 0], ['potasyum', 'morotesi2', 0, -2.6], ['magnezyum', 'mor', 0, 0],
+    ] as [MetalId, IsikId, number, number][]) {
+      const b = kur(m, i, 1, bas)
+      b.ara()
+      for (let t = 0; t < 15; t += 0.1) b.ilerle(0.1)
+      expect([b.gerilim, b.araniyor], `${m} ${i} ${bas}`).toEqual([son, false])
+    }
+  })
+  it('arama sürerken gerilim elle değişirse arama kesilir', () => {
+    const b = kur('sezyum', 'morotesi2', 1, 0)
+    b.ara()
+    for (let t = 0; t < 1; t += 0.1) b.ilerle(0.1)
+    b.degistir({ gerilim: 1 })
+    for (let t = 0; t < 2; t += 0.1) b.ilerle(0.1)
+    expect([b.gerilim, b.araniyor]).toEqual([1, false])
   })
   it('görev açılınca başlangıç durumuna döner, görüntü seçimi korunur', () => {
     const b = kur('magnezyum', 'mor', 4, 2)

@@ -30,12 +30,12 @@ export function useTezgah(ilk: Ayar): Tezgah {
   useEffect(() => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) yap((x) => x.oynat(false))
   }, [yap])
-  // Göstergeler yalnızca tüp değişirken veya beklerken kendiliğinden değişir
+  // Göstergeler yalnızca tüp değişirken, beklerken veya arama sürerken kendiliğinden değişir
   useEffect(() => {
     let eski = false
     const t = setInterval(() => {
       if (cizimYok.current && b.hareketli) b.ilerle(0.1)
-      const h = b.gecis < 1 || b.bekleme !== null
+      const h = b.kosuyor
       if (h || eski) ciz((n) => n + 1)
       eski = h
     }, 100)

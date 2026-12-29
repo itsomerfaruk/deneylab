@@ -6,7 +6,7 @@ Son güncelleme: 29 Aralık 2026
 Dört fizik senaryosunun (F13, F24, F35, F16) hepsi onaylandı; senaryo aşaması bitti.
 Devre Laboratuvarı (F13) da fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
 Elektriği Üret (F24) de fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
-**Sıradaki iş:** Işık Elektron Söker mi? (F35) simülasyonu. Yeni sohbette, `f35` dalında; önce sahne, görünüm onayından sonra görevler.
+**Sıradaki iş:** Işık Elektron Söker mi? (F35) `f35` dalında bitti; proje sahibinin denemesi ve fizik öğretmeninin son kontrolü bekleniyor. İkisi de onaylamadan `main` ile birleştirilmez.
 **Sonrası:** F16. Teker teker; biri yayına girmeden ötekine başlanmaz.
 
 ## Aşama 0: Planlama
@@ -68,10 +68,11 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
 - [ ] Işık Elektron Söker mi? (F35), `f35` dalında
   - [x] Hesaplar ve testleri (`src/moduller/f35/fizik.ts`, `benzetim.ts`)
   - [x] 3B sahne: fotosel, ışık kaynağı, gerilim kaynağı, nanoampermetre, voltmetre (`src/moduller/f35/sahne/`)
-  - [ ] Proje sahibinin görünüm onayı (geçici sayfa: `src/sayfalar/F35Deneme.tsx`, onaydan sonra silinir)
-  - [ ] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
+  - [x] Proje sahibinin görünüm onayı (29 Aralık 2026)
+  - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
   - [ ] Proje sahibinin onayı
   - [ ] Fizik öğretmeninin son kontrolü
+  - [ ] `main` ile birleştirme
 - [ ] Deprem ve Rezonans (F16)
 - [ ] Kalan simülasyonlar. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar
 

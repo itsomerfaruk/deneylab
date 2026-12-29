@@ -33,7 +33,7 @@ function Secenekler({
   dar?: boolean
 }) {
   return (
-    <RadioGroup aria-label={etiket} value={deger ?? ''} onValueChange={sec} disabled={kilitli} className={cn(dar ? 'mt-3 gap-2' : 'mt-6 max-w-2xl')}>
+    <RadioGroup aria-label={etiket.replaceAll('**', '')} value={deger ?? ''} onValueChange={sec} disabled={kilitli} className={cn(dar ? 'mt-3 gap-2' : 'mt-6 max-w-2xl')}>
       {secenekler.map((s) => (
         <div key={s.id}>
           <RadioCard value={s.id} className={cn('w-full', dar && 'min-h-12 gap-3 px-3.5 py-2.5 text-base')}>
@@ -350,7 +350,7 @@ export function SimulasyonSablonu({ modul: m, gorev }: { modul: Modul; gorev?: n
           <>
             {m.onBilgi && (
               <div className="mt-6 max-w-2xl">
-                <Not>{m.onBilgi}</Not>
+                <Not><Kalin>{m.onBilgi}</Kalin></Not>
               </div>
             )}
             <p className="mt-6 max-w-2xl text-xl">{m.soru.metin}</p>
@@ -372,7 +372,7 @@ export function SimulasyonSablonu({ modul: m, gorev }: { modul: Modul; gorev?: n
           <>
             {m.tahminler.map((t) => (
               <section key={t.id} className="mt-6 border-t pt-6 first-of-type:border-t-0 first-of-type:pt-0">
-                <p className="max-w-2xl text-xl">{t.metin}</p>
+                <p className="max-w-2xl text-xl"><Kalin>{t.metin}</Kalin></p>
                 <Secenekler
                   etiket={t.metin}
                   secenekler={t.secenekler}

@@ -1,6 +1,6 @@
 import type { Ayar } from './baslangic'
 import { BASLA } from './baslangic'
-import { ISIKLAR, akim, gerilimSinirla, kinetik } from './fizik'
+import { ISIKLAR, akim, gerilimSinirla, kinetik, type Parlaklik } from './fizik'
 
 /** Fotonun mercekten metale, elektronun metalden toplayıcı uca aldığı yol (cm); sahnedeki yerleşimle aynıdır */
 export const YOL = { foton: 14, elektron: 5.6 }
@@ -15,6 +15,8 @@ const ELEKTRON_HIZ = 3.6
 /** Çok yavaş elektronlar ekranda takılı kalmasın diye en küçük enerji (eV) */
 const EN_YAVAS = 0.05
 const ADIM = 1 / 60
+/** "Sıfır noktasını ara": her adımın büyüklüğü (V) ve süresi (s) */
+const ARAMA = { adim: 0.1, sure: 0.3 }
 
 export interface Foton {
   /** Mercekten uzaklık (cm) ve demetin içindeki yeri (-1..1) */
@@ -43,6 +45,11 @@ export class Benzetim implements Ayar {
   gecis = 1
   /** "1 saat beklet" sürerken 0-1, yoksa null */
   bekleme: number | null = null
+  /** Bir saatin tamamı geçtiyse hangi parlaklıkta beklendiği; ayar değişince silinir */
+  beklendi: Parlaklik | null = null
+  /** Yardım, gerilimi adım adım eksiye alıyor */
+  araniyor = false
+  private aramaSaati = 0
   /** Tanecikler hareket ediyor mu? Durunca görüntü o andaki hâliyle kalır. */
   oynuyor = true
   yakin = false
@@ -65,6 +72,7 @@ export class Benzetim implements Ayar {
   metalSec(metal: Ayar['metal']) {
     if (metal === this.metal) return
     this.metal = metal
+    this.kes()
     this.gerilim = this.gecis = 0
     this.bosalt()
   }
@@ -72,30 +80,66 @@ export class Benzetim implements Ayar {
   isikSec(isik: Ayar['isik']) {
     if (isik === this.isik) return
     this.isik = isik
+    this.kes()
     this.gerilim = 0
     this.bosalt()
     this.tazele()
   }
   degistir(a: Partial<Pick<Ayar, 'parlaklik' | 'acik' | 'gerilim'>>) {
+    this.kes()
+    this.ayarla(a)
+  }
+  private ayarla(a: Partial<Ayar>) {
     Object.assign(this, a)
     this.gerilim = gerilimSinirla(this.gerilim)
     if (!this.oynuyor) this.bosalt()
     this.tazele()
   }
+  /** Süren bekletme ve arama, öğrenci bir ayara dokununca kesilir */
+  private kes() {
+    this.bekleme = this.beklendi = null
+    this.araniyor = false
+  }
   beklet() {
-    if (this.acik && this.gecis >= 1) this.bekleme = 0
+    if (!this.hazir) return
+    this.kes()
+    this.bekleme = 0
+  }
+  /** Gerilimi 0,10 V'luk adımlarla eksiye alır ve akım sıfırlanmadan önceki adımda durur; son adımı öğrenci yapar */
+  ara() {
+    if (this.akim === 0 && this.gerilim >= 0) return
+    this.kes()
+    if (this.gerilim > 0 || this.akim === 0) this.ayarla({ gerilim: 0 })
+    this.araniyor = true
+    this.aramaSaati = 0
+  }
+  private aramaAdimi(dt: number) {
+    this.aramaSaati += dt
+    if (this.aramaSaati < ARAMA.sure) return
+    this.aramaSaati = 0
+    const sonraki = gerilimSinirla(Math.ceil((this.gerilim - ARAMA.adim) * 10 - 1e-6) / 10)
+    if (akim(this.metal, this.isik, this.parlaklik, sonraki) > 0) this.ayarla({ gerilim: sonraki })
+    else this.araniyor = false
   }
   oynat(oynuyor: boolean) {
     this.oynuyor = oynuyor
     this.tazele()
   }
 
+  /** Işık açık ve tüp yerinde: göstergeler okunabilir */
+  get hazir() {
+    return this.acik && this.gecis >= 1
+  }
   /** Ampermetrenin okuduğu akım (nA) */
   get akim() {
-    return this.acik && this.gecis >= 1 ? akim(this.metal, this.isik, this.parlaklik, this.gerilim) : 0
+    return this.hazir ? akim(this.metal, this.isik, this.parlaklik, this.gerilim) : 0
+  }
+  /** Göstergeleri değiştiren bir iş sürüyor mu? */
+  get kosuyor() {
+    return this.gecis < 1 || this.bekleme !== null || this.araniyor
   }
   get hareketli() {
-    return this.gecis < 1 || this.bekleme !== null || (this.oynuyor && (this.acik || this.fotonlar.length + this.elektronlar.length > 0))
+    return this.kosuyor || (this.oynuyor && (this.acik || this.fotonlar.length + this.elektronlar.length > 0))
   }
 
   ilerle(dt: number) {
@@ -106,8 +150,12 @@ export class Benzetim implements Ayar {
     }
     if (this.bekleme !== null) {
       this.bekleme += dt / BEKLEME
-      if (this.bekleme >= 1) this.bekleme = null
+      if (this.bekleme >= 1) {
+        this.bekleme = null
+        this.beklendi = this.parlaklik
+      }
     }
+    if (this.araniyor) this.aramaAdimi(dt)
     if (this.oynuyor) this.akit(dt)
   }
 

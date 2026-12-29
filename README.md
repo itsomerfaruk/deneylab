@@ -30,6 +30,7 @@ Proje hazırlık aşamasındadır; henüz çalışan bir site yoktur. Güncel du
 | [docs/YOL-HARITASI.md](docs/YOL-HARITASI.md) | Yapılacaklar ve ilerleme |
 | [docs/haritalar/](docs/haritalar/) | Ders ders seçilen simülasyonlar ve gerekçeleri |
 | [veri/simulasyonlar.json](veri/simulasyonlar.json) | Aynı listenin sitenin kullanacağı veri hali |
+| [arsiv/eski-karsilama/](arsiv/eski-karsilama/) | İlk karşılama sayfası ve yeniden yapım notları. İçindeki sayılar ve yorumlar gerçek değildir |
 
 ## Katkı
 

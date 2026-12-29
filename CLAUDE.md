@@ -19,6 +19,7 @@ adım yönlendirir, neden-sonuç ilişkisini açıklar ve bilinen bir kavram yan
 | 2 | `docs/PROJE.md` | Bütün kararlar ve kurallar |
 | 3 | `veri/simulasyonlar.json` | 89 simülasyonun listesi: sınıf, kazanım, yanılgı, durum |
 | 4 | `docs/haritalar/<ders>.md` | Seçimlerin gerekçesi. Yalnızca üzerinde çalıştığın dersi oku |
+| 5 | `arsiv/eski-karsilama/NOTLAR.md` | Yalnızca karşılama sayfası üzerinde çalışırken: neyi koru, neyi düzelt |
 
 ## Kiminle çalışıyorsun?
 

@@ -17,7 +17,7 @@ Son güncelleme: 29 Aralık 2026
 ## Aşama 1: Site iskeleti
 
 - [ ] React, TypeScript, Vite, Tailwind CSS ve shadcn/ui kurulumu
-- [ ] Karşılama sayfasının taşınması ve düzeltilmesi (`PROJE.md`, bölüm 8)
+- [ ] Karşılama sayfasının yeniden kurulması (`arsiv/eski-karsilama/NOTLAR.md`)
 - [ ] Sınıf > ders > simülasyon listesi > simülasyon sayfası yolu
 - [ ] İlk 15 simülasyonun listede görünmesi; hazır olmayanlar "Yakında"
 - [ ] Beş adımlı ortak simülasyon sayfası şablonu

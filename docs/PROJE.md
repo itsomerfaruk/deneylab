@@ -109,22 +109,13 @@ oradaki 5 numara, burada F5'tir.
 12. sınıf içeriği yeni programa geçince büyük ölçüde değişecek; haritalarda her 12. sınıf simülasyonunun
 yeni karşılığı yazılıdır.
 
-## 8. Karşılama sayfası (index.html)
+## 8. Karşılama sayfası
 
-Eldeki sayfanın düzeni, renkleri ve yazı tipleri korunur; React'e taşınır. Eski `index.html`, içinde uydurma
-bilgiler olduğu için depoya konmadı; proje sahibi sohbete ekler. Yapılacaklar:
+Yeni sayfa React ile sıfırdan kurulur. Eski sayfanın düzeni, renkleri ve yazı tipleri korunur; içeriği
+yenilenir.
 
-1. Uydurma olanları kaldır: "12.480 kişi", "4,9" puan, "Ankara" öğretmen yorumu, "A.Ş.", "Tüm hakları saklıdır"
-2. Sınıf ve ders kartlarını haritalardaki gerçek konularla değiştir
-3. Kartları tıklanabilir yap: sınıf, ders, simülasyon listesi, simülasyon
-4. "Önce Konuyu Öğren, Sonra Deneyimle" başlığını öğrenme akışına uyarla. Öneri: "Tahmin Et, Dene, Nedenini Keşfet"
-5. Ana görseldeki hatalı elektrik alanı çizimini gerçek bir simülasyon görüntüsüyle değiştir
-6. "Hemen Keşfet" ve "Bize Ulaşın" düğmelerini gerçek hedeflere bağla
-7. "Dersler" bağlantısı sınıf sekmelerini üst menünün altında bırakıyor; hedefi düzelt
-8. Turkuaz yazıların kontrastını artır (2,2-2,4; hedef en az 4,5)
-9. Tailwind'i siteye derleyerek ekle, CDN'i kaldır
-10. Alt bilgideki gizlilik ve koşul metinlerini gerçek sayfalara bağla
-11. JavaScript çalışmadığında içerik görünmez kalmasın
+- Eski sayfa: `arsiv/eski-karsilama/index.html` (yalnızca tasarım örneği, değiştirilmez, yayımlanmaz)
+- Korunacaklar, kaldırılacaklar, düzeltmeler ve doğru konular: `arsiv/eski-karsilama/NOTLAR.md`
 
 ## 9. Açık sorular
 

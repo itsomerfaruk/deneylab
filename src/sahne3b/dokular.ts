@@ -81,3 +81,20 @@ export function golge(w: number, d: number, guc = 0.5, ic = 0.35) {
   m.position.y = 0.02
   return m
 }
+
+const YEDI = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg']
+/** Yedi parçalı gösterge rakamı */
+export function rakam(c: CanvasRenderingContext2D, n: number, x: number, y: number, w: number, h: number, renk: string) {
+  const k = w * 0.17
+  const y2 = h / 2
+  const s: Record<string, [number, number, number, number]> = {
+    a: [k, 0, w - 2 * k, k], g: [k, y2 - k / 2, w - 2 * k, k], d: [k, h - k, w - 2 * k, k],
+    f: [0, k, k, y2 - 1.4 * k], b: [w - k, k, k, y2 - 1.4 * k], e: [0, y2 + 0.4 * k, k, y2 - 1.4 * k], c: [w - k, y2 + 0.4 * k, k, y2 - 1.4 * k],
+  }
+  c.save()
+  c.translate(x, y)
+  c.transform(1, 0, -0.09, 1, h * 0.09, 0)
+  c.fillStyle = renk
+  for (const p of YEDI[n]) c.fillRect(...s[p])
+  c.restore()
+}

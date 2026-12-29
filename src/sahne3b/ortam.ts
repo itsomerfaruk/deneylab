@@ -42,7 +42,8 @@ export function cevreYap(gl: THREE.WebGLRenderer) {
   return { keskin: hedef.texture, yumusak }
 }
 
-export function odaYap() {
+/** masa verilmezse açık renk laboratuvar masası kullanılır */
+export function odaYap(duvarZ = DUVAR_Z, masaMal?: THREE.Material) {
   const g = new THREE.Group()
   // 1 cm ve 5 cm aralıklı kareli pano
   const kare = tuval(1000, 1000, (c) => {
@@ -60,11 +61,11 @@ export function odaYap() {
   kare.wrapS = kare.wrapT = THREE.RepeatWrapping
   kare.repeat.set(20, 12)
   const duvar = new THREE.Mesh(new THREE.PlaneGeometry(400, 240), new THREE.MeshStandardMaterial({ map: kare, roughness: 0.85, envMapIntensity: 0.55 }))
-  duvar.position.set(0, 60, DUVAR_Z)
+  duvar.position.set(0, 60, duvarZ)
   duvar.receiveShadow = true
-  const masa = new THREE.Mesh(new THREE.PlaneGeometry(400, 160), new THREE.MeshPhysicalMaterial({ color: '#dfe1e7', roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.18, envMapIntensity: 0.8 }))
+  const masa = new THREE.Mesh(new THREE.PlaneGeometry(400, 160), masaMal ?? new THREE.MeshPhysicalMaterial({ color: '#dfe1e7', roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.18, envMapIntensity: 0.8 }))
   masa.rotation.x = -Math.PI / 2
-  masa.position.set(0, 0, DUVAR_Z + 80)
+  masa.position.set(0, 0, duvarZ + 80)
   masa.receiveShadow = true
   // Işığın duvarda eşit yayılmaması: sol üst aydınlık, kenarlar loş
   const isik = new THREE.Mesh(
@@ -78,7 +79,7 @@ export function odaYap() {
       c.fillRect(0, 0, 256, 256)
     }) }),
   )
-  isik.position.set(0, 30, DUVAR_Z + 0.05)
+  isik.position.set(0, 30, duvarZ + 0.05)
   g.add(isik)
   // Masa ile duvarın birleştiği yerde yumuşak karanlık
   const dip = new THREE.Mesh(
@@ -92,7 +93,7 @@ export function odaYap() {
     }) }),
   )
   dip.rotation.x = -Math.PI / 2
-  dip.position.set(0, 0.015, DUVAR_Z + 4.5)
+  dip.position.set(0, 0.015, duvarZ + 4.5)
   g.add(duvar, masa, dip)
   return g
 }

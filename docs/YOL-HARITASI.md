@@ -50,8 +50,8 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
   - [x] F13 senaryosu ve öğretmen onayı
   - [x] F24, F35 ve F16 senaryoları ve öğretmen onayı
 - [ ] Devre Laboratuvarı (F13)
-  - [ ] Hesaplar ve testleri
-  - [ ] Sahne ve proje sahibinin görünüm onayı
+  - [x] Hesaplar ve testleri (`src/moduller/f13/fizik.ts`, `devre.ts`)
+  - [ ] Sahne (hazır, `f13` dalında; önizleme: `onizleme.html`) ve proje sahibinin görünüm onayı
   - [ ] Görevlerin şablona bağlanması
   - [ ] Proje sahibinin denemesi, öğretmenin son kontrolü, yayın
 - [ ] Elektriği Üret (F24)

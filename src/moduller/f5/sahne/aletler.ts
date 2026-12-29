@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { BEHER, duzeydenBoy } from '../fizik'
 import { TERAZI_X } from '../masa'
-import { golge, tuval, YAZI } from '@/sahne3b/dokular'
+import { golge, rakam, tuval, YAZI } from '@/sahne3b/dokular'
 
 const krom = () => new THREE.MeshStandardMaterial({ color: '#d9dde2', metalness: 1, roughness: 0.16 })
 const plastik = (renk: string, r = 0.45) => new THREE.MeshPhysicalMaterial({ color: renk, roughness: r, clearcoat: 0.25, clearcoatRoughness: 0.4 })
@@ -143,22 +143,6 @@ export function destekYap() {
   g.add(taban, cubuk, somun, kol, gl)
   golgeli(g)
   return { grup: g, kol }
-}
-
-const YEDI = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg']
-function rakam(c: CanvasRenderingContext2D, n: number, x: number, y: number, w: number, h: number, renk: string) {
-  const k = w * 0.17
-  const y2 = h / 2
-  const s: Record<string, [number, number, number, number]> = {
-    a: [k, 0, w - 2 * k, k], g: [k, y2 - k / 2, w - 2 * k, k], d: [k, h - k, w - 2 * k, k],
-    f: [0, k, k, y2 - 1.4 * k], b: [w - k, k, k, y2 - 1.4 * k], e: [0, y2 + 0.4 * k, k, y2 - 1.4 * k], c: [w - k, y2 + 0.4 * k, k, y2 - 1.4 * k],
-  }
-  c.save()
-  c.translate(x, y)
-  c.transform(1, 0, -0.09, 1, h * 0.09, 0)
-  c.fillStyle = renk
-  for (const p of YEDI[n]) c.fillRect(...s[p])
-  c.restore()
 }
 
 /** Dijital laboratuvar terazisi: çelik kefe, sıvı kristal ekran, düğmeler */

@@ -1,17 +1,31 @@
-import type { Modul } from './tipler'
+import type { Gorev, Modul, Soru, Veri } from './tipler'
 
 export interface Ilerleme {
   /** Ekrandaki adım, 0-4 */
   adim: number
   soru: string | null
-  tahmin: string | null
-  /** Deneye geçildi mi? Geçildiyse soru ve tahmin değiştirilemez. */
+  tahminler: Record<string, string>
+  /** Deneye geçildi mi? Geçildiyse soru ve tahminler değiştirilemez. */
   deneyBasladi: boolean
-  gorevler: string[]
-  aktarma: string | null
+  /** Ekranda açık olan görevin sırası */
+  gorev: number
+  /** Ölçümleri tamamlanan görevler */
+  olcumler: string[]
+  /** Görev sorularına verilen son yanıtlar */
+  secimler: Record<string, string>
+  aktarmalar: Record<string, string>
+  veri: Veri
 }
 
-export const BOS: Ilerleme = { adim: 0, soru: null, tahmin: null, deneyBasladi: false, gorevler: [], aktarma: null }
+export const BOS: Ilerleme = {
+  adim: 0, soru: null, tahminler: {}, deneyBasladi: false, gorev: 0, olcumler: [], secimler: {}, aktarmalar: {}, veri: {},
+}
+
+export const secilen = (s: Soru, id: string | null | undefined) => s.secenekler.find((x) => x.id === id)
+const dogruMu = (s: Soru, id: string | undefined) => !!secilen(s, id)?.dogru
+
+export const gorevBittiMi = (g: Gorev, d: Ilerleme) =>
+  d.olcumler.includes(g.id) && (!g.soru || dogruMu(g.soru, d.secimler[g.id]))
 
 /** Adımın işi bitti mi? Sonraki adım ancak bu bittiğinde açılır. */
 export function bittiMi(m: Modul, d: Ilerleme, adim: number): boolean {
@@ -19,13 +33,13 @@ export function bittiMi(m: Modul, d: Ilerleme, adim: number): boolean {
     case 0:
       return d.soru !== null
     case 1:
-      return d.tahmin !== null
+      return m.tahminler.every((t) => !!secilen(t, d.tahminler[t.id]))
     case 2:
-      return m.deney.gorevler.every((g) => d.gorevler.includes(g.id))
+      return m.deney.gorevler.every((g) => gorevBittiMi(g, d))
     case 3:
       return true
     default:
-      return m.aktarma.secenekler.some((s) => s.id === d.aktarma && s.dogru)
+      return m.aktarmalar.every((a) => dogruMu(a, d.aktarmalar[a.id]))
   }
 }
 
@@ -34,21 +48,25 @@ export function acikMi(m: Modul, d: Ilerleme, adim: number): boolean {
   return true
 }
 
-const anahtar = (id: string) => `deneylab:ilerleme:${id}`
+const anahtar = (id: string) => `deneylab:ilerleme:2:${id}`
+const nesne = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x)
 
 /** Kayıt bozuksa veya modül değişmişse baştan başlar. */
 export function oku(m: Modul): Ilerleme {
   try {
     const d = { ...BOS, ...JSON.parse(localStorage.getItem(anahtar(m.id)) ?? 'null') } as Ilerleme
-    const varMi = (liste: { id: string }[], id: string | null) => id === null || liste.some((x) => x.id === id)
+    const uygun = (sorular: Soru[], y: unknown) =>
+      nesne(y) && Object.entries(y).every(([k, v]) => sorular.some((s) => s.id === k && secilen(s, v as string)))
+    const gorevSorulari = m.deney.gorevler.flatMap((g) => (g.soru ? [{ ...g.soru, id: g.id }] : []))
     if (
-      !Array.isArray(d.gorevler) ||
-      !Number.isInteger(d.adim) ||
-      d.adim < 0 ||
-      d.adim > 4 ||
-      !varMi(m.soru.secenekler, d.soru) ||
-      !varMi(m.tahmin.secenekler, d.tahmin) ||
-      !varMi(m.aktarma.secenekler, d.aktarma) ||
+      !Array.isArray(d.olcumler) ||
+      !nesne(d.veri) ||
+      !Number.isInteger(d.adim) || d.adim < 0 || d.adim > 4 ||
+      !Number.isInteger(d.gorev) || !m.deney.gorevler[d.gorev] ||
+      (d.soru !== null && !secilen(m.soru, d.soru)) ||
+      !uygun(m.tahminler, d.tahminler) ||
+      !uygun(m.aktarmalar, d.aktarmalar) ||
+      !uygun(gorevSorulari, d.secimler) ||
       !acikMi(m, d, d.adim)
     )
       return BOS

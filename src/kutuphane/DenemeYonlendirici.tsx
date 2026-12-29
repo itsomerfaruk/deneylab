@@ -7,7 +7,7 @@ import { NavigationType, Router, type To } from 'react-router'
  */
 const hashten = (h: string) => {
   const ad = h.replace(/^#/, '')
-  if (ad === 'f5-sahne') return { pathname: '/f5-sahne', hash: '' }
+  if (ad === 'f5-onizleme') return { pathname: '/f5-onizleme', hash: '' }
   return /^sinif-|^sablon$/.test(ad)
     ? { pathname: '/' + ad.replaceAll('-', '/'), hash: '' }
     : { pathname: '/', hash: ad ? '#' + ad : '' }
@@ -16,7 +16,7 @@ const hashten = (h: string) => {
 const hashe = (to: To) => {
   const { pathname = '/', hash = '' } =
     typeof to === 'string' ? { pathname: to.split('#')[0] || '/', hash: to.includes('#') ? '#' + to.split('#')[1] : '' } : to
-  if (pathname === '/f5-sahne') return '#f5-sahne'
+  if (pathname === '/f5-onizleme') return '#f5-onizleme'
   return pathname === '/' ? hash || '#' : '#' + pathname.slice(1).replaceAll('/', '-')
 }
 

@@ -1,7 +1,7 @@
 import { BEHER_KESIT, BEHER, CISIMLER, SIVILAR, batanHacim, boyu, dinamometre, duzey, hacim, kesit, type Bicim, type CisimId, type SiviId } from './fizik'
 
-/** masada: rafta bekliyor · terazide · serbest: suya bırakıldı · asili: dinamometreye bağlı */
-export type Yer = 'masada' | 'terazide' | 'serbest' | 'asili'
+/** masada: rafta bekliyor · elde: sürükleniyor · terazide · serbest: suya bırakıldı · asili: dinamometreye bağlı */
+export type Yer = 'masada' | 'elde' | 'terazide' | 'serbest' | 'asili'
 export type Duzenek = 'birak' | 'olc'
 export const BASLANGIC_ML: Record<Duzenek, number> = { birak: 700, olc: BEHER.tasmaMl }
 
@@ -10,6 +10,7 @@ export const EN_DERIN = 8
 /** Asılı cismin havadaki yüksekliği: alt yüzü kabın ağzının biraz üstünde */
 export const HAVADA = BEHER.boy - BEHER.taban + 0.6
 const TASMA = BEHER.tasmaMl / BEHER_KESIT
+export const ORNEK_ML = 100
 const ADIM = 1 / 480
 /** Yer çekimi ivmesi: 10 m/s² = 1000 cm/s² */
 const CM_G = 1000
@@ -34,6 +35,13 @@ export class Benzetim {
   /** Taşma borusundaki anlık akış (mL/s) */
   akis = 0
   gosterge: number
+  /** Sürüklenen cismin ortasının sahnedeki yeri (cm) */
+  elX = 0
+  elY = 0
+  /** Terazide 100 cm³ su var mı? (Görev 2'deki karşılaştırma) */
+  ornekSu = false
+  /** Alt ve üst yüze etki eden kuvvet okları görünsün mü? */
+  oklar = false
   /** Yüzeydeki dalganın büyüklüğü (cm) */
   dalga = 0
   zaman = 0
@@ -60,11 +68,15 @@ export class Benzetim {
   get duzey() {
     return duzey(this.siviMl, this.suda ? this.bicim : null, this.y)
   }
+  get duzeyMl() {
+    return this.duzey * BEHER_KESIT
+  }
   get batan() {
     return this.suda ? batanHacim(this.bicim, this.duzey - this.y) : 0
   }
   /** Terazi boş kapla sıfırlandığı için yalnızca toplanan sıvının kütlesini gösterir */
   get terazi() {
+    if (this.ornekSu) return ORNEK_ML * this.yogunluk
     return this.duzenek === 'olc' ? this.toplananMl * this.yogunluk : this.yer === 'terazide' ? this.kutle : 0
   }
   get kuvvet() {
@@ -85,16 +97,38 @@ export class Benzetim {
     this.toplananMl = this.havadaMl = this.akis = this.v = 0
     this.y = this.hedef = HAVADA
     this.yer = this.duzenek === 'olc' ? 'asili' : 'masada'
+    this.ornekSu = this.oklar = false
     this.gosterge = this.kuvvet
   }
 
+  /** Cisim elle alınır; sudan çıkınca düzey eski yerine iner. */
+  al(x: number, y: number) {
+    this.yer = 'elde'
+    this.v = 0
+    this.elX = x
+    this.elY = y
+  }
+
+  masayaKoy() {
+    this.yer = 'masada'
+    this.v = 0
+  }
+
+  /** 100 cm³ suyu tartar; cisim masaya döner. */
+  suTart() {
+    this.masayaKoy()
+    this.ornekSu = true
+  }
+
   tart() {
+    this.ornekSu = false
     this.yer = 'terazide'
     this.v = 0
   }
 
   /** Cisim elle suya konup durgun bırakılır: alt noktası yüzeyde veya verilen derinlikte. */
   birak(altDerinlik = 0) {
+    this.ornekSu = false
     this.yer = 'serbest'
     this.v = 0
     const L = this.siviMl / BEHER_KESIT

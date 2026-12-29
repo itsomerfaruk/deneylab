@@ -7,6 +7,7 @@ import { existsSync } from 'node:fs'
 import { extname, join } from 'node:path'
 import AxeBuilder from '@axe-core/playwright'
 import { chromium } from 'playwright-core'
+import { f5Yuru } from './f5-yuru.mjs'
 
 // Sitenin alt klasörü derlenen sayfadan okunur
 const KOK = (await readFile('dist/index.html', 'utf8')).match(/src="([^"]*)assets\//)[1]
@@ -42,7 +43,7 @@ const bak = (kosul, ne) => {
 }
 
 const BOYUT = { telefon: [390, 844], bilgisayar: [1440, 900], tahta: [1920, 1080] }
-const SAYFALAR = ['/', '/sinif/9', '/sinif/12', '/sinif/9/fizik', '/sinif/11/kimya', '/sinif/10/biyoloji', '/sinif/9/fizik/f5', '/sinif/12/kimya/k4', '/sinif/11/biyoloji/b17', '/sablon', '/f5-sahne', '/olmayan-sayfa']
+const SAYFALAR = ['/', '/sinif/9', '/sinif/12', '/sinif/9/fizik', '/sinif/11/kimya', '/sinif/10/biyoloji', '/sinif/9/fizik/f5', '/sinif/12/kimya/k4', '/sinif/11/biyoloji/b17', '/sablon', '/f5-onizleme', '/olmayan-sayfa']
 
 async function yeni(boyut, ek = {}) {
   const [width, height] = BOYUT[boyut]
@@ -176,12 +177,20 @@ for (const boyut of Object.keys(BOYUT)) {
   await s.keyboard.press('Space')
   await devam.press('Enter')
   await s.getByRole('radio', { name: 'İkinci tahmin' }).click()
+  bak(await devam.isDisabled(), `${boyut} şablon: ikinci tahmin yapılmadan ilerleniyor`)
+  await s.getByRole('radio', { name: 'Değişir', exact: true }).click()
   await devam.click()
   await s.getByRole('heading', { name: 'Dene', exact: true }).waitFor()
   bak(await s.getByText('Bu bir modeldir; renkler ve boyutlar temsilîdir.').isVisible(), `${boyut} şablon: model uyarısı yok`)
   bak(await s.getByText('Bunu evde denemeyin').isVisible(), `${boyut} şablon: güvenlik uyarısı yok`)
   bak(await devam.isDisabled(), `${boyut} şablon: görevler bitmeden ilerlenebiliyor`)
   for (const n of [1, 2, 3]) await s.getByRole('button', { name: `${n}. görevi tamamla` }).click()
+  bak(await s.getByText('2 / 3 tamamlandı').isVisible(), `${boyut} şablon: sorusu yanıtlanmayan görev bitti sayılıyor`)
+  await s.getByRole('button', { name: 'Sonraki görev' }).click()
+  await s.getByRole('button', { name: 'Sonraki görev' }).click()
+  await s.getByRole('radio', { name: 'Veriye uymayan sonuç' }).click()
+  bak(await devam.isDisabled(), `${boyut} şablon: yanlış görev yanıtıyla ilerleniyor`)
+  await s.getByRole('radio', { name: 'Veriye uyan sonuç' }).click()
   await s.reload()
   bak(await s.getByText('3 / 3 tamamlandı').isVisible(), `${boyut} şablon: yenileyince ilerleme kayboldu`)
   const axe = await new AxeBuilder({ page: s }).withTags(['wcag2a', 'wcag2aa']).analyze()
@@ -195,6 +204,7 @@ for (const boyut of Object.keys(BOYUT)) {
   await s.getByRole('radio', { name: 'Yanlış yanıt' }).click()
   bak(await s.getByText('yeniden dene', { exact: false }).first().isVisible(), `${boyut} şablon: yanlış yanıt uyarısı yok`)
   await s.getByRole('radio', { name: 'Doğru yanıt' }).click()
+  await s.getByRole('radio', { name: 'Uyan sonuç' }).click()
   bak(await s.getByText('Beş adımı da tamamladın').isVisible(), `${boyut} şablon: bitiş iletisi yok`)
   bak((await s.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, `${boyut} şablon: yana taşma`)
   await s.getByRole('button', { name: 'Baştan başla' }).click()
@@ -202,40 +212,28 @@ for (const boyut of Object.keys(BOYUT)) {
   await s.context().close()
 }
 
-// F5 sahnesi: üç boyutta da çizilir; dinamometre ve terazi senaryodaki değerleri gösterir
+// F5 baştan sona: her boyutta bir öğrenci gibi yürünür (araclar/f5-yuru.mjs)
 for (const boyut of Object.keys(BOYUT)) {
   const s = await yeni(boyut)
-  await s.goto(TABAN + '/f5-sahne', { waitUntil: 'networkidle' })
-  await s.waitForSelector('canvas', { timeout: 60000 })
-  await s.getByRole('button', { name: 'Düşük' }).click()
-  await s.waitForTimeout(1500)
-  const deger = (ad) => s.locator('dl div', { hasText: ad }).locator('dd').first().innerText()
-  const bekle = async (ad, istenen, ne) => {
-    let son
-    for (let i = 0; i < 240; i++) {
-      son = await deger(ad)
-      if (son === istenen) break
-      await s.waitForTimeout(250)
-    }
-    bak(son === istenen, `${boyut} F5 ${ne}: ${ad} ${son}, beklenen ${istenen}`)
-  }
-  await bekle('Dinamometre', '2,70 N', 'havada')
-  await s.locator('#derinlik').fill('4')
-  await bekle('Terazi', '100 g', 'batınca')
-  await bekle('Dinamometre', '1,70 N', 'batınca')
-  await s.locator('#derinlik').press('End') // klavyeyle en derine
-  await s.waitForTimeout(6000)
-  await bekle('Dinamometre', '1,70 N', '8 cm derinde')
-  await s.getByRole('button', { name: 'Zeytinyağı' }).click()
-  await bekle('Terazi', '0 g', 'yeni denemede')
-  await s.getByRole('button', { name: 'Tart ve bırak (Görev 1-2)' }).click()
-  await s.getByRole('button', { name: 'Teraziye koy' }).click()
-  await bekle('Terazi', '120 g', 'büyük kutu')
-  await s.getByRole('button', { name: 'Suya bırak' }).click()
-  await bekle('Beherdeki düzey', '820 mL', 'büyük kutu yüzerken')
-  // Tuval boş değil: ortasında birbirinden farklı renkler var
-  const png = await s.locator('canvas').screenshot()
-  bak(png.length > 40000, `${boyut} F5: sahne boş görünüyor (${png.length} bayt)`)
+  await s.goto(TABAN + '/f5-onizleme')
+  await s.getByText('Bir arkadaşın şöyle diyor').waitFor()
+  // Yavaş makinede çizim beklenmesin diye en düşük kalite seçilir (telefonda kendiliğinden düşer)
+  await f5Yuru(s, {
+    etiket: boyut,
+    bak,
+    surukle: true,
+    dusukKalite: boyut !== 'telefon',
+    foto: async (ad) => {
+      const tasan = await s.evaluate(() =>
+        [...document.querySelectorAll('main p, main button, main [role=region], main table, main input')]
+          .filter((e) => e.offsetParent && e.getBoundingClientRect().right > innerWidth + 1)
+          .map((e) => e.textContent.trim().slice(0, 40) || e.id),
+      )
+      bak(!tasan.length, `${boyut} F5 ${ad}: yana taşan: ${tasan.join(' / ')}`)
+      const axe = await new AxeBuilder({ page: s }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze()
+      bak(!axe.violations.length, `${boyut} F5 ${ad}: ${axe.violations.map((v) => `${v.id} → ${v.nodes[0].target}`).join('; ')}`)
+    },
+  }).catch((e) => hatalar.push(`${boyut} F5 yarıda kaldı: ${e.message.slice(0, 300)}`))
   await s.context().close()
 }
 

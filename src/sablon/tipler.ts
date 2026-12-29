@@ -1,17 +1,54 @@
-import type { ComponentType } from 'react'
+import type { ComponentType, PropsWithChildren } from 'react'
+
+export interface Bildirim {
+  baslik: string
+  metin: string
+}
+/** Modülün deneyde topladığı veri. Yalnızca öğrencinin tarayıcısında saklanır. */
+export type Veri = Record<string, unknown>
 
 export interface Secenek {
   id: string
   metin: string
+  dogru?: boolean
+  /** Seçilir seçilmez çıkan, sonucu söylemeyen karşılık */
+  karsilik?: Bildirim
+  /** Bu yanıta özel geri bildirim. İşlev verilirse öğrencinin kendi ölçümleriyle yazılır. */
+  geriBildirim?: Bildirim | ((veri: Veri) => Bildirim)
 }
 
-/** Deney sahnesinin şablondan aldığı bilgiler. */
+export interface Soru {
+  id: string
+  metin: string
+  secenekler: Secenek[]
+}
+
+/** Deney sahnesinin ve görev panellerinin şablondan aldığı bilgiler. */
 export interface SahneProps {
-  /** Öğrenci bir görevi gerçekten yaptığında çağrılır. */
+  /** Ekranda açık olan görevin kimliği */
+  aktif: string
+  /** Öğrenci görevin ölçümlerini gerçekten yaptığında çağrılır. */
   gorevTamamla: (id: string) => void
   tamamlananlar: string[]
-  /** 2. adımda seçilen tahminin kimliği */
-  tahmin: string
+  /** 2. adımdaki tahminler: soru kimliği → seçenek kimliği */
+  tahminler: Record<string, string>
+  /** Görev sorularına verilen son yanıtlar: görev kimliği → seçenek kimliği */
+  secimler: Record<string, string>
+  veri: Veri
+  veriYaz: (yeni: (eski: Veri) => Veri) => void
+}
+
+export interface Gorev {
+  id: string
+  baslik?: string
+  metin: string
+  ipucu?: string
+  /** Görevin düğmeleri ve ölçüm tablosu; sahnenin yanında, görev metninin altında durur */
+  Panel?: ComponentType<SahneProps>
+  /** Görevi bitiren, yanıtı denetlenen soru. Ölçümler bitince açılır. */
+  soru?: Soru
+  /** Soru ölçümden önce hipotez olarak sorulur; geri bildirimi ölçümden sonra gelir. */
+  hipotez?: boolean
 }
 
 /** Bir simülasyonun bütün içeriği. Metinler öğretmen onaylı senaryodan gelir. */
@@ -24,20 +61,20 @@ export interface Modul {
   modelUyarisi?: boolean
   /** Kimya: gözlük, eldiven, "Bunu evde denemeyin" gibi uyarılar */
   guvenlik?: string[]
-  soru: { metin: string; secenekler: Secenek[] }
-  tahmin: { metin: string; secenekler: Secenek[] }
+  soru: Soru
+  tahminler: Soru[]
   deney: {
+    /** Sahne ile panellerin ortak durumunu tutar */
+    Saglayici?: ComponentType<PropsWithChildren<SahneProps>>
     Sahne: ComponentType<SahneProps>
-    gorevler: { id: string; metin: string; ipucu?: string }[]
+    gorevler: Gorev[]
   }
   aciklama: {
-    /** Tahmin seçeneğinin kimliğine göre o yanılgıya özel geri bildirim */
-    geriBildirim: Record<string, string>
     zincir: { neden: string; sonuc: string }[]
     ozet: string[]
+    /** İsteyen öğrencinin açtığı bölüm */
+    matematik?: string[]
   }
-  aktarma: {
-    metin: string
-    secenekler: (Secenek & { dogru: boolean; geriBildirim: string })[]
-  }
+  aktarmalar: Soru[]
+  kapanis?: string
 }

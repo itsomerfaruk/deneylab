@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { BEHER, duzeydenBoy } from '../fizik'
+import { TERAZI_X } from '../masa'
 import { golge, tuval, YAZI } from './dokular'
 
 const krom = () => new THREE.MeshStandardMaterial({ color: '#d9dde2', metalness: 1, roughness: 0.16 })
@@ -161,7 +162,7 @@ function rakam(c: CanvasRenderingContext2D, n: number, x: number, y: number, w: 
 }
 
 /** Dijital laboratuvar terazisi: çelik kefe, sıvı kristal ekran, düğmeler */
-export const TERAZI = { x: 11.6, kefeY: 3.35 }
+export const TERAZI = { x: TERAZI_X, kefeY: 3.35 }
 export function teraziYap() {
   const g = new THREE.Group()
   const govde = new THREE.Mesh(new RoundedBoxGeometry(12, 2.3, 15.5, 5, 0.6), plastik('#e8ebef', 0.5))

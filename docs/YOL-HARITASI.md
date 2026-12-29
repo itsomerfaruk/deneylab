@@ -3,8 +3,8 @@
 Son güncelleme: 29 Aralık 2026
 
 **Şu an:** Aşama 1 proje sahibince onaylandı (29 Aralık 2026) ve `main` dalında. Yayın adresinin açılması bekleniyor.
-**Sıradaki iş:** "Yüzer mi, Batar mı?" (F5) senaryosu yazıldı (`docs/senaryolar/f5.md`, `f5` dalı). Öğretmen
-incelemesine göre düzeltildi, son teyit bekleniyor. Proje sahibinin kararıyla hesaplar ve 3B sahne yapılıyor.
+**Sıradaki iş:** "Yüzer mi, Batar mı?" (F5) baştan sona çalışıyor (`f5` dalı, `/f5-onizleme`). Proje sahibinin gerçek cihaz
+denemesi ve fizik öğretmeninin bilimsel kontrolü bekleniyor. İkisi de tamam olunca durum "yayinda" yapılır ve `main` ile birleştirilir.
 
 ## Aşama 0: Planlama
 
@@ -34,11 +34,12 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
 - [x] Öğrenme senaryosu: görevler, tahmin soruları, değişkenler, geri bildirimler
 - [ ] Fizik öğretmeninin senaryo onayı
 - [x] Fizik hesapları ve testleri (`src/moduller/f5/fizik.ts`, `benzetim.ts`)
-- [ ] Gerçekçi 3B sahne: su, cam kap, cisimler, dinamometre, taşan sıvı (yapıldı, `/f5-sahne`; proje sahibinin görünüm onayı bekleniyor)
-- [ ] Sahnenin beş adımlı şablona bağlanması
+- [x] Gerçekçi 3B sahne: su, cam kap, cisimler, dinamometre, taşan sıvı (görünümü proje sahibince onaylandı)
+- [x] Sahnenin beş adımlı şablona bağlanması (`/f5-onizleme`)
+- [ ] Proje sahibinin gerçek telefonda ve akıllı tahtada denemesi
 - [ ] Fizik öğretmeninin bilimsel kontrolü
 - [ ] Gerçek öğrencilerle deneme; ön test ve son test
-- [ ] Şablonun öğrenilenlere göre düzeltilmesi
+- [ ] Şablonun öğrenilenlere göre düzeltilmesi (ilk genişletme yapıldı; sınıf denemesinden sonra yeniden bakılacak)
 
 ## Aşama 3: İlk sürüm
 

@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import * as THREE from 'three'
-import type { Benzetim } from '../benzetim'
+import { ORNEK_ML, type Benzetim } from '../benzetim'
 import { BEHER, CISIMLER, TOPLAMA, boyu, kesit, type CisimId } from '../fizik'
 import { BORU, DINAMO, TERAZI, boruYolu, destekYap, dinamometreYap, olcekYap, teraziYap } from './aletler'
 import { SIVI_GORUNUM, beherGeometrisi, beherMalzemesi, inceCam, ortakDegerler, type BeherOlcu } from './beher'
 import { KUTU_ORAN, cisimYap, kapakBoyu, kutuKutlesi } from './cisimler'
 import { DUVAR_Z, camGolgesi, cevreYap, odaYap } from './ortam'
+import { BIRAKILANLAR, MASADA } from '../masa'
 import { golge } from './dokular'
+import { okYap } from './oklar'
 
 export type Kalite = 0 | 1 | 2
 const KALITE = [
@@ -20,14 +22,6 @@ const KALITE = [
 const CISIM = 1
 const CAM = 2
 const IP = 8.7
-/** Masada bekleyen cisimlerin yeri [x, z, dönme] */
-const MASADA: Partial<Record<CisimId, [number, number, number]>> = {
-  'buyuk-kutu': [-17.2, -1.5, 0.12],
-  'kucuk-kutu': [-8.1, -2.4, 0],
-  tahta: [-12.1, 0.4, 0.5],
-  bilye: [-9.4, 4.6, 0],
-}
-const BIRAKILANLAR: CisimId[] = ['tahta', 'bilye', 'kucuk-kutu', 'buyuk-kutu']
 const DONME = -0.6
 const ASILI_DONME = -0.46
 
@@ -133,6 +127,9 @@ function kur(gl: THREE.WebGLRenderer, scene: THREE.Scene, kalite: Kalite) {
   const ip = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1, 8), new THREE.MeshStandardMaterial({ color: '#f4efe2', roughness: 0.9 }))
   katman(ip, CISIM)
   kok.add(ip)
+  const oklar = okYap()
+  katman(oklar.grup, CAM)
+  kok.add(oklar.grup)
   scene.add(kok)
 
   const hedef = (ornek: number) => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: ornek })
@@ -144,7 +141,7 @@ function kur(gl: THREE.WebGLRenderer, scene: THREE.Scene, kalite: Kalite) {
   ortak.uArka.value = arka.texture
   ortak.uCisimler.value = cis.texture
   ortak.uGenis.value = genis.texture
-  return { kok, ortak, ana, toplama, terazi, dinamo, destek, olc, cisimler, golgeler, ip, boruSu, akan, suCam, yol, boruGrup, anaGolge, hedefler: { arka, cis, genis, nokta }, q }
+  return { kok, ortak, ana, toplama, terazi, dinamo, destek, olc, cisimler, golgeler, oklar, ip, boruSu, akan, suCam, yol, boruGrup, anaGolge, hedefler: { arka, cis, genis, nokta }, q }
 }
 type Sahne = ReturnType<typeof kur>
 
@@ -153,7 +150,8 @@ const v1 = new THREE.Vector3()
 /** Benzetimdeki sayıları modellere işler. */
 function yerlestir(s: Sahne, b: Benzetim) {
   const olc = b.duzenek === 'olc'
-  s.olc.visible = s.toplama.g.visible = olc
+  s.olc.visible = olc
+  s.toplama.g.visible = olc || b.ornekSu
   const govde = CISIMLER[b.cisim].bicim
   const h = boyu(govde)
   for (const id of Object.keys(s.cisimler) as CisimId[]) {
@@ -172,6 +170,9 @@ function yerlestir(s: Sahne, b: Benzetim) {
       const [x, z, d] = MASADA[id]!
       g.position.set(x, 0, z)
       g.rotation.y = d
+    } else if (b.yer === 'elde') {
+      g.position.set(b.elX, b.elY - h / 2, 6.6)
+      g.rotation.y = 0.3
     } else if (b.yer === 'terazide') {
       g.position.set(TERAZI.x, TERAZI.kefeY - 0.1, 0)
       g.rotation.y = 0.35
@@ -180,7 +181,7 @@ function yerlestir(s: Sahne, b: Benzetim) {
       g.rotation.y = olc ? ASILI_DONME : DONME
     }
   }
-  kutuKutlesi(s.cisimler['saydam-kutu'], b.kutle)
+  kutuKutlesi(s.cisimler['saydam-kutu'], b.cisim === 'saydam-kutu' ? b.kutle : 60)
 
   const g = SIVI_GORUNUM[b.sivi]
   const L = b.duzey
@@ -196,8 +197,9 @@ function yerlestir(s: Sahne, b: Benzetim) {
   u.uIp.value = olc ? 1 : 0
   u.uDalga.value = b.dalga
   const t = s.toplama.mal.uniforms
-  const tL = b.toplananMl / kesit(TOPLAMA.icYaricap)
-  t.uL.value = b.toplananMl > 0.05 ? TOPLAMA.taban + tL : -1
+  const toplanan = b.ornekSu ? ORNEK_ML : b.toplananMl
+  const tL = toplanan / kesit(TOPLAMA.icYaricap)
+  t.uL.value = toplanan > 0.05 ? TOPLAMA.taban + tL : -1
   t.uDalga.value = Math.min(0.05, b.akis * 0.0016)
   for (const x of [u, t]) {
     x.uN.value = g.n
@@ -218,6 +220,8 @@ function yerlestir(s: Sahne, b: Benzetim) {
     s.dinamo.uzat(uzama)
     s.destek.kol.position.y = s.dinamo.grup.position.y + DINAMO.boy
   }
+
+  s.oklar.goster(b)
 
   const q = b.havadaMl > 0.02 || b.akis > 0.02 ? Math.min(1, Math.sqrt(Math.max(b.akis, b.havadaMl * 4) / 55)) : 0
   s.boruSu.visible = s.akan.visible = q > 0
@@ -263,7 +267,7 @@ function cerceve(b: Benzetim, s: Sahne, dar: boolean): Cerceve {
   return { sol: dar ? -10 : -17.5, sag: 18.6, alt: -2.6, ust: s.destek.kol.position.y + 2.2 }
 }
 
-function Dongu({ b, kalite, kaliteDus, sabit }: { b: Benzetim; kalite: Kalite; kaliteDus: () => void; sabit: boolean }) {
+function Dongu({ b, kalite, kaliteDus, sabit, kare }: { b: Benzetim; kalite: Kalite; kaliteDus: () => void; sabit: boolean; kare: SahneOzellik['kare'] }) {
   const { gl, scene, camera, size, invalidate } = useThree()
   const [s, setS] = useState<Sahne | null>(null)
   const c = useRef<Cerceve | null>(null)
@@ -296,7 +300,7 @@ function Dongu({ b, kalite, kaliteDus, sabit }: { b: Benzetim; kalite: Kalite; k
   useFrame((_, dt) => {
     if (!s) return
     const hareketli = b.hareketli
-    if (hareketli) b.ilerle(Math.min(dt, 0.05))
+    if (hareketli) b.ilerle(Math.min(dt, 0.1))
     yerlestir(s, b)
 
     // Kadraj: düzenek ekrana sığar; kol inip çıktıkça yumuşakça uyum sağlar
@@ -321,6 +325,15 @@ function Dongu({ b, kalite, kaliteDus, sabit }: { b: Benzetim; kalite: Kalite; k
     kam.far = 800
     kam.updateProjectionMatrix()
     kam.updateMatrixWorld()
+
+    // Sahnenin üstündeki tutamaklar için: sahnedeki bir noktanın ekrandaki yeri
+    kare((x, y, z) => {
+      v1.set(x, y, z).project(kam)
+      const sol = ((v1.x + 1) / 2) * size.width
+      const ust = ((1 - v1.y) / 2) * size.height
+      const cm = size.height / (2 * yari * (uzak - z))
+      return { sol, ust, cm }
+    })
 
     const { arka, cis, genis, nokta } = s.hedefler
     const dpr = gl.getPixelRatio()
@@ -394,7 +407,10 @@ export interface SahneOzellik {
   /** Benzetim dışarıdan değiştirildiğinde sahneyi uyandıran işlev buraya yazılır */
   uyandir: { current: () => void }
   etiket: string
+  /** Her çizimde çağrılır; sahne koordinatını (cm) piksele çeviren işlevi verir */
+  kare: (yansit: Yansit) => void
 }
+export type Yansit = (x: number, y: number, z: number) => { sol: number; ust: number; cm: number }
 
 function Uyandir({ uyandir }: { uyandir: SahneOzellik['uyandir'] }) {
   const invalidate = useThree((s) => s.invalidate)
@@ -404,7 +420,7 @@ function Uyandir({ uyandir }: { uyandir: SahneOzellik['uyandir'] }) {
   return null
 }
 
-export default function Sahne3B({ benzetim, kalite, kaliteDus, sabit = false, uyandir, etiket }: SahneOzellik) {
+export default function Sahne3B({ benzetim, kalite, kaliteDus, sabit = false, uyandir, etiket, kare }: SahneOzellik) {
   return (
     <Canvas
       key={kalite}
@@ -417,7 +433,7 @@ export default function Sahne3B({ benzetim, kalite, kaliteDus, sabit = false, uy
       aria-label={etiket}
     >
       <Uyandir uyandir={uyandir} />
-      <Dongu b={benzetim} kalite={kalite} kaliteDus={kaliteDus} sabit={sabit} />
+      <Dongu b={benzetim} kalite={kalite} kaliteDus={kaliteDus} sabit={sabit} kare={kare} />
     </Canvas>
   )
 }

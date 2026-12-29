@@ -172,8 +172,9 @@ Fizik öğretmeninin onayını bekler. Ayrıntı: `docs/senaryolar/f5.md`.
 - **Cisimler:** Kütle veya hacim sırası sonucu ele vermeyecek biçimde seçildi. Tahminde aynı malzemeden iki kapalı kutu var.
 - **Hesap düzeyi:** Program orantısal ilişkiyle sınırlı. Bağıntı sözle verilir, isteyen öğrenci matematiksel modeli açar.
 - **Seçime anında karşılık:** 1. ve 2. adımda sonuç söylenmez; doğru veya yanlış bilgisi 4. adımda, deneyin sayılarıyla verilir.
-- **Şablona eklenecekler (Bölüm B):** soru yanıtına geri bildirim, birden fazla tahmin ve aktarma sorusu, görev sonunda sonuç
-  sorusu, isteğe bağlı matematiksel model. Beş adım değişmez.
+- **Şablona eklenenler:** soru yanıtına karşılık ve geri bildirim, birden fazla tahmin ve aktarma sorusu, görev paneli, hipotez,
+  görev sonunda denetlenen soru, modülün kendi verisi, isteğe bağlı matematiksel model. Beş adım değişmedi. Görevler sırayla
+  açılır; biten görev yeniden açılabilir. Telefonda sahne, görev okunurken ekranda kalır.
 - **Öğretmen incelemesi (29 Aralık 2026):** Su düzeyleri göreve göre ayrıldı (700 / 900 mL), kütle-ağırlık dili düzeltildi, gemi
   sorusuna "hava kaldırır" yanılgısı eklendi. İki öneri kaynakla uyuşmadığı için uygulanmadı: MEB 2024 ve 2026 programları bu
   ünitede "özkütle" değil "yoğunluk" der; 1000 mL uzun beherin gerçek çapı 8,5 değil 9,5 cm'dir.
@@ -184,4 +185,9 @@ Fizik öğretmeninin onayını bekler. Ayrıntı: `docs/senaryolar/f5.md`.
   indislerle hesaplanır; bu yüzden sıvının içindeki cisim, gerçekte olduğu gibi yatayda geniş görünür. Sahne yalnızca hareket
   varken çizilir. Üç kalite düzeyi vardır; akıcılık düşerse kalite kendiliğinden iner.
 - **Toplama kabı:** 150 mL beher (6 × 8 cm). 250 mL'lik kap terazinin üstünde taşma borusuna sığmıyor.
-- **Sahne önizlemesi:** `/f5-sahne`. Menülerde yoktur, arama motorlarına kapalıdır; şablona bağlanınca kaldırılır.
+- **Önizleme:** `/f5-onizleme`. Menülerde yoktur, arama motorlarına kapalıdır; F5 yayımlanınca kaldırılır.
+- **Metinler tek kaynaktan:** `icerik.test.ts`, ekrandaki her metni `docs/senaryolar/f5.md` ile karşılaştırır. Senaryo değişirse
+  ikisi birlikte değiştirilir.
+- **Baştan sona deneme:** `araclar/f5-yuru.mjs` simülasyonu üç ekran boyutunda bir öğrenci gibi yürür.
+- **Yanlış sırada ölçüm:** Cisim daha az batırılacaksa önce havaya çıkar, kap yeniden dolar, terazi sıfırlanır; böylece tablo
+  her zaman doğru kalır.

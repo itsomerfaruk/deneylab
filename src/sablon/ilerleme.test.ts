@@ -14,34 +14,40 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-it('adımlar sırayla açılır', () => {
+it('adımlar sırayla açılır; bütün tahminler istenir', () => {
   expect(acikMi(m, BOS, 1)).toBe(false)
   const d = { ...BOS, soru: 'a' }
   expect(acikMi(m, d, 1)).toBe(true)
-  expect(acikMi(m, d, 2)).toBe(false)
-  expect(acikMi(m, { ...d, tahmin: 'b' }, 2)).toBe(true)
+  expect(acikMi(m, { ...d, tahminler: { t1: 'b' } }, 2)).toBe(false)
+  expect(acikMi(m, { ...d, tahminler: { t1: 'b', t2: 'a' } }, 2)).toBe(true)
 })
 
-it('deney, bütün görevler yapılınca biter', () => {
-  expect(bittiMi(m, { ...BOS, gorevler: ['g1', 'g2'] }, 2)).toBe(false)
-  expect(bittiMi(m, { ...BOS, gorevler: ['g3', 'g1', 'g2'] }, 2)).toBe(true)
+it('deney, ölçümler yapılıp görev sorusu doğru yanıtlanınca biter', () => {
+  const olcumler = ['g3', 'g1', 'g2']
+  expect(bittiMi(m, { ...BOS, olcumler: ['g1', 'g2'], secimler: { g3: 'b' } }, 2)).toBe(false)
+  expect(bittiMi(m, { ...BOS, olcumler }, 2)).toBe(false)
+  expect(bittiMi(m, { ...BOS, olcumler, secimler: { g3: 'a' } }, 2)).toBe(false)
+  expect(bittiMi(m, { ...BOS, olcumler, secimler: { g3: 'b' } }, 2)).toBe(true)
 })
 
-it('aktarma yalnızca doğru yanıtla biter', () => {
-  expect(bittiMi(m, { ...BOS, aktarma: 'a' }, 4)).toBe(false)
-  expect(bittiMi(m, { ...BOS, aktarma: 'b' }, 4)).toBe(true)
+it('aktarma yalnızca bütün doğru yanıtlarla biter', () => {
+  expect(bittiMi(m, { ...BOS, aktarmalar: { a1: 'a', a2: 'b' } }, 4)).toBe(false)
+  expect(bittiMi(m, { ...BOS, aktarmalar: { a1: 'b' } }, 4)).toBe(false)
+  expect(bittiMi(m, { ...BOS, aktarmalar: { a1: 'b', a2: 'b' } }, 4)).toBe(true)
 })
 
 it('ilerleme hatırlanır, bozuk kayıtta baştan başlar', () => {
-  const d = { ...BOS, adim: 1, soru: 'a' }
+  const d = { ...BOS, adim: 1, soru: 'a', veri: { x: [1] } }
   yaz(m, d)
   expect(oku(m)).toEqual(d)
-  yaz(m, { ...d, adim: 4 })
-  expect(oku(m)).toEqual(BOS)
-  depo.set('deneylab:ilerleme:ornek', '{bozuk')
+  for (const bozuk of [{ ...d, adim: 4 }, { ...d, tahminler: { t1: 'yok' } }, { ...d, gorev: 9 }]) {
+    yaz(m, bozuk)
+    expect(oku(m)).toEqual(BOS)
+  }
+  depo.set('deneylab:ilerleme:2:ornek', '{bozuk')
   expect(oku(m)).toEqual(BOS)
 })
 
-it('örnek modülde her tahminin kendi geri bildirimi vardır', () => {
-  for (const s of m.tahmin.secenekler) expect(m.aciklama.geriBildirim[s.id]).toBeTruthy()
+it('örnek modülde her tahminin ve her soru yanıtının kendi geri bildirimi vardır', () => {
+  for (const s of [m.soru, ...m.tahminler, ...m.aktarmalar]) for (const x of s.secenekler) expect(x.geriBildirim, x.metin).toBeTruthy()
 })

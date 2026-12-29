@@ -363,3 +363,18 @@ Simülasyon yayında; **kimya öğretmeninin son kontrolü bekleniyor.**
   `src/kutuphane/kapHacmi.ts`), karıştırıcı, statif, kıskaç, elektrot ve masa ölçeri (`src/sahne3b/labAletleri.ts`), senaryo karşılaştırma (`src/kutuphane/senaryo.ts`),
   tarayıcı denemesi araçları (`araclar/yuruyus-araclari.mjs`). Ortak grafiğe eğri, düşey ve yatay işaret çizgisi eklendi.
 - **Telefonda** yalnızca "Kapta" görünümü ekranda kalır; "Taneciklerde" ve "Denklemde" altında akar.
+
+## 24. K6 kodlanırken alınan kararlar (30 Aralık 2026)
+
+Simülasyon yayında; **kimya öğretmeninin son kontrolü bekleniyor.**
+
+- **Kaynama kuralı tektir:** Her kapta kaynama, suyun buhar basıncı üstündeki basınca eşit olunca başlar (`benzetim.ts`). Ocak gücü yalnızca ısınma hızını ve buharlaşmayı değiştirir.
+- **Zaman:** Isınırken ekrandaki 1 saniye 40 saniyeye, kaynarken 3 saniyeye karşılıktır; yoksa su hemen biterdi. Tablodaki süreler bağıntıdan gelir.
+- **2000 W'ın "20 °C'tan kaynamaya kadar" süresi**, öğrenci ocağı kaynarken açtığı için ölçülmez; iki güç okununca yazılır ve altında bunun baştan ısıtma süresi olduğu
+  belirtilir. "Yeni su koy" ile öğrenci kendisi de ölçebilir.
+- **Görev 1:** Basınç, gösterge sabitlenince "Basınçölçeri oku" düğmesiyle tabloya girer. Başlangıçtan iki şeyi farklı olan deneme "Adil karşılaştırma değil" uyarısı verir;
+  yalnızca senaryodaki isteğe bağlı satır (etanol, 50 °C) yine de okunabilir. Değişken kartındaki seçeneklerin kısa adları `paneller.tsx` içindedir.
+- **Görev 5:** İki karttaki altı madde birlikte, düşükten yükseğe sıralanır. Yanında kıyıda kaynayan çaydanlık durur; tanecik görünümünde hidrojen bağları kesikli çizgidir.
+- **Tanecikler:** Gaz taneciklerinin sayısı basınçla orantılıdır (açık kapta 5 kPa, kapalı şişede 0,8 kPa başına bir tanecik). Kabarcığın içinde yalnızca bütün H₂O molekülleri vardır.
+- **Manzaralar** (kıyı, yayla, dağ kampı) kodla boyanır, odak dışıdır ve gerçek bir yer değildir.
+- **Ortak parçalara eklenenler:** kaynama kabarcıkları ve buhar (`src/sahne3b/kaynama.ts`), iki satırlı masa ölçeri, grafikte adıyla işaretlenen nokta.

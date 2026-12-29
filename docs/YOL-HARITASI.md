@@ -10,7 +10,8 @@ Işık Elektron Söker mi? (F35) de fizik öğretmenince onaylandı ve `main` da
 Deprem ve Rezonans (F16) da fizik öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026). İlk sürümün beş fizik simülasyonu tamamlandı.
 Beş kimya senaryosunun (K4, K14, K6, K21, K23) hepsi kimya öğretmenince onaylandı ve `main` dalında (30 Aralık 2026).
 Titrasyon Ustası (K21) `main` dalında açık (30 Aralık 2026); kimya öğretmeninin son kontrolü bekleniyor.
-**Sıradaki iş:** Kalan kimya simülasyonlarının kodlanması; tek sohbette, sırayla: K6, K14, K4, K23. Prompt `docs/promptlar/kimya.md` içinde.
+Dağda Çay Demlemek (K6) `main` dalında açık (30 Aralık 2026); kimya öğretmeninin son kontrolü bekleniyor.
+**Sıradaki iş:** Kalan kimya simülasyonlarının kodlanması; tek sohbette, sırayla: K14, K4, K23. Prompt `docs/promptlar/kimya.md` içinde.
 **Ondan sonra:** Biyoloji senaryoları (ders başına bir sohbet, `docs/PROJE.md` bölüm 12). Simülasyonların kodlanması öğretmen onayından sonradır.
 Teker teker; biri yayına girmeden ötekine başlanmaz.
 
@@ -101,7 +102,14 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
   - [x] `main` ile birleştirme (30 Aralık 2026)
   - [ ] Proje sahibinin denemesi
   - [ ] Kimya öğretmeninin son kontrolü
-- [ ] Dağda Çay Demlemek (K6)
+- [x] Dağda Çay Demlemek (K6): yayında, **kimya öğretmeninin son kontrolü bekleniyor**
+  - [x] Hesaplar ve testleri (`src/moduller/k6/fizik.ts`, `benzetim.ts`)
+  - [x] 3B sahne: cam çaydanlık ve ocak, basınçölçerli kapalı şişe, vakum fanusu, düdüklü tencere, çay bardakları, kıyı-yayla-dağ kampı manzarası (`src/moduller/k6/sahne/`)
+  - [x] Görünümün üç ekran boyutunda denetlenmesi (yapay zekâ; `docs/PROJE.md` bölüm 22'deki istisna)
+  - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
+  - [x] `main` ile birleştirme (30 Aralık 2026)
+  - [ ] Proje sahibinin denemesi
+  - [ ] Kimya öğretmeninin son kontrolü
 - [ ] Kristal Bahçesi (K14)
 - [ ] Molekül Atölyesi (K4)
 - [ ] Çinko-Bakır Pili (K23)

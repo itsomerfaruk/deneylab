@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import { Coffee, Flame, FlameKindling, Gauge, RotateCcw, Soup, Wind } from 'lucide-react'
-import { Bos, Olcumler, Secim, Uyari, type Satir } from '@/bilesenler/deney'
+import { Bos, Kalin, Olcumler, Secim, Uyari, type Satir } from '@/bilesenler/deney'
 import { Grafik } from '@/bilesenler/Grafik'
 import { KartSiralama } from '@/bilesenler/KartSiralama'
 import { Button } from '@/bilesenler/ui/button'
@@ -80,7 +80,7 @@ export function Panel1({ veri, veriYaz, secimler }: SahneProps) {
   const satirlar = DENEMELER.filter((d) => d.id !== 'istege-bagli' || v.g1?.includes(d.id))
   return (
     <>
-      <p className="mt-4">{GOREVLER.g1.metin2.replaceAll('**', '')}</p>
+      <p className="mt-4"><Kalin>{GOREVLER.g1.metin2}</Kalin></p>
       <Secim ad="Sıvı" deger={b.sise.sivi} sec={(sivi) => yap((x) => x.siseAyarla({ sivi }))} secenekler={(['su', 'etanol'] as const).map((id) => ({ id, ad: SIVI_ADI[id] }))} />
       <Secim ad="Miktar" deger={b.sise.miktar} sec={(miktar) => yap((x) => x.siseAyarla({ miktar }))} secenekler={([50, 100] as const).map((id) => ({ id, ad: `${id} mL` }))} />
       <Secim ad="Su banyosunun sıcaklığı" deger={b.sise.sicaklik} sec={(sicaklik) => yap((x) => x.siseAyarla({ sicaklik }))} secenekler={([25, 50] as const).map((id) => ({ id, ad: `${id} °C` }))} />
@@ -267,7 +267,7 @@ export function Panel5({ veri, veriYaz, secimler }: SahneProps) {
         return acik(n) ? (
           <section key={n} className="mt-4 rounded-lg border-2 border-slate-300 px-3 pt-2.5 pb-3">
             <h5 className="font-semibold">{n}. kart: {k.baslik}</h5>
-            <Olcumler dar baslik={`${n}. kart`} basliklar={k.sutunlar} satirlar={k.satirlar.map(([ad, ...h]): Satir => ({ id: `${n}/${ad}`, ad, hucreler: h.map(bitisik) }))} />
+            <Olcumler kart={false} sikisik baslik={`${n}. kart`} basliklar={k.sutunlar} satirlar={k.satirlar.map(([ad, ...h]): Satir => ({ id: `${n}/${ad}`, ad, hucreler: h.map(bitisik) }))} />
             {n === 3 && <p className="mt-2 text-sm">{NOT.kart3}</p>}
           </section>
         ) : (

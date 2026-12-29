@@ -268,11 +268,11 @@ Fizik öğretmeni bitmiş simülasyonu 29 Aralık 2026'da onayladı (onay proje 
 
 ## 19. F35 kodlanırken alınan kararlar (29 Aralık 2026)
 
-Görünümü proje sahibi 29 Aralık 2026'da onayladı. Bitmiş simülasyon için proje sahibinin ve fizik öğretmeninin onayı ayrı ayrı bekleniyor.
+Proje sahibi ve fizik öğretmeni bitmiş simülasyonu 29 Aralık 2026'da onayladı (öğretmenin onayı proje sahibince iletildi).
 
 - **Tanecikler hesapla aynı şeyi söyler:** Elektronların kinetik enerjileri 0 ile en büyük değer arasında eşit dağılır; eksi gerilimde akımın düzgün
   azalması buradan çıkar. Ekranda karşı uca ulaşan elektron sayısının ampermetreyle uyuştuğu testle denetlenir.
-- **Modelin seçimi (öğretmene sorulacak):** Enerjisi yeten her iki fotondan biri elektron söker. Metal yüzey ve toplayıcı halka, görünsünler
+- **Modelin seçimi:** Enerjisi yeten her iki fotondan biri elektron söker. Metal yüzey ve toplayıcı halka, görünsünler
   diye birbirine paralel ve 30° öne dönüktür.
 - **Tüpün arkasındaki siyah ışık siperi** demeti ve tanecikleri görünür kılar. Morötesinde demet çizilmez; kesikli çizgi ve "gözle görülmez" yazar.
 - **Hareket durdurulabilir.** Az hareket isteyen cihazda durağan başlar; durağanken ayar değişirse görüntü yeni duruma geçer.

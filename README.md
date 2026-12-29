@@ -1,0 +1,41 @@
+# DeneyLab
+
+Lise öğrencileri için ücretsiz Fizik, Kimya ve Biyoloji simülasyonları.
+
+DeneyLab, laboratuvara erişemeyen veya soyut konularda zorlanan 9-12. sınıf öğrencileri için hazırlanan
+bir öğrenme sitesidir. Öğrenci önce tahmin eder, sonra adım adım dener ve sonucun nedenini keşfeder.
+İçerik MEB yıllık planlarındaki kazanımlara göre seçilir.
+
+## Durum
+
+Proje hazırlık aşamasındadır; henüz çalışan bir site yoktur. Güncel durum:
+[yol haritası](docs/YOL-HARITASI.md).
+
+| Ders | Planlanan simülasyon | Karşılanan kazanım |
+|---|---|---|
+| [Fizik](docs/haritalar/fizik.md) | 35 | 105 / 144 |
+| [Kimya](docs/haritalar/kimya.md) | 28 | 79 / 100 |
+| [Biyoloji](docs/haritalar/biyoloji.md) | 26 | 62 / 84 |
+| **Toplam** | **89** | **246 / 328** |
+
+İlk sürümde her dersten beş, toplam 15 simülasyon hedefleniyor. İlk yapılacak simülasyon
+"Yüzer mi, Batar mı?" (kaldırma kuvveti, 9. sınıf).
+
+## Depoda ne var?
+
+| Yol | İçerik |
+|---|---|
+| [CLAUDE.md](CLAUDE.md) | Yapay zekâ için çalışma talimatı |
+| [docs/PROJE.md](docs/PROJE.md) | Amaç, kararlar ve kurallar |
+| [docs/YOL-HARITASI.md](docs/YOL-HARITASI.md) | Yapılacaklar ve ilerleme |
+| [docs/haritalar/](docs/haritalar/) | Ders ders seçilen simülasyonlar ve gerekçeleri |
+| [veri/simulasyonlar.json](veri/simulasyonlar.json) | Aynı listenin sitenin kullanacağı veri hali |
+
+## Katkı
+
+Simülasyon seçimleri taslaktır ve branş öğretmenlerinin onayına sunulur. Hata veya öneri için bir
+[issue](https://github.com/itsomerfaruk/deneylab/issues) açabilirsiniz.
+
+## Lisans
+
+Lisans henüz kesinleşmedi. Öneri: kod için MIT, ders içeriği için CC BY-SA.

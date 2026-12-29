@@ -1,0 +1,1959 @@
+{
+  "aciklama": "Tüm simülasyonların listesi. Kaynağı docs/haritalar/ klasöründeki belgelerdir. yeniProgramKarsiligi yalnızca 12. sınıf tablosundakilerde doludur; yok = yeni programda karşılığı bulunmuyor.",
+  "guncelleme": "2026-12-29",
+  "durumlar": [
+    "planlandi",
+    "siradaki",
+    "senaryo",
+    "onay-bekliyor",
+    "gelistiriliyor",
+    "ogretmen-kontrolu",
+    "yayinda"
+  ],
+  "simulasyonlar": [
+    {
+      "id": "F1",
+      "ders": "fizik",
+      "siniflar": [
+        9
+      ],
+      "ad": "Römorkörler",
+      "kazanimlar": [
+        "9.2.3",
+        "9.2.4"
+      ],
+      "haftalar": "7–11",
+      "ogrenciNeYapar": "İki römorkörün gemiye uyguladığı kuvvetleri ayarlar, geminin hangi yöne harekete geçeceğini tahmin eder",
+      "yanilgilar": [
+        "3 N ile 4 N her zaman 7 N eder."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 16,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F2",
+      "ders": "fizik",
+      "siniflar": [
+        9
+      ],
+      "ad": "Lunaparkta Hareket",
+      "kazanimlar": [
+        "9.2.6",
+        "9.2.7"
+      ],
+      "haftalar": "13–17",
+      "ogrenciNeYapar": "Dönme dolap, salıncak ve treni izler; yol ile yer değiştirmeyi ölçer, hareketleri türlerine ayırır",
+      "yanilgilar": [
+        "Alınan yol ile yer değiştirme aynıdır."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 13,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F3",
+      "ders": "fizik",
+      "siniflar": [
+        9
+      ],
+      "ad": "Kardan Okyanusa Basınç",
+      "kazanimlar": [
+        "9.3.1",
+        "9.3.2",
+        "9.3.3"
+      ],
+      "haftalar": "18, 22–23",
+      "ogrenciNeYapar": "Karda iz bırakır, sonra dalgıçla derine iner ve farklı kapları karşılaştırır",
+      "yanilgilar": [
+        "Geniş kabın tabanında basınç daha büyüktür."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F4",
+      "ders": "fizik",
+      "siniflar": [
+        9
+      ],
+      "ad": "Havanın Gücü",
+      "kazanimlar": [
+        "9.3.4"
+      ],
+      "haftalar": "24–25",
+      "ogrenciNeYapar": "Torricelli deneyini deniz kıyısında ve dağda yapar, teneke kutuyu hava basıncıyla ezer",
+      "yanilgilar": [
+        "Pipet suyu çekerek yükseltir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 21,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F5",
+      "ders": "fizik",
+      "siniflar": [
+        9
+      ],
+      "ad": "Yüzer mi, Batar mı?",
+      "kazanimlar": [
+        "9.3.5",
+        "9.3.6"
+      ],
+      "haftalar": "27–28",
+      "ogrenciNeYapar": "Cismin hacmini, kütlesini ve sıvıyı değiştirir; dinamometreyi okur, taşan sıvıyı tartar",
+      "yanilgilar": [
+        "Ağır cisimler batar.",
+        "Derine indikçe kaldırma kuvveti artar."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 22,
+      "ilkSurumSirasi": 1,
+      "durum": "siradaki"
+    },
+    {
+      "id": "F6",
+      "ders": "fizik",
+      "siniflar": [
+        9
+      ],
+      "ad": "Daralan Boru",
+      "kazanimlar": [
+        "9.3.7"
+      ],
+      "haftalar": "29–30",
+      "ogrenciNeYapar": "Borunun kesitini değiştirir, sürati ve basıncı birlikte ölçer",
+      "yanilgilar": [
+        "Boru daralınca akışkan sıkışır, basıncı artar."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F7",
+      "ders": "fizik",
+      "siniflar": [
+        9
+      ],
+      "ad": "Isı Laboratuvarı",
+      "kazanimlar": [
+        "9.4.1",
+        "9.4.2",
+        "9.4.4"
+      ],
+      "haftalar": "31–33, 36",
+      "ogrenciNeYapar": "Su, yağ ve metalleri ısıtır, karıştırır; tanecikleri ve grafiği birlikte izler",
+      "yanilgilar": [
+        "Isı ile sıcaklık aynı şeydir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 21,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F8",
+      "ders": "fizik",
+      "siniflar": [
+        9
+      ],
+      "ad": "Buzdan Buhara",
+      "kazanimlar": [
+        "9.4.3"
+      ],
+      "haftalar": "34–35",
+      "ogrenciNeYapar": "Buzu eritip suyu kaynatır, grafikteki düz bölgelerin nedenini bulur",
+      "yanilgilar": [
+        "Kaynayan suyu ısıtmaya devam edersek daha da ısınır."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F9",
+      "ders": "fizik",
+      "siniflar": [
+        9
+      ],
+      "ad": "Isı Nasıl Yol Alır?",
+      "kazanimlar": [
+        "9.4.5",
+        "9.4.6"
+      ],
+      "haftalar": "37–39",
+      "ogrenciNeYapar": "Termal kamerayla iletim, taşınım ve ışımayı ayırır; duvar malzemesini ve kalınlığını seçer",
+      "yanilgilar": [
+        "Aynı odadaki metal, tahtadan daha soğuktur."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 17,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F10",
+      "ders": "fizik",
+      "siniflar": [
+        10
+      ],
+      "ad": "Grafiği Sür",
+      "kazanimlar": [
+        "10.1.1",
+        "10.1.2",
+        "10.1.3"
+      ],
+      "haftalar": "1–7",
+      "ogrenciNeYapar": "Arabayı sürerek verilen grafiği tutturmaya çalışır; konum, hız ve ivme grafikleri aynı anda çizilir",
+      "yanilgilar": [
+        "Konum-zaman grafiği, gidilen yolun resmidir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F11",
+      "ders": "fizik",
+      "siniflar": [
+        10
+      ],
+      "ad": "Hız Treni",
+      "kazanimlar": [
+        "10.2.1",
+        "10.2.2",
+        "10.2.4"
+      ],
+      "haftalar": "8–11, 14–15",
+      "ogrenciNeYapar": "Motorun yaptığı işi ve gücünü ölçer, treni bırakıp enerji dönüşümünü izler",
+      "yanilgilar": [
+        "Sürtünme yoksa da ağır tren aynı tepeden daha hızlı iner."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F12",
+      "ders": "fizik",
+      "siniflar": [
+        10
+      ],
+      "ad": "Telin İçinde",
+      "kazanimlar": [
+        "10.3.1",
+        "10.3.2"
+      ],
+      "haftalar": "17–18, 22",
+      "ogrenciNeYapar": "Su tesisatı ile devreyi yan yana çalıştırır, sonra telin içindeki yük akışını inceler",
+      "yanilgilar": [
+        "Akım ampulde harcanır, dönüşte azalır."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F13",
+      "ders": "fizik",
+      "siniflar": [
+        10
+      ],
+      "ad": "Devre Laboratuvarı",
+      "kazanimlar": [
+        "10.3.3",
+        "10.3.4",
+        "10.3.5"
+      ],
+      "haftalar": "23–25, 27–29",
+      "ogrenciNeYapar": "Gerçekçi pil, ampul ve ölçü aletleriyle devre kurar; tahmin eder, ölçer, grafiğini çizer",
+      "yanilgilar": [
+        "Pil her devreye aynı akımı verir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 22,
+      "ilkSurumSirasi": 2,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F14",
+      "ders": "fizik",
+      "siniflar": [
+        10
+      ],
+      "ad": "Dalganın Anatomisi",
+      "kazanimlar": [
+        "10.4.1",
+        "10.4.2",
+        "10.4.3",
+        "10.4.4"
+      ],
+      "haftalar": "32–36",
+      "ogrenciNeYapar": "İp ve yayda dalga üretir; frekansı, genliği ve ortamı ayrı ayrı değiştirir",
+      "yanilgilar": [
+        "Frekansı artırırsam dalga aynı ortamda hızlanır."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F15",
+      "ders": "fizik",
+      "siniflar": [
+        10
+      ],
+      "ad": "Dalga Leğeni",
+      "kazanimlar": [
+        "10.4.5"
+      ],
+      "haftalar": "36–37",
+      "ogrenciNeYapar": "Su dalgasını engele ve sığ bölgeye gönderir, açıları ölçer",
+      "yanilgilar": [
+        "Dalga sığ suya geçince frekansı değişir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F16",
+      "ders": "fizik",
+      "siniflar": [
+        10
+      ],
+      "ad": "Deprem ve Rezonans",
+      "kazanimlar": [
+        "10.4.6",
+        "10.4.7"
+      ],
+      "haftalar": "38–39",
+      "ogrenciNeYapar": "Sarsma tablasında farklı yükseklikte bina modellerini dener, rezonansa giren modeli bulur",
+      "yanilgilar": [
+        "Her depremde en çok yüksek bina sallanır.",
+        "Büyüklük ile şiddet aynıdır."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 21,
+      "ilkSurumSirasi": 5,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F17",
+      "ders": "fizik",
+      "siniflar": [
+        11
+      ],
+      "ad": "Paraşütçü",
+      "kazanimlar": [
+        "11.1.1",
+        "11.1.2",
+        "11.1.8"
+      ],
+      "haftalar": "1–3, 12",
+      "ogrenciNeYapar": "Cisimleri havalı ve havasız ortamda bırakır, sonra paraşütçüyle limit hıza ulaşır",
+      "yanilgilar": [
+        "Ağır cisim havasız ortamda da daha hızlı düşer."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 22,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F18",
+      "ders": "fizik",
+      "siniflar": [
+        11
+      ],
+      "ad": "Atış Sahası",
+      "kazanimlar": [
+        "11.1.3"
+      ],
+      "haftalar": "3–4",
+      "ogrenciNeYapar": "Açıyı ve sürati ayarlar, hareketin yatay ve düşey gölgelerini ayrı ayrı izler",
+      "yanilgilar": [
+        "Yatay atılan cisim, aynı yükseklikten bırakılandan daha geç düşer."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F19",
+      "ders": "fizik",
+      "siniflar": [
+        11
+      ],
+      "ad": "Buz, Asfalt, Halı",
+      "kazanimlar": [
+        "11.1.4",
+        "11.1.5",
+        "11.1.6",
+        "11.1.7"
+      ],
+      "haftalar": "5–9, 11",
+      "ogrenciNeYapar": "Kutuyu farklı zeminlerde iter, serbest cisim diyagramını kendisi kurar",
+      "yanilgilar": [
+        "Hareketin sürmesi için net kuvvet gerekir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F20",
+      "ders": "fizik",
+      "siniflar": [
+        11,
+        12
+      ],
+      "ad": "Viraj",
+      "kazanimlar": [
+        "11.1.9",
+        "11.1.10",
+        "12.1.1.1",
+        "12.1.1.2",
+        "12.1.1.3",
+        "12.1.1.4"
+      ],
+      "haftalar": "11. sınıf: 13–15; 12. sınıf: 1–2",
+      "ogrenciNeYapar": "Aracı düz ve eğimli virajda döndürür, güvenli hız sınırını bulur",
+      "yanilgilar": [
+        "Aracı dışarı iten gerçek bir kuvvet vardır."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F21",
+      "ders": "fizik",
+      "siniflar": [
+        11
+      ],
+      "ad": "Elektrik Alanı Haritası",
+      "kazanimlar": [
+        "11.2.1",
+        "11.2.2",
+        "11.2.3"
+      ],
+      "haftalar": "15–17",
+      "ogrenciNeYapar": "Yükleri yerleştirir, kuvveti ölçer, alanı çizer ve Faraday kafesini dener",
+      "yanilgilar": [
+        "Alan çizgisi, yükün izleyeceği yoldur."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 21,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F22",
+      "ders": "fizik",
+      "siniflar": [
+        11
+      ],
+      "ad": "Görünmeyen Alan",
+      "kazanimlar": [
+        "11.2.4",
+        "11.2.5",
+        "11.2.6",
+        "11.2.7"
+      ],
+      "haftalar": "18, 22–24",
+      "ogrenciNeYapar": "Mıknatıs, tel ve bobinin çevresinde pusula gezdirir, bobini elektromıknatısa çevirir",
+      "yanilgilar": [
+        "Manyetik alan yalnızca kutuplarda vardır."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F23",
+      "ders": "fizik",
+      "siniflar": [
+        11
+      ],
+      "ad": "Motorun Kalbi",
+      "kazanimlar": [
+        "11.2.8",
+        "11.2.9"
+      ],
+      "haftalar": "25, 27",
+      "ogrenciNeYapar": "Akımın ve alanın yönünü değiştirir, telin hareketini tahmin eder, motoru çalıştırır",
+      "yanilgilar": [
+        "Manyetik kuvvet, alanla aynı yöndedir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F24",
+      "ders": "fizik",
+      "siniflar": [
+        11
+      ],
+      "ad": "Elektriği Üret",
+      "kazanimlar": [
+        "11.2.10",
+        "11.2.11",
+        "11.2.12",
+        "11.2.13"
+      ],
+      "haftalar": "28–31",
+      "ogrenciNeYapar": "Mıknatısı bobinde hareket ettirir, jeneratörü çevirir, gerilimi transformatörle değiştirir",
+      "yanilgilar": [
+        "Güçlü bir mıknatıs, dururken de akım üretir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 22,
+      "ilkSurumSirasi": 3,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F25",
+      "ders": "fizik",
+      "siniflar": [
+        11
+      ],
+      "ad": "Ayna Atölyesi",
+      "kazanimlar": [
+        "11.3.2",
+        "11.3.3",
+        "11.3.4"
+      ],
+      "haftalar": "32–34",
+      "ogrenciNeYapar": "Cismi aynaya yaklaştırıp uzaklaştırır, görüntünün yerini ve boyunu ölçer",
+      "yanilgilar": [
+        "Boy aynasından uzaklaşınca bedenimin daha fazlasını görürüm."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F26",
+      "ders": "fizik",
+      "siniflar": [
+        11
+      ],
+      "ad": "Işığın Yolu",
+      "kazanimlar": [
+        "11.3.5",
+        "11.3.6",
+        "11.3.7",
+        "11.3.8"
+      ],
+      "haftalar": "35–38",
+      "ogrenciNeYapar": "Işığı su, cam, fiber ve prizmadan geçirir; kırılmayı ve tam yansımayı ölçer",
+      "yanilgilar": [
+        "Havuzun dibi göründüğü derinliktedir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F27",
+      "ders": "fizik",
+      "siniflar": [
+        11
+      ],
+      "ad": "Mercek Atölyesi",
+      "kazanimlar": [
+        "11.3.9",
+        "11.3.10"
+      ],
+      "haftalar": "39–40",
+      "ogrenciNeYapar": "Mum, mercek ve perdeyle net görüntüyü arar",
+      "yanilgilar": [
+        "Merceğin yarısı kapanırsa görüntünün yarısı kaybolur."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F28",
+      "ders": "fizik",
+      "siniflar": [
+        12
+      ],
+      "ad": "Buz Patencisi",
+      "kazanimlar": [
+        "12.1.2.1",
+        "12.1.2.2",
+        "12.1.2.3",
+        "12.1.3.1",
+        "12.1.3.2",
+        "12.1.3.3",
+        "12.1.3.4"
+      ],
+      "haftalar": "3–5",
+      "ogrenciNeYapar": "Patencinin kollarını açıp kapatır, dönme hızını tahmin eder ve ölçer",
+      "yanilgilar": [
+        "Patenciyi hızlandıran dış bir kuvvettir."
+      ],
+      "yeniProgramKarsiligi": "12.1.5, 12.1.6",
+      "puan": 17,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F29",
+      "ders": "fizik",
+      "siniflar": [
+        12
+      ],
+      "ad": "Yörünge",
+      "kazanimlar": [
+        "12.1.4.1",
+        "12.1.4.2",
+        "12.1.4.3",
+        "12.1.5.1"
+      ],
+      "haftalar": "6–9",
+      "ogrenciNeYapar": "Uyduyu farklı hızlarla fırlatır, yörüngeyi ve kurtulma hızını keşfeder",
+      "yanilgilar": [
+        "Uzay istasyonunda yer çekimi yoktur."
+      ],
+      "yeniProgramKarsiligi": "yok",
+      "puan": 21,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F30",
+      "ders": "fizik",
+      "siniflar": [
+        12
+      ],
+      "ad": "Yay ve Sarkaç",
+      "kazanimlar": [
+        "12.2.1.1",
+        "12.2.1.2",
+        "12.2.1.3",
+        "12.2.1.4",
+        "12.2.1.5"
+      ],
+      "haftalar": "9, 11–15",
+      "ogrenciNeYapar": "Kütleyi, ip boyunu ve yayı değiştirir; periyodu ölçer",
+      "yanilgilar": [
+        "Ağır sarkaç daha yavaş salınır."
+      ],
+      "yeniProgramKarsiligi": "yok",
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F31",
+      "ders": "fizik",
+      "siniflar": [
+        12
+      ],
+      "ad": "Dalgadan Işığa",
+      "kazanimlar": [
+        "12.3.1.1",
+        "12.3.1.2",
+        "12.3.1.3",
+        "12.3.1.4",
+        "12.3.1.5"
+      ],
+      "haftalar": "15–19",
+      "ogrenciNeYapar": "Aynı düzeneği önce suyla, sonra ışıkla kurar; yarığı ve dalga boyunu değiştirir",
+      "yanilgilar": [
+        "İki ışık üst üste gelince her yer daha parlak olur."
+      ],
+      "yeniProgramKarsiligi": "12.3.1–12.3.4",
+      "puan": 23,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F32",
+      "ders": "fizik",
+      "siniflar": [
+        12
+      ],
+      "ad": "Siren ve Yıldız",
+      "kazanimlar": [
+        "12.3.1.6"
+      ],
+      "haftalar": "22",
+      "ogrenciNeYapar": "Ambulansın yanından geçişini dinler, sonra aynı olayı yıldız ışığında görür",
+      "yanilgilar": [
+        "Araç yaklaştıkça siren giderek tizleşir."
+      ],
+      "yeniProgramKarsiligi": "yok",
+      "puan": 16,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F33",
+      "ders": "fizik",
+      "siniflar": [
+        12
+      ],
+      "ad": "Atomun İçi",
+      "kazanimlar": [
+        "12.4.1.1",
+        "12.4.1.2",
+        "12.4.1.3"
+      ],
+      "haftalar": "24–25",
+      "ogrenciNeYapar": "Rutherford deneyini yapar, elektronu uyarır, modelden modele neden geçildiğini görür",
+      "yanilgilar": [
+        "Elektron, gezegen gibi belli bir yörüngede döner."
+      ],
+      "yeniProgramKarsiligi": "12.4.7",
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F34",
+      "ders": "fizik",
+      "siniflar": [
+        12
+      ],
+      "ad": "Çekirdekte Ne Oluyor?",
+      "kazanimlar": [
+        "12.4.3.1",
+        "12.4.3.2",
+        "12.4.3.3"
+      ],
+      "haftalar": "29–30",
+      "ogrenciNeYapar": "Alfa, beta ve gama ışımalarını karşılaştırır, kütle ve atom numarasını izler; fisyon ile füzyonu ayırır",
+      "yanilgilar": [
+        "Işınlanan her madde radyoaktif olur."
+      ],
+      "yeniProgramKarsiligi": "12.4.8 (kısmen)",
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "F35",
+      "ders": "fizik",
+      "siniflar": [
+        12
+      ],
+      "ad": "Işık Elektron Söker mi?",
+      "kazanimlar": [
+        "12.5.3.1",
+        "12.5.3.2",
+        "12.5.3.3",
+        "12.5.3.4",
+        "12.5.3.5",
+        "12.5.3.6"
+      ],
+      "haftalar": "34–35",
+      "ogrenciNeYapar": "Metali, ışığın rengini ve şiddetini değiştirir; durdurma gerilimini ölçer, grafiği çizer",
+      "yanilgilar": [
+        "Işık yeterince şiddetliyse her renk elektron söker."
+      ],
+      "yeniProgramKarsiligi": "12.4.2, 12.4.3",
+      "puan": 23,
+      "ilkSurumSirasi": 4,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K1",
+      "ders": "kimya",
+      "siniflar": [
+        9
+      ],
+      "ad": "Orbital Atölyesi",
+      "kazanimlar": [
+        "9.1.3",
+        "9.1.4",
+        "9.1.5"
+      ],
+      "haftalar": "3–7",
+      "ogrenciNeYapar": "Bohr modelinden modern modele geçer, elektronları orbitallere sırayla yerleştirir",
+      "yanilgilar": [
+        "Elektron, çekirdeğin çevresinde belli bir yörüngede döner."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K2",
+      "ders": "kimya",
+      "siniflar": [
+        9
+      ],
+      "ad": "Periyodik Tablo Kâşifi",
+      "kazanimlar": [
+        "9.1.6",
+        "9.1.7",
+        "9.1.8"
+      ],
+      "haftalar": "8–9, 11–12",
+      "ogrenciNeYapar": "Elementin yerini elektron diziliminden bulur, iyon oluşturur, atom yarıçaplarını karşılaştırır",
+      "yanilgilar": [
+        "Aynı periyotta proton sayısı arttıkça atom büyür."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 18,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K3",
+      "ders": "kimya",
+      "siniflar": [
+        9
+      ],
+      "ad": "Bağ Kuran Atomlar",
+      "kazanimlar": [
+        "9.2.1",
+        "9.2.2",
+        "9.2.3"
+      ],
+      "haftalar": "13–17",
+      "ogrenciNeYapar": "Atomları yaklaştırır; metalik, iyonik ve kovalent bağın nasıl oluştuğunu izler",
+      "yanilgilar": [
+        "Tuz kristali NaCl moleküllerinden oluşur."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K4",
+      "ders": "kimya",
+      "siniflar": [
+        9,
+        12
+      ],
+      "ad": "Molekül Atölyesi",
+      "kazanimlar": [
+        "9.2.4",
+        "9.2.5",
+        "12.2.4.1",
+        "12.2.5.1",
+        "12.2.5.2"
+      ],
+      "haftalar": "9. sınıf: 18, 22; 12. sınıf: 17–19, 22",
+      "ogrenciNeYapar": "Lewis yapısını kurar, molekülü üç boyutta döndürür, polarlığını elektrik alanında sınar",
+      "yanilgilar": [
+        "Polar bağ içeren her molekül polardır."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 22,
+      "ilkSurumSirasi": 4,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K5",
+      "ders": "kimya",
+      "siniflar": [
+        9
+      ],
+      "ad": "Moleküller Arası Çekim",
+      "kazanimlar": [
+        "9.2.7",
+        "9.2.8"
+      ],
+      "haftalar": "24–25, 27",
+      "ogrenciNeYapar": "Maddeleri ısıtır ve ezer, hangi çekimin koptuğunu tanecik görüntüsünde bulur",
+      "yanilgilar": [
+        "Su kaynarken hidrojen ve oksijene ayrılır."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K6",
+      "ders": "kimya",
+      "siniflar": [
+        9
+      ],
+      "ad": "Dağda Çay Demlemek",
+      "kazanimlar": [
+        "9.2.9",
+        "9.2.10"
+      ],
+      "haftalar": "28–31",
+      "ogrenciNeYapar": "Aynı çaydanlığı deniz kıyısında, dağda ve düdüklüde kaynatır; buhar basıncını ölçer",
+      "yanilgilar": [
+        "Su her yerde 100 °C’ta kaynar."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 22,
+      "ilkSurumSirasi": 2,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K7",
+      "ders": "kimya",
+      "siniflar": [
+        9
+      ],
+      "ad": "Sıvıların Karakteri",
+      "kazanimlar": [
+        "9.2.11",
+        "9.2.12",
+        "9.2.13"
+      ],
+      "haftalar": "32–35",
+      "ogrenciNeYapar": "Bal, yağ ve suyu akıtır; ince boruda yükselmeyi ve su yüzeyinde duran böceği inceler",
+      "yanilgilar": [
+        "Yoğun sıvı her zaman daha zor akar."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 17,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K8",
+      "ders": "kimya",
+      "siniflar": [
+        9
+      ],
+      "ad": "Nanoparçacık Laboratuvarı",
+      "kazanimlar": [
+        "9.3.1"
+      ],
+      "haftalar": "36–37",
+      "ogrenciNeYapar": "Evsel atık özütüyle gümüş nanoparçacık elde eder, renk değişimini tanecik boyutuyla ilişkilendirir",
+      "yanilgilar": [
+        "Bir metalin rengi, tanecik boyutuna bağlı değildir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K9",
+      "ders": "kimya",
+      "siniflar": [
+        10
+      ],
+      "ad": "Tepkime Laboratuvarı",
+      "kazanimlar": [
+        "10.1.1",
+        "10.1.2",
+        "10.1.3"
+      ],
+      "haftalar": "1–4",
+      "ogrenciNeYapar": "Çökelme, asit-baz ve redoks tepkimelerini yapar; kanıtı kapta, nedenini taneciklerde arar",
+      "yanilgilar": [
+        "Tepkimede atomlar yok olur, yenileri oluşur."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K10",
+      "ders": "kimya",
+      "siniflar": [
+        10
+      ],
+      "ad": "Mol Terazisi",
+      "kazanimlar": [
+        "10.1.4",
+        "10.1.5"
+      ],
+      "haftalar": "5–7",
+      "ogrenciNeYapar": "Farklı maddeleri tartar, eşit sayıda tanecik içeren miktarları bulur",
+      "yanilgilar": [
+        "Her maddenin 1 molü aynı kütlededir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K11",
+      "ders": "kimya",
+      "siniflar": [
+        10
+      ],
+      "ad": "Denkleştir ve Üret",
+      "kazanimlar": [
+        "10.1.6",
+        "10.1.7"
+      ],
+      "haftalar": "8–9, 11",
+      "ogrenciNeYapar": "Molekülleri çoğaltarak denklemi denkleştirir, tepkimeyi çalıştırıp ürün miktarını hesaplar",
+      "yanilgilar": [
+        "Denkleştirirken formüldeki alt sayılar değiştirilebilir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 18,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K12",
+      "ders": "kimya",
+      "siniflar": [
+        10
+      ],
+      "ad": "Gaz Laboratuvarı",
+      "kazanimlar": [
+        "10.1.8",
+        "10.1.9",
+        "10.1.10",
+        "10.1.11"
+      ],
+      "haftalar": "12–17",
+      "ogrenciNeYapar": "Pistonu iter, gazı ısıtır, tanecik ekler; grafikleri çizer ve iki gazın yayılma hızını yarıştırır",
+      "yanilgilar": [
+        "Isınan gazın tanecikleri büyür."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 22,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K13",
+      "ders": "kimya",
+      "siniflar": [
+        10
+      ],
+      "ad": "Çözünmenin İçi",
+      "kazanimlar": [
+        "10.2.1",
+        "10.2.2",
+        "10.2.3"
+      ],
+      "haftalar": "18, 22–24",
+      "ogrenciNeYapar": "Tuz, şeker ve yağı suya atar, su moleküllerinin ne yaptığını izler",
+      "yanilgilar": [
+        "Şeker suda eriyip yok olur."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K14",
+      "ders": "kimya",
+      "siniflar": [
+        10
+      ],
+      "ad": "Kristal Bahçesi",
+      "kazanimlar": [
+        "10.2.4",
+        "10.2.5",
+        "10.2.6"
+      ],
+      "haftalar": "25, 27–30",
+      "ogrenciNeYapar": "Çözeltiyi ısıtıp soğutur, aşırı doymuş çözeltiye tek kristal atar; gazlı içecekte basıncı değiştirir",
+      "yanilgilar": [
+        "Sıcaklık artınca her madde daha çok çözünür."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": 3,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K15",
+      "ders": "kimya",
+      "siniflar": [
+        10
+      ],
+      "ad": "Buzlu Yol",
+      "kazanimlar": [
+        "10.2.7",
+        "10.2.8"
+      ],
+      "haftalar": "31–34",
+      "ogrenciNeYapar": "Derişimi bilinen çözelti hazırlar, yola tuz döker ve donma noktasını ölçer",
+      "yanilgilar": [
+        "Tuz, buzu ısıtarak eritir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K16",
+      "ders": "kimya",
+      "siniflar": [
+        11
+      ],
+      "ad": "Isı Veren, Isı Alan",
+      "kazanimlar": [
+        "11.1.1",
+        "11.1.2"
+      ],
+      "haftalar": "1–3",
+      "ogrenciNeYapar": "Kalorimetrede çözünme ve yanma deneyleri yapar, yakıtların enerjisini karşılaştırır",
+      "yanilgilar": [
+        "Isı alan olaylar ısıtılmadan gerçekleşemez."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K17",
+      "ders": "kimya",
+      "siniflar": [
+        11
+      ],
+      "ad": "Bağ Kır, Bağ Kur",
+      "kazanimlar": [
+        "11.1.3",
+        "11.1.4"
+      ],
+      "haftalar": "4–6",
+      "ogrenciNeYapar": "Molekülün bağlarını tek tek kırıp yenilerini kurar, enerji hesabını grafikte görür",
+      "yanilgilar": [
+        "Bağ kırılınca enerji açığa çıkar."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K18",
+      "ders": "kimya",
+      "siniflar": [
+        11
+      ],
+      "ad": "Çarpışma ve Hız",
+      "kazanimlar": [
+        "11.1.5",
+        "11.1.6",
+        "11.1.7",
+        "11.1.8"
+      ],
+      "haftalar": "7–9, 11–13",
+      "ogrenciNeYapar": "Sıcaklığı, derişimi, temas yüzeyini ve katalizörü değiştirir; etkili çarpışmaları sayar",
+      "yanilgilar": [
+        "Her çarpışma tepkimeyle sonuçlanır."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 22,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K19",
+      "ders": "kimya",
+      "siniflar": [
+        11
+      ],
+      "ad": "İki Yönlü Tepkime",
+      "kazanimlar": [
+        "11.2.1",
+        "11.2.2",
+        "11.2.3",
+        "11.2.4",
+        "11.2.5"
+      ],
+      "haftalar": "14–19, 22",
+      "ogrenciNeYapar": "Renkli gaz karışımını sıkıştırır ve ısıtır, ileri ve geri tepkime hızlarını izler",
+      "yanilgilar": [
+        "Denge kurulunca tepkime durur."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 23,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K20",
+      "ders": "kimya",
+      "siniflar": [
+        11
+      ],
+      "ad": "pH Kâşifi",
+      "kazanimlar": [
+        "11.2.6",
+        "11.2.7",
+        "11.2.8",
+        "11.2.9"
+      ],
+      "haftalar": "23–25, 27–28",
+      "ogrenciNeYapar": "Aynı derişimde iki asidi karşılaştırır; iletkenliği, pH’ı ve iyonlaşma oranını ölçer",
+      "yanilgilar": [
+        "Zayıf asit, seyreltik asit demektir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K21",
+      "ders": "kimya",
+      "siniflar": [
+        11
+      ],
+      "ad": "Titrasyon Ustası",
+      "kazanimlar": [
+        "11.2.10",
+        "11.2.11"
+      ],
+      "haftalar": "28–31",
+      "ogrenciNeYapar": "Büreti damla damla açar, renk dönümünü yakalar, bilinmeyen derişimi hesaplar",
+      "yanilgilar": [
+        "Eşdeğerlik noktasında kapta iyon kalmaz."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 22,
+      "ilkSurumSirasi": 1,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K22",
+      "ders": "kimya",
+      "siniflar": [
+        11
+      ],
+      "ad": "Az Çözünen Tuzlar",
+      "kazanimlar": [
+        "11.2.13",
+        "11.2.14"
+      ],
+      "haftalar": "32–34",
+      "ogrenciNeYapar": "Çökelek oluşturur, ortak iyon ekler, sıcaklığı değiştirir ve çözünürlüğü ölçer",
+      "yanilgilar": [
+        "Çökelek suda hiç çözünmez."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K23",
+      "ders": "kimya",
+      "siniflar": [
+        12
+      ],
+      "ad": "Çinko-Bakır Pili",
+      "kazanimlar": [
+        "12.1.1.1",
+        "12.1.1.2",
+        "12.1.2.1",
+        "12.1.3.1",
+        "12.1.4.1"
+      ],
+      "haftalar": "1–7",
+      "ogrenciNeYapar": "Metalleri ve çözeltileri seçip pil kurar, gerilimi ölçer, tuz köprüsünü çıkarıp sonucu görür",
+      "yanilgilar": [
+        "Elektronlar tuz köprüsünden geçer."
+      ],
+      "yeniProgramKarsiligi": "12.1.1–12.1.5",
+      "puan": 22,
+      "ilkSurumSirasi": 5,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K24",
+      "ders": "kimya",
+      "siniflar": [
+        12
+      ],
+      "ad": "Elektrikle Kaplama",
+      "kazanimlar": [
+        "12.1.5.1",
+        "12.1.5.2"
+      ],
+      "haftalar": "9, 11",
+      "ogrenciNeYapar": "Anahtarı bakırla kaplar, suyu elektroliz eder; akım, süre ve kütle ilişkisini bulur",
+      "yanilgilar": [
+        "Anot her zaman negatif kutuptur."
+      ],
+      "yeniProgramKarsiligi": "12.1.6–12.1.8",
+      "puan": 21,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K25",
+      "ders": "kimya",
+      "siniflar": [
+        12
+      ],
+      "ad": "Paslanan Gemi",
+      "kazanimlar": [
+        "12.1.6.1"
+      ],
+      "haftalar": "12",
+      "ogrenciNeYapar": "Gemi gövdesini farklı ortamlarda bekletir, kurban metal seçer",
+      "yanilgilar": [
+        "Kurban metal, gövdeyi örterek korur."
+      ],
+      "yeniProgramKarsiligi": "12.1.9",
+      "puan": 16,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K26",
+      "ders": "kimya",
+      "siniflar": [
+        12
+      ],
+      "ad": "Karbonun Yüzleri",
+      "kazanimlar": [
+        "12.2.3.1"
+      ],
+      "haftalar": "15–16",
+      "ogrenciNeYapar": "Elmas, grafit, grafen, fulleren ve nanotüpün içine girer, yapıyı özelliğe bağlar",
+      "yanilgilar": [
+        "Elmas ve grafit farklı elementlerdir."
+      ],
+      "yeniProgramKarsiligi": "yok",
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K27",
+      "ders": "kimya",
+      "siniflar": [
+        12
+      ],
+      "ad": "Organik Molekül Atölyesi",
+      "kazanimlar": [
+        "12.3.1.1",
+        "12.3.1.2",
+        "12.3.1.3",
+        "12.3.1.4",
+        "12.3.1.5",
+        "12.3.2.1"
+      ],
+      "haftalar": "23–25, 27–29",
+      "ogrenciNeYapar": "Karbon zinciri kurar, izomerlerini bulur, fonksiyonel grup ekler",
+      "yanilgilar": [
+        "Molekül formülü aynıysa madde de aynıdır."
+      ],
+      "yeniProgramKarsiligi": "12.2.5–12.2.9",
+      "puan": 18,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "K28",
+      "ders": "kimya",
+      "siniflar": [
+        12
+      ],
+      "ad": "Sabun Atölyesi",
+      "kazanimlar": [
+        "12.3.6.1",
+        "12.3.7.1"
+      ],
+      "haftalar": "33–34",
+      "ogrenciNeYapar": "Yağdan sabun üretir, sabunun kiri nasıl sardığını molekül düzeyinde izler",
+      "yanilgilar": [
+        "Sabun, kiri yok eder."
+      ],
+      "yeniProgramKarsiligi": "yok",
+      "puan": 17,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B1",
+      "ders": "biyoloji",
+      "siniflar": [
+        9
+      ],
+      "ad": "Besin Dedektifi",
+      "kazanimlar": [
+        "9.1.6",
+        "9.1.7"
+      ],
+      "haftalar": "14–18, 22–23",
+      "ogrenciNeYapar": "Besinlere ayraç damlatır, renk değişiminden içeriği bulur, molekülün yapısını inceler",
+      "yanilgilar": [
+        "Bir besinde tek çeşit organik molekül bulunur."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 18,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B2",
+      "ders": "biyoloji",
+      "siniflar": [
+        9
+      ],
+      "ad": "Enzim Yarışı",
+      "kazanimlar": [
+        "9.1.8"
+      ],
+      "haftalar": "24–25",
+      "ogrenciNeYapar": "Sıcaklığı ve pH’ı değiştirir, köpük yüksekliğini ölçer, enzimin bozulduğu anı görür",
+      "yanilgilar": [
+        "Sıcaklık arttıkça enzim hep hızlanır."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B3",
+      "ders": "biyoloji",
+      "siniflar": [
+        9
+      ],
+      "ad": "Hücrenin İçinde Yolculuk",
+      "kazanimlar": [
+        "9.2.1"
+      ],
+      "haftalar": "27–29",
+      "ogrenciNeYapar": "Üç boyutlu hücrenin içinde gezer, bir proteinin üretiminden salınmasına kadar organelleri izler",
+      "yanilgilar": [
+        "Bitki hücresinde mitokondri bulunmaz."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B4",
+      "ders": "biyoloji",
+      "siniflar": [
+        9
+      ],
+      "ad": "Zardan Geçiş",
+      "kazanimlar": [
+        "9.2.2",
+        "9.2.3"
+      ],
+      "haftalar": "30–33",
+      "ogrenciNeYapar": "Hücreyi farklı çözeltilere koyar, su ve madde geçişini ölçer",
+      "yanilgilar": [
+        "Denge kurulunca moleküllerin hareketi durur."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 21,
+      "ilkSurumSirasi": 2,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B5",
+      "ders": "biyoloji",
+      "siniflar": [
+        10,
+        12
+      ],
+      "ad": "Işıktan Şekere",
+      "kazanimlar": [
+        "10.1.2",
+        "10.1.3",
+        "12.2.2.1",
+        "12.2.2.2",
+        "12.2.2.3"
+      ],
+      "haftalar": "10. sınıf: 2–6; 12. sınıf: 18–19",
+      "ogrenciNeYapar": "Su bitkisine ışık tutar, kabarcıkları sayar, yaprağın içine inip tepkimeleri izler",
+      "yanilgilar": [
+        "Bitki, besinini topraktan alır."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B6",
+      "ders": "biyoloji",
+      "siniflar": [
+        10
+      ],
+      "ad": "Lokmanın Yolculuğu",
+      "kazanimlar": [
+        "10.1.6"
+      ],
+      "haftalar": "9, 11–12",
+      "ogrenciNeYapar": "Bir lokmayı ağızdan ince bağırsağa ve kana kadar izler, enzimleri doğru yerde kullanır",
+      "yanilgilar": [
+        "Sindirim midede başlar ve midede biter."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 18,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B7",
+      "ders": "biyoloji",
+      "siniflar": [
+        10,
+        12
+      ],
+      "ad": "Hücrenin Enerji Santrali",
+      "kazanimlar": [
+        "10.1.1",
+        "10.1.7",
+        "10.1.8",
+        "10.1.9",
+        "12.2.1.1",
+        "12.2.4.1",
+        "12.2.4.2",
+        "12.2.4.3"
+      ],
+      "haftalar": "10. sınıf: 1–2, 12–16; 12. sınıf: 16–17, 23–25, 27",
+      "ogrenciNeYapar": "Mitokondriye oksijen verir ve keser, solunum ile fermantasyonun verimini karşılaştırır",
+      "yanilgilar": [
+        "Bitkiler yalnızca gece solunum yapar."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 21,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B8",
+      "ders": "biyoloji",
+      "siniflar": [
+        10
+      ],
+      "ad": "Yaşayan Orman",
+      "kazanimlar": [
+        "10.2.1",
+        "10.2.2",
+        "10.2.3"
+      ],
+      "haftalar": "22–25, 27–30",
+      "ogrenciNeYapar": "Otçul ve yırtıcı sayısını değiştirir, ormanın yıllar içindeki değişimini ve enerji akışını izler",
+      "yanilgilar": [
+        "Yırtıcılar yok olursa otçullar sürekli çoğalır."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 21,
+      "ilkSurumSirasi": 3,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B9",
+      "ders": "biyoloji",
+      "siniflar": [
+        10
+      ],
+      "ad": "Bir Karbon Atomunun Yolu",
+      "kazanimlar": [
+        "10.2.4"
+      ],
+      "haftalar": "30–32",
+      "ogrenciNeYapar": "Tek bir atomu havadan bitkiye, hayvana ve toprağa kadar izler; döngüyü bozup sonucu görür",
+      "yanilgilar": [
+        "Ölen canlının maddesi yok olur."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 21,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B10",
+      "ders": "biyoloji",
+      "siniflar": [
+        11,
+        12
+      ],
+      "ad": "Işığa Dönen Bitki",
+      "kazanimlar": [
+        "11.1.2",
+        "11.1.3",
+        "11.1.4",
+        "12.3.1.2",
+        "12.3.1.3"
+      ],
+      "haftalar": "11. sınıf: 2–5; 12. sınıf: 30",
+      "ogrenciNeYapar": "Işığın yönünü değiştirir, bitkinin ucunu örter, oksinin dağılımını izler",
+      "yanilgilar": [
+        "Oksin, ışık alan tarafta birikir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B11",
+      "ders": "biyoloji",
+      "siniflar": [
+        11
+      ],
+      "ad": "Duyuların Kapısı",
+      "kazanimlar": [
+        "11.1.5"
+      ],
+      "haftalar": "6–7",
+      "ogrenciNeYapar": "Işığı ve sesi göz ile kulağın içinde takip eder, reseptöre ulaştığı anı bulur",
+      "yanilgilar": [
+        "Görüntü gözde yorumlanır."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 16,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B12",
+      "ders": "biyoloji",
+      "siniflar": [
+        11
+      ],
+      "ad": "Sinirdeki Sinyal",
+      "kazanimlar": [
+        "11.1.7",
+        "11.1.8"
+      ],
+      "haftalar": "9, 11–13",
+      "ogrenciNeYapar": "Eli sıcak cisme değdirir, sinyalin duyu sinirinden kasa kadar yolunu izler",
+      "yanilgilar": [
+        "Elimizi çekmek için önce beynin karar vermesi gerekir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 21,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B13",
+      "ders": "biyoloji",
+      "siniflar": [
+        11
+      ],
+      "ad": "Kol Nasıl Bükülür?",
+      "kazanimlar": [
+        "11.1.9",
+        "11.1.10"
+      ],
+      "haftalar": "13–16",
+      "ogrenciNeYapar": "Gerçekçi kolu büker, kas çiftini izler, kas lifinden sarkomere kadar iner",
+      "yanilgilar": [
+        "Kas, kemiği iterek de hareket ettirir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 23,
+      "ilkSurumSirasi": 5,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B14",
+      "ders": "biyoloji",
+      "siniflar": [
+        11
+      ],
+      "ad": "Vücudun Savunması",
+      "kazanimlar": [
+        "11.1.11",
+        "11.1.12"
+      ],
+      "haftalar": "17–18, 22–23",
+      "ogrenciNeYapar": "Mikrop girişini izler, ilk ve ikinci karşılaşmayı karşılaştırır, alerjik tepkiyi inceler",
+      "yanilgilar": [
+        "Aşı, hastalanan kişiyi hemen iyileştirir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 20,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B15",
+      "ders": "biyoloji",
+      "siniflar": [
+        11
+      ],
+      "ad": "Vücudun Termostatı",
+      "kazanimlar": [
+        "11.2.1",
+        "11.2.2",
+        "11.2.3",
+        "11.2.4"
+      ],
+      "haftalar": "23–25, 27–30",
+      "ogrenciNeYapar": "İnsanı sıcak ve soğuk ortama koyar, geri bildirimi kapatıp sonucu görür",
+      "yanilgilar": [
+        "Homeostazi, değerlerin hiç değişmemesidir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B16",
+      "ders": "biyoloji",
+      "siniflar": [
+        11
+      ],
+      "ad": "Kan Şekeri Dengesi",
+      "kazanimlar": [
+        "11.2.5",
+        "11.2.10"
+      ],
+      "haftalar": "30–31, 38–39",
+      "ogrenciNeYapar": "Öğün ve egzersiz ekler; insülin ile glukagonun etkisini grafikte izler",
+      "yanilgilar": [
+        "Diyabetin tek nedeni çok şeker yemektir."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 22,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B17",
+      "ders": "biyoloji",
+      "siniflar": [
+        11
+      ],
+      "ad": "Kalbin Yolculuğu",
+      "kazanimlar": [
+        "11.2.6"
+      ],
+      "haftalar": "32–33",
+      "ogrenciNeYapar": "Atan kalbin içinde kanla birlikte ilerler, kapakçıkları ve basıncı izler, nabzı değiştirir",
+      "yanilgilar": [
+        "Atardamarlar her zaman oksijence zengin kan taşır."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 23,
+      "ilkSurumSirasi": 1,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B18",
+      "ders": "biyoloji",
+      "siniflar": [
+        11
+      ],
+      "ad": "Bir Nefes",
+      "kazanimlar": [
+        "11.2.7"
+      ],
+      "haftalar": "33–34",
+      "ogrenciNeYapar": "Diyaframı hareket ettirir, hacim ve basıncı ölçer, alveolde gaz değişimini izler",
+      "yanilgilar": [
+        "Akciğer, kendi kaslarıyla şişer."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B19",
+      "ders": "biyoloji",
+      "siniflar": [
+        11
+      ],
+      "ad": "Böbreğin Süzgeci",
+      "kazanimlar": [
+        "11.2.8"
+      ],
+      "haftalar": "35–36",
+      "ogrenciNeYapar": "Nefron boyunca ilerler; süzülen, geri emilen ve atılan maddeleri ölçer",
+      "yanilgilar": [
+        "Böbrek kandan yalnızca zararlı maddeleri süzer."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 22,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B20",
+      "ders": "biyoloji",
+      "siniflar": [
+        11
+      ],
+      "ad": "Koşan İnsan",
+      "kazanimlar": [
+        "11.2.9"
+      ],
+      "haftalar": "36–37",
+      "ogrenciNeYapar": "Koşan insanın nabzını, soluğunu, terini ve kan şekerini aynı anda izler",
+      "yanilgilar": [
+        "Sistemler birbirinden bağımsız çalışır."
+      ],
+      "yeniProgramKarsiligi": null,
+      "puan": 18,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B21",
+      "ders": "biyoloji",
+      "siniflar": [
+        12
+      ],
+      "ad": "DNA Atölyesi",
+      "kazanimlar": [
+        "12.1.1.2",
+        "12.1.1.3",
+        "12.1.1.4"
+      ],
+      "haftalar": "2–7",
+      "ogrenciNeYapar": "Nükleotitten kromozoma kadar DNA’yı kurar, enzimleri kullanıp eşler",
+      "yanilgilar": [
+        "Eşlenmede eski DNA olduğu gibi kalır, yanında yepyeni bir DNA oluşur."
+      ],
+      "yeniProgramKarsiligi": "12.1.2, 12.2.1, 12.2.2",
+      "puan": 22,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B22",
+      "ders": "biyoloji",
+      "siniflar": [
+        12
+      ],
+      "ad": "Proteinin Tarifi",
+      "kazanimlar": [
+        "12.1.2.1"
+      ],
+      "haftalar": "8",
+      "ogrenciNeYapar": "Geni okuyup mRNA üretir, ribozomda amino asitleri sırayla dizer",
+      "yanilgilar": [
+        "DNA, çekirdekten çıkıp ribozoma gider."
+      ],
+      "yeniProgramKarsiligi": "12.2.3",
+      "puan": 21,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B23",
+      "ders": "biyoloji",
+      "siniflar": [
+        12
+      ],
+      "ad": "Gen Laboratuvarı",
+      "kazanimlar": [
+        "12.1.2.2",
+        "12.1.2.3"
+      ],
+      "haftalar": "9, 11–13",
+      "ogrenciNeYapar": "Geni bakteriye aktarıp insülin ürettirir, DNA parmak iziyle bir olayı çözer",
+      "yanilgilar": [
+        "DNA parmak izi, parmak ucundaki izden okunur."
+      ],
+      "yeniProgramKarsiligi": "12.2.9",
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B24",
+      "ders": "biyoloji",
+      "siniflar": [
+        12
+      ],
+      "ad": "Kökten Yaprağa",
+      "kazanimlar": [
+        "12.3.1.1",
+        "12.3.2.1",
+        "12.3.2.2",
+        "12.3.2.3",
+        "12.3.2.4"
+      ],
+      "haftalar": "28–29, 31–34",
+      "ogrenciNeYapar": "Bitkinin kesitine girer; nemi, ışığı ve rüzgârı değiştirip su taşınmasını ölçer",
+      "yanilgilar": [
+        "Su, ağacın tepesine yalnızca kökün itmesiyle çıkar."
+      ],
+      "yeniProgramKarsiligi": "yok",
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B25",
+      "ders": "biyoloji",
+      "siniflar": [
+        12
+      ],
+      "ad": "Çiçekten Meyveye",
+      "kazanimlar": [
+        "12.3.3.1",
+        "12.3.3.2",
+        "12.3.3.3",
+        "12.3.3.4"
+      ],
+      "haftalar": "35–37",
+      "ogrenciNeYapar": "Çiçeği tozlaştırır, polen tüpünü izler, tohumu farklı koşullarda çimlendirir",
+      "yanilgilar": [
+        "Tozlaşma ile döllenme aynı olaydır."
+      ],
+      "yeniProgramKarsiligi": "12.1.9, 12.1.10",
+      "puan": 19,
+      "ilkSurumSirasi": null,
+      "durum": "planlandi"
+    },
+    {
+      "id": "B26",
+      "ders": "biyoloji",
+      "siniflar": [
+        12
+      ],
+      "ad": "Dirençli Bakteriler",
+      "kazanimlar": [
+        "12.4.1.1"
+      ],
+      "haftalar": "38–39",
+      "ogrenciNeYapar": "Bakterilere antibiyotik verir, tedaviyi yarıda keser, nesiller boyu değişimi izler",
+      "yanilgilar": [
+        "Bakteri antibiyotiğe alışarak direnç kazanır."
+      ],
+      "yeniProgramKarsiligi": "yok",
+      "puan": 22,
+      "ilkSurumSirasi": 4,
+      "durum": "planlandi"
+    }
+  ]
+}

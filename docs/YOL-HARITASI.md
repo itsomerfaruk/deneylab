@@ -1,0 +1,59 @@
+# Yol haritası
+
+Son güncelleme: 29 Aralık 2026
+
+**Şu an:** Aşama 1. Kod henüz yazılmadı.
+**Sıradaki iş:** Site iskeleti ve düzeltilmiş karşılama sayfası.
+
+## Aşama 0: Planlama
+
+- [x] Fizik, kimya ve biyoloji yıllık planlarının incelenmesi
+- [x] 89 simülasyonun seçilmesi ve puanlanması
+- [x] İlk sürüm için 15 simülasyonun önerilmesi
+- [x] Pilotun seçilmesi: "Yüzer mi, Batar mı?" (F5)
+- [ ] Haritaların branş öğretmenlerince onaylanması
+- [ ] Lisans kararı
+
+## Aşama 1: Site iskeleti
+
+- [ ] React, TypeScript, Vite, Tailwind CSS ve shadcn/ui kurulumu
+- [ ] Karşılama sayfasının taşınması ve düzeltilmesi (`PROJE.md`, bölüm 8)
+- [ ] Sınıf > ders > simülasyon listesi > simülasyon sayfası yolu
+- [ ] İlk 15 simülasyonun listede görünmesi; hazır olmayanlar "Yakında"
+- [ ] Beş adımlı ortak simülasyon sayfası şablonu
+- [ ] Ücretsiz yayın adresi
+- [ ] Proje sahibinin testi ve onayı
+
+Bu aşamada simülasyonun kendisi kodlanmaz.
+
+## Aşama 2: Pilot, "Yüzer mi, Batar mı?" (F5)
+
+Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
+
+- [ ] Öğrenme senaryosu: görevler, tahmin soruları, değişkenler, geri bildirimler
+- [ ] Fizik öğretmeninin senaryo onayı
+- [ ] Fizik hesapları ve testleri
+- [ ] Gerçekçi 3B sahne: su, cam kap, cisimler, dinamometre, taşan sıvı
+- [ ] Fizik öğretmeninin bilimsel kontrolü
+- [ ] Gerçek öğrencilerle deneme; ön test ve son test
+- [ ] Şablonun öğrenilenlere göre düzeltilmesi
+
+## Aşama 3: İlk sürüm
+
+- [ ] "Kalbin Yolculuğu" (B17): gerçekçi insan modelinin ilk sınavı
+- [ ] Kalan 13 simülasyon. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar
+
+## Aşama 4: Büyüme
+
+- [ ] İkinci dalga: "Dalgadan Işığa" (F31) ve "İki Yönlü Tepkime" (K19) ile başlar
+- [ ] 12. sınıf yeni programa geçince: hücre bölünmesi ve Mendel kalıtımı simülasyonları
+
+## Bir simülasyon ne zaman biter?
+
+- [ ] Kazanım kodlarını karşılıyor
+- [ ] Hedef yanılgıya özel geri bildirim veriyor
+- [ ] Hesapları otomatik testten geçiyor
+- [ ] Görüntüsü gerçeğine benziyor, model olan yerler belirtilmiş
+- [ ] Telefonda, bilgisayarda ve akıllı tahtada denendi
+- [ ] Klavyeyle kullanılabiliyor
+- [ ] Branş öğretmeni onayladı

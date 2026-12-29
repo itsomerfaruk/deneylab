@@ -1,0 +1,136 @@
+# DeneyLab: kararlar ve kurallar
+
+Son güncelleme: 29 Aralık 2026
+
+Projenin bütün kararları buradadır; her karar değiştiğinde güncellenir. Yapılacak işler ve ilerleme
+için `docs/YOL-HARITASI.md` dosyasına bakın.
+
+## 1. Amaç
+
+Lise (9-12. sınıf) Fizik, Kimya ve Biyoloji için ücretsiz, açık kaynak, web tabanlı bir öğrenme sitesi.
+Hedef kitle, laboratuvara erişemeyen veya soyut konularda zorlanan öğrenciler. Öğretmenler aynı sayfayı
+akıllı tahtada kullanabilir.
+
+Yarışma veya ticari ürün değildir; bireysel bir iyilik projesidir. Proje sahibi bilişim teknolojileri
+öğretmenidir, branş öğretmenleri projeyi destekler.
+
+## 2. Roller
+
+- **Claude:** konu analizi, senaryo, tasarım, kodun tamamı, hata düzeltme
+- **Proje sahibi:** kararlar ve test. Kod yazmaz.
+- **Branş öğretmenleri:** her modülün bilimsel doğruluğunu yayından önce onaylar
+
+## 3. Proje sahibinin kesin istekleri
+
+1. Simülasyonlar olabildiğince **gerçekçi ve görsel olarak mükemmel** olacak. Kas, kalp, insan, cam, su
+   gerçeğine benzemeli. Bu kural bütün derslerde geçerlidir.
+2. Simülasyonlar **kazanımlara göre** yapılacak.
+3. Tailwind CSS ve shadcn/ui kullanılacak.
+4. Site internet tabanlı olacak. Çevrimdışı çalışma şartı yok.
+5. Açık kaynak ve herkese ücretsiz olacak.
+
+## 4. Teknik kararlar (öneri, itiraz gelmedi)
+
+- React, TypeScript, Vite, Tailwind CSS, shadcn/ui
+- 3B için React Three Fiber (three.js); gerektiğinde SVG veya Canvas
+- Telefon, bilgisayar ve akıllı tahta; cihaza göre görüntü kalitesi ayarı
+- İlk sürümde üyelik yok, kişisel veri toplanmaz; ilerleme öğrencinin tarayıcısında kalır
+- Yazı tipleri ve kütüphaneler sitenin içinden sunulur, dış adresten çağrılmaz
+- Kod GitHub'da, yayın ücretsiz barındırmada
+- Lisans önerisi: kod MIT, ders içeriği CC BY-SA
+- Fizik ve kimya hesapları arayüzden ayrı dosyalarda durur ve otomatik testle denetlenir
+
+Açık lisanslı görsel kaynaklar:
+
+- İnsan anatomisi: Z-Anatomy (CC BY-SA 4.0)
+- Organ modelleri: HuBMAP 3D Reference Object Library (CC BY 4.0)
+- Doku ve ışık: Poly Haven (CC0)
+
+Hazır modeller hareketsizdir; kasılma, atış ve akış gibi hareketler kodla eklenir.
+
+## 5. Her modülün öğrenme akışı
+
+1. Yanılgıyı ortaya çıkaran soru
+2. Tahmin
+3. Adım adım rehberli deney
+4. Neden-sonuç açıklaması; yanlış yanıtta o yanılgıya özel geri bildirim
+5. Bilgiyi yeni bir duruma aktarma
+
+Konu anlatımı deneyden **sonra**, öğrencinin gözlemine dayanarak verilir. Önce kısa bir ön bilgi
+hatırlatması olabilir, ama deneyin sonucu baştan söylenmez.
+
+## 6. İçerik kuralları
+
+- Model olan her görüntüde "Bu bir modeldir; renkler ve boyutlar temsilîdir" yazar.
+- **Kimya:** kapta görünen, taneciklerde olan ve denklemde yazan birlikte gösterilir. Tehlikeli maddede
+  gözlük, eldiven ve "Bunu evde denemeyin" uyarısı bulunur.
+- **Biyoloji:** kanlı veya ameliyat görüntüsü yok. Teşhis veya tedavi önerisi yok.
+- **Deprem:** yıkım veya yaralanma sahnesi yok. Sonuç gerçek bir binanın güvenliği hakkında bilgi vermez.
+- Uydurma kullanıcı sayısı, puan veya yorum kullanılmaz.
+- Yayın ölçütü: "Öğrenci bunu görünce gerçeğini tanır mı?"
+
+## 7. Simülasyon haritaları
+
+Toplam 89 simülasyon, 328 kazanımın 246'sı. Seçimler taslaktır, zümre onayı bekler.
+
+- Fizik (35): `docs/haritalar/fizik.md`
+- Kimya (28): `docs/haritalar/kimya.md`
+- Biyoloji (26): `docs/haritalar/biyoloji.md`
+- Hepsi tek veri dosyasında: `veri/simulasyonlar.json`
+
+Numaraların başındaki harf dersi gösterir: F fizik, K kimya, B biyoloji. Fizik haritasında harf yazmaz;
+oradaki 5 numara, burada F5'tir.
+
+### İlk sürüm için önerilen 15 simülasyon
+
+| Ders | No | Simülasyon | Sınıf | Kod | Derste işlendiği tarih |
+|---|---|---|---|---|---|
+| Fizik | F5 | Yüzer mi, Batar mı? | 9 | 9.3.5, 9.3.6 | 15-28 Mart |
+| Fizik | F13 | Devre Laboratuvarı | 10 | 10.3.3-10.3.5 | 15 Şubat-4 Nisan |
+| Fizik | F24 | Elektriği Üret | 11 | 11.2.10-11.2.13 | 22 Mart-18 Nisan |
+| Fizik | F35 | Işık Elektron Söker mi? | 12 | 12.5.3.1-12.5.3.6 | 3-16 Mayıs |
+| Fizik | F16 | Deprem ve Rezonans | 10 | 10.4.6, 10.4.7 | 31 Mayıs-13 Haziran |
+| Kimya | K21 | Titrasyon Ustası | 11 | 11.2.10, 11.2.11 | 22 Mart-18 Nisan |
+| Kimya | K6 | Dağda Çay Demlemek | 9 | 9.2.9, 9.2.10 | 22 Mart-18 Nisan |
+| Kimya | K14 | Kristal Bahçesi | 10 | 10.2.4-10.2.6 | 1 Mart-11 Nisan |
+| Kimya | K4 | Molekül Atölyesi | 9, 12 | 9.2.4, 9.2.5; 12.2.4.1, 12.2.5.1, 12.2.5.2 | 14 Şubat'ta bitiyor |
+| Kimya | K23 | Çinko-Bakır Pili | 12 | 12.1.1.1, 12.1.1.2, 12.1.2.1, 12.1.3.1, 12.1.4.1 | Bu yıl işlendi |
+| Biyoloji | B17 | Kalbin Yolculuğu | 11 | 11.2.6 | 19 Nisan-2 Mayıs |
+| Biyoloji | B4 | Zardan Geçiş | 9 | 9.2.2, 9.2.3 | 5 Nisan-2 Mayıs |
+| Biyoloji | B8 | Yaşayan Orman | 10 | 10.2.1-10.2.3 | 8 Şubat-11 Nisan |
+| Biyoloji | B26 | Dirençli Bakteriler | 12 | 12.4.1.1 | 31 Mayıs-13 Haziran |
+| Biyoloji | B13 | Kol Nasıl Bükülür? | 11 | 11.1.9, 11.1.10 | 3 Ocak'ta bitiyor |
+
+**Pilot (karar verildi, 29 Aralık 2026):** "Yüzer mi, Batar mı?" (F5, 9. sınıf). Önerilen ikinci: "Kalbin Yolculuğu" (B17).
+
+### Müfredat uyarısı
+
+2026-2027'de 9, 10 ve 11. sınıflar Türkiye Yüzyılı Maarif Modeli'ni, 12. sınıflar önceki programı izliyor.
+12. sınıf içeriği yeni programa geçince büyük ölçüde değişecek; haritalarda her 12. sınıf simülasyonunun
+yeni karşılığı yazılıdır.
+
+## 8. Karşılama sayfası (index.html)
+
+Eldeki sayfanın düzeni, renkleri ve yazı tipleri korunur; React'e taşınır. Eski `index.html`, içinde uydurma
+bilgiler olduğu için depoya konmadı; proje sahibi sohbete ekler. Yapılacaklar:
+
+1. Uydurma olanları kaldır: "12.480 kişi", "4,9" puan, "Ankara" öğretmen yorumu, "A.Ş.", "Tüm hakları saklıdır"
+2. Sınıf ve ders kartlarını haritalardaki gerçek konularla değiştir
+3. Kartları tıklanabilir yap: sınıf, ders, simülasyon listesi, simülasyon
+4. "Önce Konuyu Öğren, Sonra Deneyimle" başlığını öğrenme akışına uyarla. Öneri: "Tahmin Et, Dene, Nedenini Keşfet"
+5. Ana görseldeki hatalı elektrik alanı çizimini gerçek bir simülasyon görüntüsüyle değiştir
+6. "Hemen Keşfet" ve "Bize Ulaşın" düğmelerini gerçek hedeflere bağla
+7. "Dersler" bağlantısı sınıf sekmelerini üst menünün altında bırakıyor; hedefi düzelt
+8. Turkuaz yazıların kontrastını artır (2,2-2,4; hedef en az 4,5)
+9. Tailwind'i siteye derleyerek ekle, CDN'i kaldır
+10. Alt bilgideki gizlilik ve koşul metinlerini gerçek sayfalara bağla
+11. JavaScript çalışmadığında içerik görünmez kalmasın
+
+## 9. Açık sorular
+
+- "DeneyLab" adı ve deneylab.com alan adı proje sahibine mi ait?
+- Lisans önerisi (kod MIT, içerik CC BY-SA) onaylanıyor mu? Onaylanınca LICENSE dosyası eklenir.
+
+## 10. Sıradaki adımlar
+
+`docs/YOL-HARITASI.md` dosyasında.

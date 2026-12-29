@@ -1,0 +1,67 @@
+# DeneyLab: yapay zekâ çalışma talimatı
+
+Bu dosya, depoda çalışan yapay zekâ içindir. Kod yazmadan önce baştan sona oku.
+
+## Proje nedir?
+
+DeneyLab; lise (9-12. sınıf) Fizik, Kimya ve Biyoloji için ücretsiz, açık kaynak, web tabanlı bir
+öğrenme sitesidir. Hedef, laboratuvara erişemeyen veya soyut konularda zorlanan öğrencilerdir.
+Öğretmenler aynı sayfayı akıllı tahtada kullanabilir. Ticari değildir.
+
+DeneyLab, öğrencinin rastgele kurcaladığı bir simülasyon arşivi **değildir**. Her modül öğrenciyi adım
+adım yönlendirir, neden-sonuç ilişkisini açıklar ve bilinen bir kavram yanılgısını düzeltir.
+
+## Önce şunları oku
+
+| Sıra | Dosya | Ne için |
+|---|---|---|
+| 1 | `docs/YOL-HARITASI.md` | Şu an neredeyiz, sıradaki iş ne |
+| 2 | `docs/PROJE.md` | Bütün kararlar ve kurallar |
+| 3 | `veri/simulasyonlar.json` | 89 simülasyonun listesi: sınıf, kazanım, yanılgı, durum |
+| 4 | `docs/haritalar/<ders>.md` | Seçimlerin gerekçesi. Yalnızca üzerinde çalıştığın dersi oku |
+
+## Kiminle çalışıyorsun?
+
+Proje sahibi bilişim teknolojileri öğretmenidir. Kod yazmaz; test eder ve karar verir. Onunla sade
+Türkçeyle konuş. Branş öğretmenleri her modülün bilimsel doğruluğunu yayından önce onaylar.
+
+## Değişmez kurallar
+
+1. **Gerçekçi görünüm.** Kas, kalp, insan, cam, su ve metal gerçeğine benzemeli. Ölçüt: "Öğrenci bunu
+   görünce gerçeğini tanır mı?" Cevap hayırsa yeniden yap.
+2. **Kazanıma bağlılık.** Her modül `veri/simulasyonlar.json` içindeki kazanım kodlarını karşılar.
+3. **Öğrenme akışı sabittir:** yanılgı sorusu, tahmin, rehberli deney, açıklama, yeni duruma aktarma.
+   Deneyin sonucunu baştan söyleme.
+4. **Bilimsel doğruluk.** Hesaplar arayüzden ayrı dosyada durur ve otomatik testle denetlenir. Emin
+   olmadığın bilgiyi kesinmiş gibi yazma; öğretmen kontrol listesine ekle.
+5. **Model uyarısı.** Atom, alan, molekül gibi görüntülerde "Bu bir modeldir; renkler ve boyutlar
+   temsilîdir" yazar.
+6. **Uydurma bilgi yok.** Sahte kullanıcı sayısı, puan, yorum veya kurum bilgisi kullanma.
+7. **Öğrenci gizliliği.** Üyelik yok, kişisel veri toplanmaz.
+8. **Herkes kullanabilmeli.** Telefon, bilgisayar ve akıllı tahta; klavyeyle kullanım; yeterli kontrast;
+   yalnızca renge dayanmayan anlatım.
+9. **Derslere özel kurallar** (kimya güvenliği, biyoloji ve deprem görüntüleri) `docs/PROJE.md`
+   bölüm 6'dadır.
+
+## Teknik temel
+
+React, TypeScript, Vite, Tailwind CSS ve shadcn/ui. 3B için React Three Fiber. Kütüphane, yazı tipi ve
+modeller sitenin içinden sunulur. Hazır model eklerken lisansını ve kaynağını `docs/KAYNAKLAR.md`
+dosyasına yaz; dosya yoksa oluştur.
+
+Kod henüz yazılmadı. Site iskeleti kurulunca kurulum, çalıştırma ve test komutlarını buraya ekle.
+
+## Çalışma şekli
+
+- Bir seferde tek iş yap: önce senaryo, sonra onay, sonra simülasyon.
+- Senaryosu öğretmence onaylanmamış simülasyonu kodlamaya başlama.
+- Küçük kararları kendin ver ve kısaca bildir. Geri dönüşü zor kararlarda sor.
+- Göstermeden önce sayfayı gerçekten aç; 390, 1440 ve 1920 piksel genişlikte dene.
+- Denemediğin bir şeye "çalışıyor" deme.
+- İş bitince proje sahibine en fazla 10 maddelik bir test listesi ver.
+
+## Her işin sonunda güncelle
+
+- `docs/YOL-HARITASI.md`: biten ve sıradaki iş
+- `veri/simulasyonlar.json`: simülasyonun `durum` alanı
+- `docs/PROJE.md`: yeni veya değişen karar

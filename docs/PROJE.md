@@ -315,9 +315,30 @@ Kimya öğretmeni beşini de 30 Aralık 2026'da onayladı (onay proje sahibince 
 - **K21:** Yalnızca HCl ve NaOH (program sınırı). Eş değerlik noktası ile indikatörün renk değiştirdiği an ayrılır; aralarında bir damla (0,05 mL) vardır.
 - **K23:** Tuz köprüsü denemesinde gerilim değil akım ölçülür. Ekranda "gerilim (voltaj)" denir. 12.1.1.1'in denkleştirme bölümü simülasyonda yok.
 - **Araştırma kaynağı bulunamayan yanılgılar** senaryoların 2. bölümünde açıkça yazılıdır.
-- **Word dosyaları** senaryolardan betikle üretildi; metinler aynıdır. Onaydan gelen değişiklikler işlendi (2. sürüm). Senaryo değişirse Word dosyası da yeniden üretilir.
-- **Onayla gelen kararlar:** K14'te çözünme denklemleri tek yönlü okla yazılır. K4'te CCl₄ ve H₂S soruları 12. sınıfta isteğe bağlıdır. K6'da "denge buhar basıncı" terimi
-  ve 760 mmHg karşılığı var. K23'te standart koşullar 25 °C, 1 M ve 1 atm olarak tanımlanır.
-- **Açık kalanlar:** Onay dosyalarında on madde işaretlenmeden bırakıldı; altı öneri de metne işlenmedi. İkisi de senaryoların 14. bölümündedir; her simülasyon kodlanmaya
-  başlarken sorulacak.
-- **Kodlama sırası (öneri):** K21, K6, K14, K4, K23; haritadaki ilk sürüm sırası. Teker teker, her biri kendi sohbetinde.
+- **Word dosyaları** senaryolardan betikle üretildi; metinler aynıdır (3. sürüm). Senaryo değişirse Word dosyası da yeniden üretilir.
+- **Açık kalan kararlar** proje sahibinin isteğiyle verildi; hepsi, gerekçesiyle her senaryonun 13. bölümündedir. Başlıcaları:
+  - K14: Çözünürken ve kristalleşirken tek yönlü ok, doymuş çözeltide çift yönlü ok (⇌). "Denge" sözü ekranda geçmez.
+  - K21: Ekranda H⁺ yazılır, ön bilgide H₃O⁺ açıklanır. Görev 4 deney planıyla başlar.
+  - K6: H₂O, HF ve NH₃'ü karşılaştıran isteğe bağlı üçüncü kart eklendi.
+  - K4: Polarlığın ölçütü moleküllerin yönelmesidir. 12. sınıfta iki aktarma sorusu isteğe bağlıdır.
+  - K23: Nikel için −0,26 V. Kuru pili kesme, açma veya ısıtma uyarısı eklendi.
+
+## 22. Kimya simülasyonları kodlanırken uyulacak kurallar (30 Aralık 2026)
+
+- **Sıra:** K21, K6, K14, K4, K23. Promptları `docs/promptlar/kimya.md` içindedir. Biri ana dala girmeden ötekine başlanmaz.
+- **Üç görünüm aynı hesaptan beslenir.** Kapta görünen renk ve miktar, tanecik sayıları ve denklem aynı anda değişir; uyuştukları testle denetlenir.
+- **Tanecik görünümü:** Az sayıda tanecik oranları doğru gösterir. Yanında "Bu bir modeldir; renkler ve boyutlar temsilîdir" yazar. Tanecikler türüne göre yalnızca
+  renkle değil, simgeyle de ayrılır. Hareket durdurulabilir.
+- **Gerçekçilik:** Cam kaplar bilinen laboratuvar ölçülerindedir, ölçü çizgileri hacimden hesaplanır. Çözelti renkleri gerçektir; renksiz çözelti renkli çizilmez.
+  Marka ve logo yoktur.
+- **Güvenlik:** Gözlük, eldiven ve "Bunu evde denemeyin" uyarısı deneyden önce görünür.
+- **Testler:** Senaryonun 6. bölümündeki tablolar satır satır okunup hesapla karşılaştırılır; ekran metinleri senaryoyla aynı tutulur.
+- **Ortak parçalar:** Bir kez yapılır, sonrakiler kullanır.
+
+| Parça | İlk yapıldığı yer | Sonra kullananlar |
+|---|---|---|
+| Üç görünüm | K21 | K6, K14, K4, K23 |
+| Tanım kartı | K21 | K14, K4 |
+| Kart sıralama | K21 | K6, K23 |
+| Kutulara ayırma | K14 | K4 |
+| Sınıfa göre görev ve ayrı ilerleme | K4 | İki sınıfta kullanılan öteki simülasyonlar |

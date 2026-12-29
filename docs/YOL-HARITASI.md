@@ -9,7 +9,7 @@ Elektriği Üret (F24) de fizik öğretmenince onaylandı ve `main` dalında aç
 Işık Elektron Söker mi? (F35) de fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
 Deprem ve Rezonans (F16) da fizik öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026). İlk sürümün beş fizik simülasyonu tamamlandı.
 Beş kimya senaryosunun (K4, K14, K6, K21, K23) hepsi kimya öğretmenince onaylandı (30 Aralık 2026); `kimya-senaryolari` dalında, `main` ile birleştirilmeyi bekliyor.
-**Sıradaki iş:** Titrasyon Ustası'nın (K21) kodlanması; kendi sohbetinde ve `k21` dalında. Başlamadan önce `docs/senaryolar/k21.md` bölüm 14'teki açık maddeler sorulur.
+**Sıradaki iş:** Titrasyon Ustası'nın (K21) kodlanması; kendi sohbetinde ve `k21` dalında. Beş simülasyonun promptu `docs/promptlar/kimya.md` içinde hazır; açık karar kalmadı.
 **Ondan sonra:** Biyoloji senaryoları (ders başına bir sohbet, `docs/PROJE.md` bölüm 12). Simülasyonların kodlanması öğretmen onayından sonradır.
 Teker teker; biri yayına girmeden ötekine başlanmaz.
 

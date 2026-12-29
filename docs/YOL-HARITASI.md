@@ -3,8 +3,9 @@
 Son güncelleme: 29 Aralık 2026
 
 **Şu an:** Pilot tamam. "Yüzer mi, Batar mı?" (F5) fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
-Dört fizik senaryosu `fizik-senaryolar` dalında: F13 fizik öğretmenince onaylandı; F24, F35 ve F16 taslak, öğretmen onayını bekliyor.
-**Sıradaki iş:** F24, F35 ve F16'nın öğretmen onayı; ardından F13 simülasyonu (yeni sohbette, ayrı dalda, önce sahne).
+Dört fizik senaryosunun (F13, F24, F35, F16) hepsi onaylandı; senaryo aşaması bitti.
+**Sıradaki iş:** Devre Laboratuvarı (F13) simülasyonu. Yeni sohbette, `f13` dalında; önce sahne, görünüm onayından sonra görevler.
+**Sonrası:** F24, F35, F16. Teker teker; biri yayına girmeden ötekine başlanmaz.
 Neden fizik: F13'ün konusu 15 Şubat'ta başlıyor. B17'nin konusu 19 Nisan'da.
 
 ## Aşama 0: Planlama
@@ -45,12 +46,18 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
 ## Aşama 3: İlk sürüm
 
 - [ ] "Kalbin Yolculuğu" (B17): gerçekçi insan modelinin ilk sınavı
-- [ ] Fizik senaryoları: F13, F24, F35, F16
+- [x] Fizik senaryoları: F13, F24, F35, F16
   - [x] F13 senaryosu ve öğretmen onayı
-  - [x] F24, F35 ve F16 taslakları ve öğretmen onay dosyaları
-  - [ ] F24, F35 ve F16 öğretmen onayı
+  - [x] F24, F35 ve F16 senaryoları ve öğretmen onayı
 - [ ] Devre Laboratuvarı (F13)
-- [ ] Kalan 12 simülasyon. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar
+  - [ ] Hesaplar ve testleri
+  - [ ] Sahne ve proje sahibinin görünüm onayı
+  - [ ] Görevlerin şablona bağlanması
+  - [ ] Proje sahibinin denemesi, öğretmenin son kontrolü, yayın
+- [ ] Elektriği Üret (F24)
+- [ ] Işık Elektron Söker mi? (F35)
+- [ ] Deprem ve Rezonans (F16)
+- [ ] Kalan simülasyonlar. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar
 
 ## Aşama 4: Büyüme
 

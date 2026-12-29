@@ -219,14 +219,18 @@ Fizik öğretmeni 29 Aralık 2026'da onayladı. Ayrıntı: `docs/senaryolar/f13.
 - **Şablonda eksik:** ortak grafik parçası, devre şeması, hipotez sorusunun kökünün ölçümden önce görünmesi, öğretmenin istediği
   görevi doğrudan açabileceği bir yol.
 
-## 16. F24, F35 ve F16 senaryolarında alınan kararlar (29 Aralık 2026, taslak)
+## 16. F24, F35 ve F16 senaryolarında alınan kararlar (29 Aralık 2026)
 
-Üçü de fizik öğretmeninin onayını bekliyor. Ayrıntı: `docs/senaryolar/f24.md`, `f35.md`, `f16.md`.
+Üçü de 29 Aralık 2026'da onaylandı (onay proje sahibince iletildi). Onaylı metinler depodadır. Ayrıntı: `docs/senaryolar/f24.md`, `f35.md`, `f16.md`.
 
-- **Ders saati:** Önerilen akış F24 için dört, F35 için üç, F16 için iki ders; her birinde 40 dakikalık tekrar dersi de var.
+- **Ders süreleri öneridir (proje sahibinin kararı):** Senaryolardaki dakikalar ve ders sayıları öğretmene yol gösterir; simülasyonu
+  bağlamaz. Ekranda süre veya sayaç yoktur, öğretmen istediği hızda geçer. Süre, kodlamayı veya onayı bekletmez.
+- **Sıra:** Simülasyonlar teker teker yapılır: F13, F24, F35, F16. Biri yayına girmeden ötekine başlanmaz.
 - **F24:** Ekranda "indüksiyon gerilimi" denir; elektromotor kuvvet, Faraday ve Lenz adları geçmez (program sınırı). Çerçevenin duruşu,
-  dönen çerçeve için Görev 1'e bizim eklememizdir.
+  dönen çerçeve için Görev 1'e bizim eklememizdir. İşaret kuralı her görevde aynıdır: akı artarken gerilim artı, azalırken eksi.
 - **F35:** 12. sınıf önceki programı izlediği için kazanımlar 2018 programındandır. "Parlaklık", saniyede gelen foton sayısı olarak tanımlanır.
-- **F16:** Yıkım, ses ve gerçek deprem görüntüsü yok; harita kurgu, kamera sallanmaz. Büyüklük 5,0 ve 6,0 ile sınırlı. Şiddetler
+  Işıkların adı "Morötesi 1" ve "Morötesi 2"dir; gözlüklerdeki UVA ve UVB ile karışmasın diye.
+- **F16:** Yıkım, ses ve gerçek deprem görüntüsü yok; harita kurgu, kamera sallanmaz. Büyüklük 5,0 ve 6,0 ile sınırlı. İzolatör
+  bilyeli altlıktır; yüksek modelin boyu 31 cm'dir. Şiddetler
   yayımlanmış bir bağıntıyla hesaplandı. Ekranda formül yok.
 - **Şablonda eksik:** zamana bağlı grafik (F24), birden fazla doğru çizen grafik ve sayı kutusu (F35), modüle özel uyarı cümlesi (F16).

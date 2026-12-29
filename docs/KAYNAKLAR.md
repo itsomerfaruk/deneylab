@@ -24,4 +24,5 @@ Yeniden üretmek için betikler çalıştırılır, ardından `araclar/gorseller
 ## Siteyle dağıtılan kütüphaneler
 
 React, React Router, Radix UI, class-variance-authority, clsx, tailwind-merge ve Tailwind CSS. Simgeler: Lucide.
+3B sahne: three.js ve React Three Fiber (ikisi de MIT). F5'teki bütün modeller ve dokular kodla üretilir; hazır model kullanılmadı.
 Düğme, sekme gibi temel bileşenler shadcn/ui düzenindedir. Lisans metinleri paketlerin kendi içindedir.

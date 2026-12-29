@@ -180,3 +180,8 @@ Fizik öğretmeninin onayını bekler. Ayrıntı: `docs/senaryolar/f5.md`.
 - **Kodlamaya başlama:** Proje sahibi, öğretmenin son teyidi gelmeden hesapların ve 3B sahnenin yapılmasına karar verdi.
 - **`siradaki` simülasyon:** Karşılama sayfası artık "planlandı" ile "yayında" arasındaki ilk kaydı gösterir; durum ilerleyince
   kart kaybolmaz.
+- **3B sahne:** Hesap (`fizik.ts`), hareket (`benzetim.ts`) ve çizim (`sahne/`) ayrıdır. Cam ve sıvıda ışığın kırılması gerçek
+  indislerle hesaplanır; bu yüzden sıvının içindeki cisim, gerçekte olduğu gibi yatayda geniş görünür. Sahne yalnızca hareket
+  varken çizilir. Üç kalite düzeyi vardır; akıcılık düşerse kalite kendiliğinden iner.
+- **Toplama kabı:** 150 mL beher (6 × 8 cm). 250 mL'lik kap terazinin üstünde taşma borusuna sığmıyor.
+- **Sahne önizlemesi:** `/f5-sahne`. Menülerde yoktur, arama motorlarına kapalıdır; şablona bağlanınca kaldırılır.

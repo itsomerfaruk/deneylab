@@ -28,7 +28,7 @@ await new Promise((r) => sunucu.listen(0, r))
 const TABAN = `http://localhost:${sunucu.address().port}${KOK.replace(/\/$/, '')}`
 
 const executablePath = process.env.TARAYICI ?? ['/usr/bin/google-chrome', '/usr/bin/chromium'].find(existsSync)
-const b = await chromium.launch(executablePath ? { executablePath, args: ['--no-sandbox'] } : { channel: 'chrome' })
+const b = await chromium.launch(executablePath ? { executablePath, args: ['--no-sandbox', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } : { channel: 'chrome' })
 const hatalar = []
 let sonSayfa
 process.on('uncaughtException', async (e) => {
@@ -42,7 +42,7 @@ const bak = (kosul, ne) => {
 }
 
 const BOYUT = { telefon: [390, 844], bilgisayar: [1440, 900], tahta: [1920, 1080] }
-const SAYFALAR = ['/', '/sinif/9', '/sinif/12', '/sinif/9/fizik', '/sinif/11/kimya', '/sinif/10/biyoloji', '/sinif/9/fizik/f5', '/sinif/12/kimya/k4', '/sinif/11/biyoloji/b17', '/sablon', '/olmayan-sayfa']
+const SAYFALAR = ['/', '/sinif/9', '/sinif/12', '/sinif/9/fizik', '/sinif/11/kimya', '/sinif/10/biyoloji', '/sinif/9/fizik/f5', '/sinif/12/kimya/k4', '/sinif/11/biyoloji/b17', '/sablon', '/f5-sahne', '/olmayan-sayfa']
 
 async function yeni(boyut, ek = {}) {
   const [width, height] = BOYUT[boyut]
@@ -199,6 +199,43 @@ for (const boyut of Object.keys(BOYUT)) {
   bak((await s.evaluate(() => document.documentElement.scrollWidth - innerWidth)) <= 0, `${boyut} şablon: yana taşma`)
   await s.getByRole('button', { name: 'Baştan başla' }).click()
   bak(await devam.isDisabled(), `${boyut} şablon: baştan başlamadı`)
+  await s.context().close()
+}
+
+// F5 sahnesi: üç boyutta da çizilir; dinamometre ve terazi senaryodaki değerleri gösterir
+for (const boyut of Object.keys(BOYUT)) {
+  const s = await yeni(boyut)
+  await s.goto(TABAN + '/f5-sahne', { waitUntil: 'networkidle' })
+  await s.waitForSelector('canvas', { timeout: 60000 })
+  await s.getByRole('button', { name: 'Düşük' }).click()
+  await s.waitForTimeout(1500)
+  const deger = (ad) => s.locator('dl div', { hasText: ad }).locator('dd').first().innerText()
+  const bekle = async (ad, istenen, ne) => {
+    let son
+    for (let i = 0; i < 240; i++) {
+      son = await deger(ad)
+      if (son === istenen) break
+      await s.waitForTimeout(250)
+    }
+    bak(son === istenen, `${boyut} F5 ${ne}: ${ad} ${son}, beklenen ${istenen}`)
+  }
+  await bekle('Dinamometre', '2,70 N', 'havada')
+  await s.locator('#derinlik').fill('4')
+  await bekle('Terazi', '100 g', 'batınca')
+  await bekle('Dinamometre', '1,70 N', 'batınca')
+  await s.locator('#derinlik').press('End') // klavyeyle en derine
+  await s.waitForTimeout(6000)
+  await bekle('Dinamometre', '1,70 N', '8 cm derinde')
+  await s.getByRole('button', { name: 'Zeytinyağı' }).click()
+  await bekle('Terazi', '0 g', 'yeni denemede')
+  await s.getByRole('button', { name: 'Tart ve bırak (Görev 1-2)' }).click()
+  await s.getByRole('button', { name: 'Teraziye koy' }).click()
+  await bekle('Terazi', '120 g', 'büyük kutu')
+  await s.getByRole('button', { name: 'Suya bırak' }).click()
+  await bekle('Beherdeki düzey', '820 mL', 'büyük kutu yüzerken')
+  // Tuval boş değil: ortasında birbirinden farklı renkler var
+  const png = await s.locator('canvas').screenshot()
+  bak(png.length > 40000, `${boyut} F5: sahne boş görünüyor (${png.length} bayt)`)
   await s.context().close()
 }
 

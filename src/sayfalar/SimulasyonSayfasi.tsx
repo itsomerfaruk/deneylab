@@ -95,6 +95,12 @@ function Tanitim({ s, sinif }: { s: Simulasyon; sinif: Sinif }) {
       <p className="max-w-3xl text-lg text-slate-700">
         Bu simülasyon henüz hazır değil. Açılana kadar üzerinde düşünmen için sorusunu şimdiden bırakıyoruz.
       </p>
+      {/* Yalnızca deneme bağlantısında: proje ekibi 3B sahneyi buradan açar */}
+      {pilotMu && import.meta.env.MODE === 'deneme' && (
+        <Button asChild className="mt-5">
+          <Link to="/f5-sahne">3B sahne önizlemesini aç</Link>
+        </Button>
+      )}
       <div className={cn('mt-8 grid items-start gap-10', pilotMu && 'lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16')}>
         <div>
           <DusunceSorusu s={s} className="rounded-2xl bg-primary-soft p-6 sm:p-8" />

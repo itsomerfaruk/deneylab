@@ -33,8 +33,9 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
 
 - [x] Öğrenme senaryosu: görevler, tahmin soruları, değişkenler, geri bildirimler
 - [ ] Fizik öğretmeninin senaryo onayı
-- [ ] Fizik hesapları ve testleri
-- [ ] Gerçekçi 3B sahne: su, cam kap, cisimler, dinamometre, taşan sıvı
+- [x] Fizik hesapları ve testleri (`src/moduller/f5/fizik.ts`, `benzetim.ts`)
+- [ ] Gerçekçi 3B sahne: su, cam kap, cisimler, dinamometre, taşan sıvı (yapıldı, `/f5-sahne`; proje sahibinin görünüm onayı bekleniyor)
+- [ ] Sahnenin beş adımlı şablona bağlanması
 - [ ] Fizik öğretmeninin bilimsel kontrolü
 - [ ] Gerçek öğrencilerle deneme; ön test ve son test
 - [ ] Şablonun öğrenilenlere göre düzeltilmesi

@@ -4,6 +4,7 @@ import { UstMenu } from './bilesenler/UstMenu'
 import { GecisYonetimi } from './kutuphane/GecisYonetimi'
 import { Bulunamadi } from './sayfalar/Bulunamadi'
 import { Karsilama } from './sayfalar/Karsilama'
+import { F5Sahne } from './sayfalar/F5Sahne'
 import { SablonOnizleme } from './sayfalar/SablonOnizleme'
 import { SimulasyonListesi } from './sayfalar/SimulasyonListesi'
 import { SimulasyonSayfasi } from './sayfalar/SimulasyonSayfasi'
@@ -30,6 +31,7 @@ export function Uygulama() {
           <Route path="/sinif/:sinif" element={<SinifSayfasi />} />
           <Route path="/sinif/:sinif/:ders" element={<SimulasyonListesi />} />
           <Route path="/sinif/:sinif/:ders/:id" element={<SimulasyonSayfasi />} />
+          <Route path="/f5-sahne" element={<F5Sahne />} />
           <Route path="/sablon" element={<SablonOnizleme />} />
           <Route path="*" element={<Bulunamadi />} />
         </Routes>

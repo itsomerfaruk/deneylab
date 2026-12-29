@@ -174,5 +174,9 @@ Fizik öğretmeninin onayını bekler. Ayrıntı: `docs/senaryolar/f5.md`.
 - **Seçime anında karşılık:** 1. ve 2. adımda sonuç söylenmez; doğru veya yanlış bilgisi 4. adımda, deneyin sayılarıyla verilir.
 - **Şablona eklenecekler (Bölüm B):** soru yanıtına geri bildirim, birden fazla tahmin ve aktarma sorusu, görev sonunda sonuç
   sorusu, isteğe bağlı matematiksel model. Beş adım değişmez.
+- **Öğretmen incelemesi (29 Aralık 2026):** Su düzeyleri göreve göre ayrıldı (700 / 900 mL), kütle-ağırlık dili düzeltildi, gemi
+  sorusuna "hava kaldırır" yanılgısı eklendi. İki öneri kaynakla uyuşmadığı için uygulanmadı: MEB 2024 ve 2026 programları bu
+  ünitede "özkütle" değil "yoğunluk" der; 1000 mL uzun beherin gerçek çapı 8,5 değil 9,5 cm'dir.
+- **Kodlamaya başlama:** Proje sahibi, öğretmenin son teyidi gelmeden hesapların ve 3B sahnenin yapılmasına karar verdi.
 - **`siradaki` simülasyon:** Karşılama sayfası artık "planlandı" ile "yayında" arasındaki ilk kaydı gösterir; durum ilerleyince
   kart kaybolmaz.

@@ -3,8 +3,8 @@
 Son güncelleme: 29 Aralık 2026
 
 **Şu an:** Aşama 1 proje sahibince onaylandı (29 Aralık 2026) ve `main` dalında. Yayın adresinin açılması bekleniyor.
-**Sıradaki iş:** "Yüzer mi, Batar mı?" (F5) senaryosu yazıldı (`docs/senaryolar/f5.md`, `f5` dalı). Fizik öğretmeninin
-onayı bekleniyor; onaydan önce simülasyon kodlanmaz.
+**Sıradaki iş:** "Yüzer mi, Batar mı?" (F5) senaryosu yazıldı (`docs/senaryolar/f5.md`, `f5` dalı). Öğretmen
+incelemesine göre düzeltildi, son teyit bekleniyor. Proje sahibinin kararıyla hesaplar ve 3B sahne yapılıyor.
 
 ## Aşama 0: Planlama
 

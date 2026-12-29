@@ -1,4 +1,7 @@
 import * as THREE from 'three'
+import { rastgele } from '@/kutuphane/rastgele'
+
+export { rastgele }
 
 export function tuval(w: number, h: number, ciz: (c: CanvasRenderingContext2D, w: number, h: number) => void, renkMi = true) {
   const t = document.createElement('canvas')
@@ -12,15 +15,6 @@ export function tuval(w: number, h: number, ciz: (c: CanvasRenderingContext2D, w
 }
 
 export const YAZI = '"Inter Variable", "Inter", Arial, sans-serif'
-
-/** Tekrarlanabilir rastgele sayı: sahne her açılışta aynı görünür */
-export function rastgele(tohum: number) {
-  let s = tohum
-  return () => {
-    s = (s * 16807) % 2147483647
-    return s / 2147483647
-  }
-}
 
 /** Gerçek tahta gibi: halkalar cismin içinden geçer, her yüzde o yüzün kesitini gösterir. */
 export function ahsap() {

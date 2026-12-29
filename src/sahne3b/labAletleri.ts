@@ -1,0 +1,180 @@
+import * as THREE from 'three'
+import { YAZI, golge, tuval } from './dokular'
+import { canliEkran, golgeli, krom, kutu, mesh, plastik, sayiYaz, silY, silZ } from './parca'
+
+/** Kimya laboratuvarının ortak aletleri (cm). Tasarımlar bizimdir, marka taşımaz. */
+
+const boru = (n: [number, number, number][], r: number, m: THREE.Material, parca = 60) =>
+  new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(n.map((p) => new THREE.Vector3(...p)), false, 'centripetal'), parca, r, 10), m)
+export { boru as egriBoru }
+
+/** Manyetik karıştırıcı. isitici: ayar düğmesi iki tanedir. Üst yüzün yüksekliği `ust`. */
+export const KARISTIRICI = { en: 15, derin: 16, boy: 6.2 }
+export function karistiriciYap(ayar: { isitici?: boolean; levha?: string } = {}) {
+  const g = new THREE.Group()
+  const { en, derin, boy } = KARISTIRICI
+  const govde = new THREE.MeshPhysicalMaterial({ color: '#e9ebee', roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.35 })
+  const s = new THREE.Shape()
+  // Yandan bakınca ön yüzü geriye yatık gövde
+  s.moveTo(-derin / 2, 0.5)
+  s.lineTo(derin / 2 + 0.6, 0.5)
+  s.quadraticCurveTo(derin / 2 + 1, 0.6, derin / 2 + 0.9, 1.1)
+  s.lineTo(derin / 2 - 0.3, boy - 1.2)
+  s.lineTo(-derin / 2, boy - 1.2)
+  s.closePath()
+  const geo = new THREE.ExtrudeGeometry(s, { depth: en - 0.6, bevelEnabled: true, bevelSize: 0.3, bevelThickness: 0.3, bevelSegments: 4 })
+  geo.translate(0, 0, -(en - 0.6) / 2)
+  geo.rotateY(-Math.PI / 2)
+  g.add(new THREE.Mesh(geo, govde))
+  // Isıya dayanıklı seramik üst levha
+  g.add(kutu(en - 0.6, 0.35, derin - 1.4, 0.16, plastik('#2b3038', 0.6, 0.1), 0, boy - 0.95, -0.3))
+  g.add(kutu(en - 0.2, 0.6, derin - 1, 0.28, new THREE.MeshPhysicalMaterial({ color: ayar.levha ?? '#f7f8f9', roughness: 0.22, clearcoat: 0.8, clearcoatRoughness: 0.1 }), 0, boy - 0.3, -0.3))
+  const on = new THREE.Group()
+  const egim = Math.atan2(1.2, boy - 2.3)
+  on.position.set(0, 2.75, derin / 2 + 0.55)
+  on.rotation.x = -egim
+  const dugmeler = ayar.isitici ? [-3.6, 3.6] : [3.6]
+  for (const x of dugmeler) {
+    on.add(silZ(1.05, 0.9, plastik('#2f3640', 0.5), x, 0, 0.42, 0.95, 48), silZ(0.86, 0.05, krom(0.35, '#c5cad1'), x, 0, 0.9))
+    on.add(kutu(0.13, 0.7, 0.05, 0.02, plastik('#f3f5f7', 0.5), x + 0.24, 0.45, 0.93))
+  }
+  const led = new THREE.MeshBasicMaterial({ color: '#38e07b' })
+  on.add(silZ(0.16, 0.12, led, ayar.isitici ? 0 : -4.4, 0.2, 0.08))
+  g.add(on)
+  for (const x of [-en / 2 + 1.4, en / 2 - 1.4]) for (const z of [-derin / 2 + 1.4, derin / 2 - 1]) g.add(silY(0.75, 0.55, plastik('#14171c', 0.9, 0), x, 0.27, z))
+  golgeli(g)
+  const yer = golge(en * 1.5, derin * 1.45, 0.62, 0.5)
+  g.add(yer)
+  return { grup: g, on, led }
+}
+/** Karıştırıcı balık: iki ucu yuvarlak beyaz mıknatıs */
+export const balikYap = (boy = 2.6, r = 0.32) => {
+  const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, boy - 2 * r, 8, 24).rotateZ(Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: '#fbfbf8', roughness: 0.35, clearcoat: 0.4 }))
+  const h = new THREE.Mesh(new THREE.TorusGeometry(r * 1.02, r * 0.16, 8, 24).rotateY(Math.PI / 2), m.material)
+  m.add(h)
+  m.castShadow = true
+  return m
+}
+
+/** Döküm tabanlı statif: çubuğun ekseni (0, z=0)'dadır, taban öne uzanır */
+export function statifYap(boy: number, taban: [en: number, derin: number] = [13, 20], tabanZ = 7) {
+  const g = new THREE.Group()
+  g.add(kutu(taban[0], 1.3, taban[1], 0.35, new THREE.MeshPhysicalMaterial({ color: '#3b4452', roughness: 0.6, metalness: 0.3, clearcoat: 0.2 }), 0, 0.65, tabanZ))
+  g.add(silY(0.6, boy, krom(0.22, '#d5dae0'), 0, boy / 2 + 0.6, 0), silY(0.95, 1.1, plastik('#1d232c', 0.5), 0, 1.6, 0), mesh(new THREE.SphereGeometry(0.6, 24, 12, 0, 7, 0, Math.PI / 2), krom(0.22, '#d5dae0'), 0, boy + 0.6, 0))
+  golgeli(g)
+  const yer = golge(taban[0] * 1.35, taban[1] * 1.25, 0.55, 0.5)
+  yer.position.z = tabanZ
+  g.add(yer)
+  return g
+}
+/** Statif çubuğundan (0,0,0) verilen noktadaki kaba uzanan kıskaç; r: tutulan parçanın yarıçapı */
+export function kiskacYap(x: number, z: number, r: number) {
+  const g = new THREE.Group()
+  const metal = krom(0.34, '#aeb5be')
+  const L = Math.hypot(x, z)
+  const kol = new THREE.Group()
+  kol.rotation.y = -Math.atan2(z, x)
+  kol.add(kutu(1.9, 1.9, 1.9, 0.25, plastik('#5a6472', 0.45, 0.3), 0, 0, 0), silZ(0.2, 1.7, metal, 0.05, 0, -1.6), silZ(0.62, 0.24, plastik('#20262e', 0.5), 0.05, 0, -2.4))
+  const cubuk = mesh(new THREE.CylinderGeometry(0.34, 0.34, L - r - 1.4, 20), metal, (L - r - 1.4) / 2 + 0.6, 0, 0)
+  cubuk.rotation.z = Math.PI / 2
+  kol.add(cubuk, kutu(1.1, 1.1, 1.5, 0.22, metal, L - r - 1, 0, 0))
+  // Mantar kaplı iki çene
+  for (const s of [1, -1]) {
+    const cene = mesh(new THREE.TorusGeometry(r + 0.32, 0.24, 10, 28, Math.PI * 0.78), metal, L, 0, 0)
+    cene.rotation.set(Math.PI / 2, 0, s > 0 ? Math.PI * 0.98 - 0.02 : -Math.PI * 0.76)
+    const mantar = mesh(new THREE.TorusGeometry(r + 0.11, 0.13, 8, 28, Math.PI * 0.62), plastik('#a8743e', 0.9, 0), L, 0, 0)
+    mantar.rotation.copy(cene.rotation)
+    mantar.rotation.z += s > 0 ? -0.12 : 0.28
+    kol.add(cene, mantar)
+  }
+  g.add(kol)
+  return golgeli(g)
+}
+
+/** Geriye yatık ekranlı küçük masa ölçeri. yaz: yedi parçalı rakamlarla gösterir. */
+export function masaOlceri(ad: string, birim: string, o: { en?: number; renk?: string; hane?: number } = {}) {
+  const en = o.en ?? 9.4
+  const g = new THREE.Group()
+  const [boy, derin] = [6.6, 6.5]
+  const s = new THREE.Shape()
+  s.moveTo(-derin / 2, 0.35)
+  s.lineTo(derin / 2, 0.35)
+  s.lineTo(derin / 2, 1.1)
+  s.lineTo(-derin / 2 + 2.4, boy)
+  s.lineTo(-derin / 2, boy)
+  s.closePath()
+  const geo = new THREE.ExtrudeGeometry(s, { depth: en - 0.7, bevelEnabled: true, bevelSize: 0.35, bevelThickness: 0.35, bevelSegments: 5 })
+  geo.translate(0, 0, -(en - 0.7) / 2)
+  geo.rotateY(-Math.PI / 2)
+  g.add(new THREE.Mesh(geo, plastik('#f0f2f4', 0.42, 0.35)))
+  const on = new THREE.Group()
+  const dz = derin - 2.4
+  const dy = boy - 1.1
+  on.position.set(0, (boy + 1.1) / 2, (derin / 2 - derin / 2 + 2.4) / 2)
+  on.rotation.x = -Math.atan2(dz, dy)
+  const yuzBoy = Math.hypot(dz, dy)
+  const kalin = 0.36
+  on.add(kutu(en - 0.5, yuzBoy - 0.3, 0.12, 0.06, plastik('#26303d', 0.5, 0.3), 0, 0, kalin))
+  const [ew, eh] = [en - 1.3, 3.1]
+  const [W, H] = [900, Math.round((900 * eh) / ew)]
+  const { c, doku } = canliEkran(W, H)
+  on.add(kutu(ew + 0.25, eh + 0.25, 0.12, 0.05, plastik('#0c0f13', 0.25, 0.9), 0, 0.7, kalin + 0.05))
+  on.add(mesh(new THREE.PlaneGeometry(ew, eh), new THREE.MeshPhysicalMaterial({ map: doku, emissiveMap: doku, emissive: '#ffffff', emissiveIntensity: 0.62, roughness: 0.25, clearcoat: 0.4 }), 0, 0.7, kalin + 0.125))
+  const adY = -yuzBoy / 2 + 0.95
+  const etiket = mesh(new THREE.PlaneGeometry(en - 1.3, 0.95), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: tuval(810, 95, (k, w, h) => {
+    k.fillStyle = '#f2f6fb'
+    k.textAlign = 'center'
+    k.textBaseline = 'middle'
+    let p = 84
+    do k.font = `800 ${p--}px ${YAZI}`
+    while (k.measureText(ad).width > w * 0.96)
+    k.fillText(ad, w / 2, h / 2 + 4)
+  }) }), 0, adY, kalin + 0.075)
+  on.add(etiket)
+  g.add(on)
+  golgeli(g)
+  g.add(golge(en * 1.5, derin * 1.6, 0.6, 0.45))
+  let son = ''
+  return {
+    grup: g,
+    /** null: ekran boş */
+    yaz(metin: string | null) {
+      const im = String(metin)
+      if (im === son) return
+      son = im
+      c.fillStyle = '#b9c9b4'
+      c.fillRect(0, 0, W, H)
+      if (metin !== null) {
+        const [bw, bh] = [128, Math.min(270, H * 0.7)]
+        const n = metin.replace('.', '').length
+        c.font = `800 96px ${YAZI}`
+        const birimEn = c.measureText(birim).width
+        const top = n * bw * 1.3
+        const k = Math.min(1, (W - 90 - birimEn) / top)
+        sayiYaz(c, metin, 46, (H - bh) / 2, bw * k, bh, '#141d18', 'rgba(20,29,24,.07)')
+        c.fillStyle = '#141d18'
+        c.textAlign = 'right'
+        c.textBaseline = 'alphabetic'
+        c.fillText(birim, W - 34, (H + bh) / 2)
+      }
+      doku.needsUpdate = true
+    },
+  }
+}
+
+/** pH elektrodu veya iletkenlik ucu; alt ucu (0,0,0)'da, yukarı uzanır */
+export function elektrotYap(tur: 'ph' | 'iletkenlik', boy = 13) {
+  const g = new THREE.Group()
+  if (tur === 'ph') {
+    g.add(mesh(new THREE.SphereGeometry(0.44, 28, 18), new THREE.MeshPhysicalMaterial({ color: '#dff1f5', roughness: 0.05, transparent: true, opacity: 0.6, clearcoat: 1 }), 0, 0.44, 0))
+    g.add(silY(0.5, boy - 0.8, new THREE.MeshPhysicalMaterial({ color: '#cfdde2', roughness: 0.12, clearcoat: 1, transparent: true, opacity: 0.72 }), 0, boy / 2 + 0.4, 0))
+    g.add(silY(0.1, boy - 1, krom(0.3, '#9a8f7c'), 0, boy / 2 + 0.4, 0), silY(0.32, 0.5, plastik('#e8e2d2', 0.8, 0), 0, 1.4, 0))
+  } else {
+    g.add(silY(0.55, boy - 0.2, plastik('#20262e', 0.45, 0.3), 0, boy / 2 + 0.1, 0))
+    // Uçtaki pencerede iki platin halka
+    g.add(silY(0.4, 0.2, krom(0.5, '#6f7278'), 0, 0.05, 0))
+    for (const y of [0.35, 0.75]) g.add(silY(0.57, 0.12, krom(0.2, '#d9dde2'), 0, y, 0))
+  }
+  g.add(silY(0.72, 3.2, plastik(tur === 'ph' ? '#1f5fbf' : '#8a2f3c', 0.4, 0.5), 0, boy + 1.4, 0, 0.62), silY(0.3, 1.3, plastik('#15191f', 0.6), 0, boy + 3.4, 0, 0.22))
+  return golgeli(g)
+}

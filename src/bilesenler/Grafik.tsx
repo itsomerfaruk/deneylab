@@ -15,6 +15,8 @@ export interface GrafikSeri {
   noktalar: [number, number][]
   /** Verilirse noktaların üstünden geçen çizgi, bu iki uç arasında çizilir */
   dogru?: [[number, number], [number, number]]
+  /** Verilirse noktaların arasından geçen eğri; sık aralıklı noktalarla verilir */
+  egri?: [number, number][]
   /** Verilirse yatay eksenin altında, bu değerin yerinde yazar (örneğin doğrunun ekseni kestiği nokta) */
   eksende?: number
 }
@@ -40,7 +42,7 @@ function EgikAd({ ad, a: [x1, y1], b: [x2, y2] }: { ad: string; a: [number, numb
 }
 
 /** Ölçüm noktalarını ve üstlerinden geçen doğruları çizen ortak grafik */
-export function Grafik({ baslik, x, y, seriler, eksendeAd, egikAd }: {
+export function Grafik({ baslik, x, y, seriler, eksendeAd, egikAd, dikey = [], yatay = [] }: {
   baslik: string
   x: GrafikEksen
   y: GrafikEksen
@@ -49,13 +51,16 @@ export function Grafik({ baslik, x, y, seriler, eksendeAd, egikAd }: {
   eksendeAd?: string
   /** Doğruların adı ucunda değil, son iki noktanın arasında ve doğruya yaslanarak yazar; yakın duran doğrular için */
   egikAd?: boolean
+  /** Adıyla işaretlenen düşey ve yatay çizgiler (eş değerlik noktası, dış basınç) */
+  dikey?: { x: number; ad: string }[]
+  yatay?: { y: number; ad: string }[]
 }) {
   const ALT = eksendeAd ? 84 : 56
   const H = 264 + ALT
   const X = (v: number) => SOL + (v / x.enCok) * (W - SOL - SAG)
   const Y = (v: number) => H - ALT - (v / y.enCok) * (H - UST - ALT)
   const cizgiler = (e: GrafikEksen) => Array.from({ length: Math.round(e.enCok / e.aralik) + 1 }, (_, i) => i * e.aralik)
-  const anlatim = seriler.map((s) => `${s.ad}: ${s.noktalar.length ? s.noktalar.map(([a, b]) => `${x.yaz(a)} için ${y.yaz(b)}`).join('; ') : 'henüz ölçüm yok'}${eksendeAd && s.eksende !== undefined ? `; ${eksendeAd} ${x.yaz(s.eksende)}` : ''}`).join('. ')
+  const anlatim = [...dikey, ...yatay].map((d) => `${d.ad}. `).join('') + seriler.map((s) => `${s.ad}: ${s.noktalar.length ? s.noktalar.map(([a, b]) => `${x.yaz(a)} için ${y.yaz(b)}`).join('; ') : 'henüz ölçüm yok'}${eksendeAd && s.eksende !== undefined ? `; ${eksendeAd} ${x.yaz(s.eksende)}` : ''}`).join('. ')
   return (
     <figure className="mt-4">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full rounded-lg border bg-white font-sans" role="img" aria-label={`${baslik}. Yatay eksen ${x.ad}, düşey eksen ${y.ad}. ${anlatim}`}>
@@ -90,6 +95,21 @@ export function Grafik({ baslik, x, y, seriler, eksendeAd, egikAd }: {
             ))}
           </g>
         )}
+        {dikey.map((d) => (
+          <g key={d.ad}>
+            <line x1={X(d.x)} x2={X(d.x)} y1={UST} y2={H - ALT} stroke="#0f172a" strokeWidth="2" strokeDasharray="6 5" />
+            <text x={X(d.x) + (d.x > x.enCok * 0.6 ? -7 : 7)} y={UST + 14} textAnchor={d.x > x.enCok * 0.6 ? 'end' : 'start'} fontSize="14" fontWeight="700" fill="#0f172a" stroke="#fff" strokeWidth="4" paintOrder="stroke">{d.ad}</text>
+          </g>
+        ))}
+        {yatay.map((d) => (
+          <g key={d.ad}>
+            <line x1={SOL} x2={W - SAG} y1={Y(d.y)} y2={Y(d.y)} stroke="#0f172a" strokeWidth="2" strokeDasharray="6 5" />
+            <text x={SOL + 8} y={Y(d.y) - 6} fontSize="14" fontWeight="700" fill="#0f172a" stroke="#fff" strokeWidth="4" paintOrder="stroke">{d.ad}</text>
+          </g>
+        ))}
+        {seriler.map((s) => s.egri && s.egri.length > 1 && (
+          <polyline key={`${s.ad} eğri`} points={s.egri.map(([a, b]) => `${X(a).toFixed(1)},${Y(b).toFixed(1)}`).join(' ')} fill="none" stroke={s.renk} strokeWidth="3" strokeLinejoin="round" strokeDasharray={desen(s.kesik)} />
+        ))}
         {seriler.map((s) => (
           <g key={s.ad} stroke={s.renk} fill={s.renk}>
             {s.dogru && <line x1={X(s.dogru[0][0])} y1={Y(s.dogru[0][1])} x2={X(s.dogru[1][0])} y2={Y(s.dogru[1][1])} strokeWidth="3" strokeDasharray={desen(s.kesik)} />}

@@ -71,6 +71,8 @@ export interface Modul {
     /** Sahne ile panellerin ortak durumunu tutar */
     Saglayici?: ComponentType<PropsWithChildren<SahneProps>>
     Sahne: ComponentType<SahneProps>
+    /** Kimya: sahne üç görünümden oluşur (KimyaSahnesi). Telefonda yalnızca "Kapta" ekranda kalır, ötekiler altında akar. */
+    ucGorunum?: boolean
     gorevler: Gorev[]
   }
   aciklama: {

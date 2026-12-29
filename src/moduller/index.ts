@@ -7,6 +7,7 @@ import type { Modul } from '@/sablon/tipler'
  * 3. veri/simulasyonlar.json içinde durum alanını "yayinda" yap.
  */
 export const moduller: Record<string, () => Promise<Modul>> = {
+  K21: () => import('./k21').then((m) => m.modul),
   F5: () => import('./f5').then((m) => m.modul),
   F13: () => import('./f13').then((m) => m.modul),
   F16: () => import('./f16').then((m) => m.modul),

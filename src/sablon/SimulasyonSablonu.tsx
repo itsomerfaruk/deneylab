@@ -193,6 +193,9 @@ function GorevKarti({ g, no, d, acik, simdi, ac, degistir, son, ileri, ozellik }
   )
 }
 
+/** Sahne, görev okunurken de ekranda kalır; telefonda kenardan kenara */
+export const EKRANDA_KALAN = 'z-10 max-lg:-mx-4 max-lg:bg-white max-lg:pb-2 sm:max-lg:-mx-8 [@media(min-height:600px)]:sticky [@media(min-height:600px)]:top-18 lg:[@media(min-height:600px)]:top-22'
+
 const Bos = ({ children }: { children?: ReactNode }) => <>{children}</>
 
 function DeneyAdimi({ m, d, setD, serbest }: { m: Modul; d: Ilerleme; setD: (f: (e: Ilerleme) => Ilerleme) => void; serbest: boolean }) {
@@ -214,7 +217,7 @@ function DeneyAdimi({ m, d, setD, serbest }: { m: Modul; d: Ilerleme; setD: (f: 
     <Saglayici {...ozellik}>
       <div className={cn('mt-6 grid grid-cols-[minmax(0,1fr)] items-start gap-6 lg:gap-8', panelli ? 'lg:grid-cols-[minmax(0,1.5fr)_minmax(22rem,1fr)]' : 'lg:grid-cols-[minmax(0,2.1fr)_minmax(0,1fr)]')}>
         {/* Sahne, görev okunurken de ekranda kalır */}
-        <div className={cn(panelli && 'z-10 max-lg:-mx-4 max-lg:bg-white max-lg:pb-2 sm:max-lg:-mx-8 [@media(min-height:600px)]:sticky [@media(min-height:600px)]:top-18 lg:[@media(min-height:600px)]:top-22')}>
+        <div className={cn(m.deney.ucGorunum ? 'max-lg:contents lg:[@media(min-height:600px)]:sticky lg:[@media(min-height:600px)]:top-22' : panelli && EKRANDA_KALAN)}>
           <Sahne {...ozellik} />
           {m.modelUyarisi && <p className="mt-3 text-slate-700">Bu bir modeldir; renkler ve boyutlar temsilîdir.</p>}
           {m.uyari && <p className="mt-2 text-sm text-slate-700 max-lg:px-4 sm:max-lg:px-8 lg:mt-3 lg:text-base">{m.uyari}</p>}

@@ -24,7 +24,7 @@ export interface Satir {
   vurgu?: boolean
 }
 /** Yer varsa tablo, dar alanda satır başına bir kart */
-export function Olcumler({ baslik, basliklar, satirlar, kart = true, dar, KartIci }: {
+export function Olcumler({ baslik, basliklar, satirlar, kart = true, dar, sikisik, KartIci }: {
   baslik: string
   basliklar: ReactNode[]
   satirlar: Satir[]
@@ -32,11 +32,13 @@ export function Olcumler({ baslik, basliklar, satirlar, kart = true, dar, KartIc
   kart?: boolean
   /** Tablo biraz daha dar alana da sığar; karta daha geç geçilir */
   dar?: boolean
+  /** Yazı ve boşluk küçülür; çok sütunlu tabloda kendiliğinden */
+  sikisik?: boolean
   /** Kartın içi başka düzende çizilecekse */
   KartIci?: (s: { hucreler: ReactNode[] }) => ReactNode
 }) {
   // Çok sütunlu tabloda yazı ve boşluk biraz küçülür; yana kaydırma gerekmez
-  const sik = basliklar.length > 6
+  const sik = sikisik || basliklar.length > 6
   return (
     <div className="@container mt-4">
       <div className={cn('overflow-x-auto rounded-lg border', kart && (dar ? 'hidden @md:block' : 'hidden @lg:block'))} tabIndex={0} role="region" aria-label={baslik}>

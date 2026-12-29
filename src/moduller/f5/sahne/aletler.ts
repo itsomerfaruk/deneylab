@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { BEHER, duzeydenBoy } from '../fizik'
 import { TERAZI_X } from '../masa'
-import { golge, tuval, YAZI } from './dokular'
+import { golge, tuval, YAZI } from '@/sahne3b/dokular'
 
 const krom = () => new THREE.MeshStandardMaterial({ color: '#d9dde2', metalness: 1, roughness: 0.16 })
 const plastik = (renk: string, r = 0.45) => new THREE.MeshPhysicalMaterial({ color: renk, roughness: r, clearcoat: 0.25, clearcoatRoughness: 0.4 })

@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 import { CISIMLER, boyu, type CisimId } from '../fizik'
-import { ahsap, firca, rastgele, tuval, YAZI } from './dokular'
+import { ahsap, firca, rastgele, tuval, YAZI } from '@/sahne3b/dokular'
 
 const celik = () => new THREE.MeshStandardMaterial({ color: '#dfe3e8', metalness: 1, roughness: 0.09 })
 const golgeli = <T extends THREE.Object3D>(o: T) => {

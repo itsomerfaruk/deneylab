@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import type { Benzetim } from '../benzetim'
 import { BEHER, SIVILAR, boyu, yuzKuvvetleri } from '../fizik'
-import { YAZI, tuval } from './dokular'
+import { YAZI, tuval } from '@/sahne3b/dokular'
 
 const CM_N = 1.55 // 1 N kaç cm uzunlukla çizilir
 

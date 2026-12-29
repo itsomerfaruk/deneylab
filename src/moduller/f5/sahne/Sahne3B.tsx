@@ -6,9 +6,9 @@ import { BEHER, CISIMLER, TOPLAMA, boyu, kesit, type CisimId } from '../fizik'
 import { BORU, DINAMO, TERAZI, boruYolu, destekYap, dinamometreYap, olcekYap, teraziYap } from './aletler'
 import { SIVI_GORUNUM, beherGeometrisi, beherMalzemesi, inceCam, ortakDegerler, type BeherOlcu } from './beher'
 import { KUTU_ORAN, cisimYap, kapakBoyu, kutuKutlesi } from './cisimler'
-import { DUVAR_Z, camGolgesi, cevreYap, odaYap } from './ortam'
+import { DUVAR_Z, camGolgesi, cevreYap, odaYap } from '@/sahne3b/ortam'
 import { BIRAKILANLAR, MASADA } from '../masa'
-import { golge } from './dokular'
+import { golge } from '@/sahne3b/dokular'
 import { okYap } from './oklar'
 
 export type Kalite = 0 | 1 | 2

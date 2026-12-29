@@ -132,13 +132,16 @@ yenilenir.
 
 - **Adresler:** `/sinif/9`, `/sinif/9/fizik`, `/sinif/9/fizik/f5`. İki sınıfta işlenen simülasyon iki listede de görünür.
 - **Hazır olmayan simülasyon:** "Yakında" rozetiyle listelenir. Tıklanınca boş sayfa değil tanıtım sayfası açılır:
-  yanılgısı soru olarak sorulur, sonucu söylenmez. Yanıt kaydedilmez.
+  yanılgısı soru olarak sorulur. Üç yanıt (Doğru, Yanlış, Emin değilim) üç ayrı karşılık verir: öğrenciye yanılıp
+  yanılmadığı söylenir, **nedeni söylenmez**; neden deneyin işidir. Metinler `src/veri/dusunceler.ts` içindedir ve
+  öğretmen onayı bekler. Yanıt kaydedilmez.
 - **"Açık" olma koşulu:** `durum` alanı `yayinda` olmalı ve `src/moduller/index.ts` içinde modülü bulunmalıdır.
   İkisi uyuşmazsa testler hata verir.
 - **Tahmin kilidi:** Öğrenci deneye geçince sorudaki yanıtı ve tahmini değişmez. 4. adımda tahminine özel geri bildirim alır.
 - **Adım sırası:** Bir adım bitmeden sonraki açılmaz. İlerleme yalnızca öğrencinin tarayıcısında kalır.
 - **Akıllı tahta:** 1800 pikselden geniş ekranda yazı, düğme ve boşluklar birlikte büyür.
-- **Giriş görseli:** Cisimler suyun üstünde asılıdır; sonuç gösterilmez. Görseller kodla üretilir (`docs/KAYNAKLAR.md`).
+- **Giriş görseli:** Kap, gerçek 600 mL'lik beher oranlarındadır (9 × 12 cm); ölçek çizgileri hacimden hesaplanır, su
+  400 mL'dir. Cisimler suyun üstünde asılıdır; sonuç gösterilmez. Görseller kodla üretilir (`docs/KAYNAKLAR.md`).
 - **Şablon önizlemesi:** `/sablon` adresindedir, örnek metin içerir, menülerde yer almaz ve arama motorlarına kapalıdır.
 - **Sayfalar önceden HTML olarak yazılır:** JavaScript kapalıyken de okunur; her sayfa kendi adresiyle doğrudan açılır.
 - **Yayın:** GitHub Pages. Depo ayarlarında bir kez `Settings > Pages > Source: GitHub Actions` seçilir. Sonrasında

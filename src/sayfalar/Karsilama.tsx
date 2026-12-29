@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { ArrowRight, ClipboardList, Presentation, ShieldCheck, UserRoundX } from 'lucide-react'
 import { ADIMLAR } from '@/bilesenler/adimlar'
@@ -34,8 +34,12 @@ export function Karsilama() {
 
 function Giris() {
   return (
-    <section className="koyu-zemin relative bg-[#2560f0]">
-      <div className="kareli relative overflow-hidden text-white lg:h-[min(44rem,calc(100svh-9rem))] lg:min-h-[35rem]">
+    <section
+      className="relative"
+      // Yükseklik, görselin üstünden en çok beşte biri kırpılacak biçimde seçilir (görselin eni boyunun 100/55 katı)
+      style={{ '--giris': 'max(38rem, 44vw, min(44rem, 100svh - 9rem))' } as CSSProperties}
+    >
+      <div className="koyu-zemin kareli relative overflow-hidden text-white lg:h-(--giris)">
         <picture className="hidden lg:block">
           <img
             src={pilotGenis}
@@ -46,7 +50,7 @@ function Giris() {
             className="absolute inset-0 size-full object-cover object-right-bottom"
           />
         </picture>
-        <div className="kap relative flex flex-col justify-center pt-12 pb-10 lg:h-full lg:pt-0 lg:pb-32">
+        <div className="kap relative flex flex-col justify-center pt-12 pb-10 lg:h-full lg:pt-8 lg:pb-[calc(max(55vw,var(--giris))*0.215+2.75rem)]">
           <div className="lg:w-[44%]">
             <h1 tabIndex={-1} className="text-[2.75rem] leading-[1.04] sm:text-6xl lg:text-5xl xl:text-[4rem]">
               Tahmin et, dene, nedenini keşfet
@@ -77,26 +81,36 @@ function Giris() {
         />
       </div>
       {siradaki && (
-        <div className="bg-white lg:bg-transparent">
-          <div className="kap relative z-10 -mt-7 sm:-mt-12 lg:-mt-20">
-            <div className="grid gap-x-12 gap-y-6 rounded-2xl bg-white p-6 text-foreground shadow-[0_18px_50px_-18px_rgb(15_23_42/0.45)] sm:p-8 lg:grid-cols-[1fr_auto]">
-              <DusunceSorusu s={siradaki} buyuk />
-              <div className="flex flex-col items-start justify-center gap-2 border-t pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+        <div className="kap relative z-10 -mt-7 sm:-mt-12 lg:-mt-20">
+          <DusunceSorusu
+            s={siradaki}
+            className="rounded-2xl bg-white p-6 text-foreground shadow-[0_18px_50px_-18px_rgb(15_23_42/0.45)] sm:p-8 lg:min-h-56"
+            yan={
+              <div className="flex flex-col items-start gap-2 border-t pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
                 <DurumRozeti s={siradaki} />
-                <Link
-                  to={yol(siradaki)}
-                  className="inline-flex min-h-11 items-center gap-2 font-display text-xl font-semibold text-primary underline-offset-4 hover:underline"
-                >
-                  {siradaki.ad} <ArrowRight className="size-5" aria-hidden />
-                </Link>
+                <PilotBaglantisi ad={siradaki.ad} yol={yol(siradaki)} />
                 <p className="text-slate-700">Yapılacak ilk simülasyon</p>
               </div>
-            </div>
-          </div>
+            }
+            ek={<PilotBaglantisi ad={`Simülasyon: ${siradaki.ad}`} yol={yol(siradaki)} kucuk />}
+          />
         </div>
       )}
-      <div className="absolute inset-x-0 bottom-0 -z-0 hidden h-28 bg-white lg:block" aria-hidden />
     </section>
+  )
+}
+
+function PilotBaglantisi({ ad, yol, kucuk }: { ad: string; yol: string; kucuk?: boolean }) {
+  return (
+    <Link
+      to={yol}
+      className={cn(
+        'inline-flex min-h-11 items-center gap-2 font-semibold underline-offset-4 hover:underline',
+        kucuk ? 'mt-1 underline' : 'font-display text-xl text-primary',
+      )}
+    >
+      {ad} <ArrowRight className="size-5" aria-hidden />
+    </Link>
   )
 }
 

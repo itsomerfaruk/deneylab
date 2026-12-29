@@ -96,13 +96,39 @@ for (const boyut of Object.keys(BOYUT)) {
   await s.getByRole('heading', { level: 1, name: 'Sinirdeki Sinyal' }).waitFor()
   bak(await s.getByText('henüz hazır değil').isVisible(), `${boyut}: tanıtım sayfası boş`)
   await s.getByRole('button', { name: 'Yanlış' }).click()
-  bak(await s.getByText('Tahminini aklında tut').isVisible(), `${boyut}: soruya karşılık gelmedi`)
+  bak(await s.getByText('İyi yakaladın').isVisible(), `${boyut}: soruya karşılık gelmedi`)
   await s.goBack()
   await s.getByRole('heading', { level: 1, name: '11. sınıf Biyoloji' }).waitFor()
   await s.waitForTimeout(100)
   bak(Math.abs((await s.evaluate(() => scrollY)) - once) < 5, `${boyut}: geri dönünce kalınan yere gelmedi`)
   await s.getByRole('link', { name: 'Ana sayfa', exact: true }).click()
   bak((await s.getByRole('tab', { selected: true }).textContent())?.startsWith('11'), `${boyut}: son sınıf hatırlanmadı`)
+  await s.context().close()
+}
+
+// Giriş sorusu: üç yanıt üç ayrı karşılık verir; kart büyüyünce arkada mavi şerit kalmaz,
+// düğmelerle tezgâh arasında boşluk vardır
+for (const boyut of Object.keys(BOYUT)) {
+  const s = await yeni(boyut)
+  await s.goto(TABAN + '/', { waitUntil: 'networkidle' })
+  const basliklar = new Set()
+  for (const ad of ['Doğru', 'Yanlış', 'Emin değilim']) {
+    const dugme = s.getByRole('button', { name: ad, exact: true })
+    await dugme.click()
+    const kutu = s.locator('[aria-live=polite]').first()
+    basliklar.add(await kutu.locator('p').first().textContent())
+    bak(await kutu.evaluate((e) => { const r = e.getBoundingClientRect(); return r.bottom <= innerHeight + 1 && r.top >= 0 }), `${boyut}: "${ad}" karşılığı ekranda görünmüyor`)
+    const renk = await s.evaluate(() => {
+      const kart = document.querySelector('[aria-live=polite]').parentElement.getBoundingClientRect()
+      let e = document.elementFromPoint(3, Math.min(kart.bottom - 4, innerHeight - 2))
+      while (e && getComputedStyle(e).backgroundColor === 'rgba(0, 0, 0, 0)') e = e.parentElement
+      return e ? getComputedStyle(e).backgroundColor : 'yok'
+    })
+    bak(renk === 'rgb(255, 255, 255)', `${boyut}: kartın yanında beyaz yerine ${renk} görünüyor`)
+    const axe = await new AxeBuilder({ page: s }).include('[aria-live=polite]').withTags(['wcag2aa']).analyze()
+    bak(!axe.violations.length, `${boyut}: "${ad}" karşılığında kontrast sorunu`)
+  }
+  bak(basliklar.size === 3, `${boyut}: üç yanıta ${basliklar.size} farklı karşılık var`)
   await s.context().close()
 }
 

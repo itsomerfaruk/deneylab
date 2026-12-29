@@ -97,7 +97,7 @@ function Tanitim({ s, sinif }: { s: Simulasyon; sinif: Sinif }) {
       </p>
       <div className={cn('mt-8 grid items-start gap-10', pilotMu && 'lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16')}>
         <div>
-          <DusunceSorusu s={s} buyuk className="rounded-2xl bg-primary-soft p-6 sm:p-8" />
+          <DusunceSorusu s={s} className="rounded-2xl bg-primary-soft p-6 sm:p-8" />
           <h2 className="mt-12 text-2xl">Bu simülasyonda öğrenci ne yapacak?</h2>
           <p className="mt-3 max-w-2xl text-lg">{s.ogrenciNeYapar}.</p>
         </div>

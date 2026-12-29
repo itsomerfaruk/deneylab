@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import ham from '../../veri/simulasyonlar.json'
 import { moduller } from '@/moduller'
+import { karsilik } from './dusunceler'
 import { DERSLER, SINIFLAR, bul, haftalar, ilkSurum, kazanimlar, listele, simulasyonlar, yayinda } from './simulasyonlar'
 
 describe('veri/simulasyonlar.json', () => {
@@ -37,6 +38,13 @@ describe('veri/simulasyonlar.json', () => {
     expect(bul(9, 'kimya', 'k4')?.id).toBe('K4')
     expect(bul(12, 'kimya', 'k4')?.id).toBe('K4')
     expect(bul(10, 'kimya', 'k4')).toBeUndefined()
+  })
+
+  it('tanıtım sorusunun üç yanıtı her simülasyonda farklı karşılık verir', () => {
+    for (const s of simulasyonlar) {
+      const k = (['dogru', 'yanlis', 'emin-degil'] as const).map((y) => karsilik(s, y))
+      expect(new Set(k.map((x) => x.baslik)).size, s.id).toBe(3)
+    }
   })
 
   it('"yayinda" yazan her simülasyonun gerçekten bir modülü vardır', () => {

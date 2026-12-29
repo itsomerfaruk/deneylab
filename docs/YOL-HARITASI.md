@@ -2,9 +2,8 @@
 
 Son güncelleme: 29 Aralık 2026
 
-**Şu an:** Aşama 1 kodlandı, `asama-1` dalında proje sahibinin testini ve onayını bekliyor.
-**Sıradaki iş:** Onaydan sonra `asama-1` dalını `main` ile birleştirmek ve yayın adresini açmak. Ardından Aşama 2'nin
-öğrenme senaryosu.
+**Şu an:** Aşama 1 proje sahibince onaylandı (29 Aralık 2026) ve `main` dalında. Yayın adresinin açılması bekleniyor.
+**Sıradaki iş:** Aşama 2'nin ilk adımı: "Yüzer mi, Batar mı?" (F5) öğrenme senaryosu.
 
 ## Aşama 0: Planlama
 
@@ -23,7 +22,7 @@ Son güncelleme: 29 Aralık 2026
 - [x] İlk 15 simülasyonun listede görünmesi; hazır olmayanlar "Yakında"
 - [x] Beş adımlı ortak simülasyon sayfası şablonu
 - [ ] Ücretsiz yayın adresi (hazırlandı; bir kez açılması gerekiyor, bkz. `docs/PROJE.md` bölüm 11)
-- [ ] Proje sahibinin testi ve onayı
+- [x] Proje sahibinin testi ve onayı
 
 Bu aşamada simülasyonun kendisi kodlanmaz.
 

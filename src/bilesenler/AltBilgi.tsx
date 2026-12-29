@@ -55,6 +55,13 @@ export function AltBilgi() {
               Hakkında
             </Link>
           </li>
+          {import.meta.env.MODE === 'deneme' && (
+            <li>
+              <Link to="/sablon" className={stil}>
+                Şablon önizlemesi (deneme)
+              </Link>
+            </li>
+          )}
         </Sutun>
         <Sutun baslik="İletişim">
           <li>

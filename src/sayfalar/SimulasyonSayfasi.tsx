@@ -108,7 +108,7 @@ function Tanitim({ s, sinif }: { s: Simulasyon; sinif: Sinif }) {
               width={1100}
               height={1100}
               alt="Su dolu cam kabın üzerinde iplerle asılı büyük bir tahta blok ve küçük bir çelik bilye"
-              className="aspect-[5/4] w-full rounded-2xl object-cover object-[50%_80%]"
+              className="w-full rounded-2xl"
             />
             <figcaption className="mt-3 text-slate-700">Tanıtım görseli; simülasyonun kendisi değildir.</figcaption>
           </figure>

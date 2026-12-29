@@ -72,13 +72,13 @@ function Giris() {
           width={1100}
           height={1100}
           alt=""
-          className="aspect-square w-full object-cover sm:aspect-[4/3] lg:hidden"
+          className="aspect-square w-full object-cover sm:aspect-[5/4] sm:object-[50%_85%] lg:hidden"
           style={{ maskImage: 'linear-gradient(transparent, #000 14%)' }}
         />
       </div>
       {siradaki && (
         <div className="bg-white lg:bg-transparent">
-          <div className="kap relative z-10 -mt-16 lg:-mt-20">
+          <div className="kap relative z-10 -mt-7 sm:-mt-12 lg:-mt-20">
             <div className="grid gap-x-12 gap-y-6 rounded-2xl bg-white p-6 text-foreground shadow-[0_18px_50px_-18px_rgb(15_23_42/0.45)] sm:p-8 lg:grid-cols-[1fr_auto]">
               <DusunceSorusu s={siradaki} buyuk />
               <div className="flex flex-col items-start justify-center gap-2 border-t pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">

@@ -16,6 +16,7 @@ import {
   kazanimlar,
   listele,
   sinifMi,
+  yayinda,
   yol,
   type Ders,
   type Simulasyon,
@@ -59,8 +60,9 @@ function Icerik({ sinif, ders }: { sinif: Sinif; ders: Ders }) {
   const { Simge, bant, cizgi } = DERS_STILI[ders]
   const liste = listele(sinif, ders)
   const gruplar = [
-    { ad: 'İlk sürümde açılacaklar', liste: liste.filter((s) => s.ilkSurumSirasi !== null) },
-    { ad: 'Sonraki simülasyonlar', liste: liste.filter((s) => s.ilkSurumSirasi === null) },
+    { ad: 'Açık simülasyonlar', liste: liste.filter(yayinda) },
+    { ad: 'İlk sürümde açılacaklar', liste: liste.filter((s) => !yayinda(s) && s.ilkSurumSirasi !== null) },
+    { ad: 'Sonraki simülasyonlar', liste: liste.filter((s) => !yayinda(s) && s.ilkSurumSirasi === null) },
   ].filter((g) => g.liste.length)
   useBaslik(
     `${sinif}. sınıf ${DERS_ADI[ders]} simülasyonları`,

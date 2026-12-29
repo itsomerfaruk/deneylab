@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import * as I from './icerik'
-import { ILK_OLCUM, farklar, hesapla, olculduMu, type F5Veri } from './veri'
+import { ILK_OLCUM, denemeEkle, farklar, hesapla, olculduMu, olcumEkle, type F5Veri } from './veri'
 
 const duz = (s: string) => s.replaceAll('**', '').replace(/\s+/g, ' ')
 const belge = duz(readFileSync('docs/senaryolar/f5.md', 'utf8'))
@@ -36,6 +36,15 @@ describe('görevlerin kuralları', () => {
     const g = I.GOREVLER.g4.soru.secenekler[0].geriBildirim
     expect(typeof g === 'function' && g(v).metin).toContain('ikisinde de 1,20 N')
     expect(I.n2(hesapla(v.kars!.madde![1]).sivida)).toBe('6,67')
+  })
+  it('aynı ölçüm tabloya iki kez yazılmaz', () => {
+    const o = { cisim: 'demir-50', sivi: 'tuzlu-su' } as const
+    const bir = olcumEkle({}, o)
+    expect(bir.g4).toEqual([ILK_OLCUM, o])
+    expect(olcumEkle(bir, o)).toBe(bir)
+    const d = denemeEkle({}, { kutle: 100, sonuc: 'askida', yer: 3.3 })
+    expect(denemeEkle(d, { kutle: 100, sonuc: 'askida', yer: 3.6 })).toBe(d)
+    expect(denemeEkle(d, { kutle: 100, sonuc: 'askida', yer: 5.9 }).g2).toHaveLength(2)
   })
   it('askıda kalma iki ayrı derinlikte denenmeden Görev 2 bitmez', () => {
     const g2: F5Veri['g2'] = [{ kutle: 60, sonuc: 'yuzer' }, { kutle: 140, sonuc: 'batar' }, { kutle: 100, sonuc: 'askida', yer: 3.3 }]

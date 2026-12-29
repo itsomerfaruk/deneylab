@@ -101,7 +101,7 @@ oradaki 5 numara, burada F5'tir.
 | Biyoloji | B26 | Dirençli Bakteriler | 12 | 12.4.1.1 | 31 Mayıs-13 Haziran |
 | Biyoloji | B13 | Kol Nasıl Bükülür? | 11 | 11.1.9, 11.1.10 | 3 Ocak'ta bitiyor |
 
-**Pilot (karar verildi, 29 Aralık 2026):** "Yüzer mi, Batar mı?" (F5, 9. sınıf). Önerilen ikinci: "Kalbin Yolculuğu" (B17).
+**Pilot (karar verildi, 29 Aralık 2026):** "Yüzer mi, Batar mı?" (F5, 9. sınıf). Sırada: "Devre Laboratuvarı" (F13); konusu 15 Şubat'ta başlıyor.
 
 ### Müfredat uyarısı
 
@@ -166,7 +166,7 @@ yenilenir.
 
 ## 13. F5 senaryosunda alınan kararlar (29 Aralık 2026)
 
-Fizik öğretmeninin onayını bekler. Ayrıntı: `docs/senaryolar/f5.md`.
+Fizik öğretmeni 29 Aralık 2026'da onayladı; F5 yayında. Ayrıntı: `docs/senaryolar/f5.md`.
 
 - **Kap:** 1000 mL uzun biçim beher (9,5 × 18 cm), 900 mL düzeyinde taşma borusu. Derinlik deneyi için kısa beher yetmiyor.
 - **Cisimler:** Kütle veya hacim sırası sonucu ele vermeyecek biçimde seçildi. Tahminde aynı malzemeden iki kapalı kutu var.
@@ -178,16 +178,28 @@ Fizik öğretmeninin onayını bekler. Ayrıntı: `docs/senaryolar/f5.md`.
 - **Öğretmen incelemesi (29 Aralık 2026):** Su düzeyleri göreve göre ayrıldı (700 / 900 mL), kütle-ağırlık dili düzeltildi, gemi
   sorusuna "hava kaldırır" yanılgısı eklendi. İki öneri kaynakla uyuşmadığı için uygulanmadı: MEB 2024 ve 2026 programları bu
   ünitede "özkütle" değil "yoğunluk" der; 1000 mL uzun beherin gerçek çapı 8,5 değil 9,5 cm'dir.
-- **Kodlamaya başlama:** Proje sahibi, öğretmenin son teyidi gelmeden hesapların ve 3B sahnenin yapılmasına karar verdi.
-- **`siradaki` simülasyon:** Karşılama sayfası artık "planlandı" ile "yayında" arasındaki ilk kaydı gösterir; durum ilerleyince
-  kart kaybolmaz.
 - **3B sahne:** Hesap (`fizik.ts`), hareket (`benzetim.ts`) ve çizim (`sahne/`) ayrıdır. Cam ve sıvıda ışığın kırılması gerçek
   indislerle hesaplanır; bu yüzden sıvının içindeki cisim, gerçekte olduğu gibi yatayda geniş görünür. Sahne yalnızca hareket
   varken çizilir. Üç kalite düzeyi vardır; akıcılık düşerse kalite kendiliğinden iner.
 - **Toplama kabı:** 150 mL beher (6 × 8 cm). 250 mL'lik kap terazinin üstünde taşma borusuna sığmıyor.
-- **Önizleme:** `/f5-onizleme`. Menülerde yoktur, arama motorlarına kapalıdır; F5 yayımlanınca kaldırılır.
+- **Karşılama sayfası:** Öne çıkan kartta önce açık simülasyon gösterilir ve tek düğmeyle açılır. "Sıradaki" satırı, durumu
+  "planlandı" ile "yayında" arasındaki ilk kaydı yazar. Listelerde açık simülasyonlar en üsttedir.
 - **Metinler tek kaynaktan:** `icerik.test.ts`, ekrandaki her metni `docs/senaryolar/f5.md` ile karşılaştırır. Senaryo değişirse
   ikisi birlikte değiştirilir.
 - **Baştan sona deneme:** `araclar/f5-yuru.mjs` simülasyonu üç ekran boyutunda bir öğrenci gibi yürür.
 - **Yanlış sırada ölçüm:** Cisim daha az batırılacaksa önce havaya çıkar, kap yeniden dolar, terazi sıfırlanır; böylece tablo
   her zaman doğru kalır.
+
+## 14. Pilottan öğrenilenler: sonraki simülasyonlarda uy
+
+- **Öğretmenden gelen düzeltme de kaynağından denetlenir.** Doğru olan uygulanır; uygulanmayan, nedeniyle birlikte bildirilir.
+- **Terimler programdaki gibi yazılır.** Kazanım metni, yılı ve sayfası MEB'in güncel program dosyasından alınır.
+- **Cisim ve değer seçimi yanlış bir kurala kapı açmamalı.** Örnek: F5'te ne "ağır batar" ne "ağır yüzer" ne "büyük yüzer" tutar.
+- **Senaryoda her görevin başlangıç durumu yazılır** (örneğin kaptaki su düzeyi). Kütle ile ağırlık gibi yakın kavramlar ayrılır.
+- **Word dosyasında bütün soru kökleri ve doğru yanıtlar görünür;** birleştirilmiş tablo hücresi kullanılmaz.
+- **Kod düzeni:** `fizik.ts` (hesap), `benzetim.ts` (zaman içindeki hareket), `sahne/` (çizim), `icerik.ts` (metin), `veri.ts`
+  (toplanan veri ve bitiş koşulları), `lab.tsx` (denetim), `paneller.tsx` (görev düğmeleri ve tablolar).
+- **Önce sahne, sonra ders akışı.** Görünüm onayı alınmadan görevler bağlanmaz.
+- **3B görüntü açılmasa da ders yürür:** ölçümler düğme ve tabloyla yapılabilir.
+- **Baştan sona yürüyen test** her simülasyon için yazılır; telefonda yana taşma en çok tablolarda çıkar.
+- **Öğrencinin sırayı bozması beklenir.** Düzenek kendini yeniden hazırlar; tabloya yanlış ölçüm girmez.

@@ -2,9 +2,9 @@
 
 Son güncelleme: 29 Aralık 2026
 
-**Şu an:** Aşama 1 proje sahibince onaylandı (29 Aralık 2026) ve `main` dalında. Yayın adresinin açılması bekleniyor.
-**Sıradaki iş:** "Yüzer mi, Batar mı?" (F5) baştan sona çalışıyor (`f5` dalı, `/f5-onizleme`). Proje sahibinin gerçek cihaz
-denemesi ve fizik öğretmeninin bilimsel kontrolü bekleniyor. İkisi de tamam olunca durum "yayinda" yapılır ve `main` ile birleştirilir.
+**Şu an:** Pilot tamam. "Yüzer mi, Batar mı?" (F5) fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
+**Sıradaki iş:** İlk sürümdeki kalan dört fizik senaryosu: F13, F24, F35, F16. Yeni sohbette ve ayrı dalda yazılır; önce F13.
+Neden fizik: F13'ün konusu 15 Şubat'ta başlıyor. B17'nin konusu 19 Nisan'da.
 
 ## Aşama 0: Planlama
 
@@ -32,19 +32,21 @@ Bu aşamada simülasyonun kendisi kodlanmaz.
 Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
 
 - [x] Öğrenme senaryosu: görevler, tahmin soruları, değişkenler, geri bildirimler
-- [ ] Fizik öğretmeninin senaryo onayı
+- [x] Fizik öğretmeninin senaryo onayı
 - [x] Fizik hesapları ve testleri (`src/moduller/f5/fizik.ts`, `benzetim.ts`)
 - [x] Gerçekçi 3B sahne: su, cam kap, cisimler, dinamometre, taşan sıvı (görünümü proje sahibince onaylandı)
-- [x] Sahnenin beş adımlı şablona bağlanması (`/f5-onizleme`)
-- [ ] Proje sahibinin gerçek telefonda ve akıllı tahtada denemesi
-- [ ] Fizik öğretmeninin bilimsel kontrolü
+- [x] Sahnenin beş adımlı şablona bağlanması
+- [x] Proje sahibinin denemesi
+- [x] Fizik öğretmeninin bilimsel kontrolü (onay, proje sahibince iletildi)
 - [ ] Gerçek öğrencilerle deneme; ön test ve son test
 - [ ] Şablonun öğrenilenlere göre düzeltilmesi (ilk genişletme yapıldı; sınıf denemesinden sonra yeniden bakılacak)
 
 ## Aşama 3: İlk sürüm
 
 - [ ] "Kalbin Yolculuğu" (B17): gerçekçi insan modelinin ilk sınavı
-- [ ] Kalan 13 simülasyon. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar
+- [ ] Fizik senaryoları: F13, F24, F35, F16
+- [ ] Devre Laboratuvarı (F13)
+- [ ] Kalan 12 simülasyon. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar
 
 ## Aşama 4: Büyüme
 

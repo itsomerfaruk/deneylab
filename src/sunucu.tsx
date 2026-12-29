@@ -9,7 +9,6 @@ import { DERSLER, SINIFLAR, listele, yol } from './veri/simulasyonlar'
 export const yollar = [
   '/',
   '/sablon',
-  '/f5-onizleme',
   ...SINIFLAR.flatMap((s) => [
     `/sinif/${s}`,
     ...DERSLER.flatMap((d) => [`/sinif/${s}/${d}`, ...listele(s, d).map((x) => yol(x, s))]),

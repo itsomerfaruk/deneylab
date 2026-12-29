@@ -197,7 +197,10 @@ function DeneyAdimi({ m, d, setD }: { m: Modul; d: Ilerleme; setD: (f: (e: Ilerl
   const { Sahne, Saglayici = Bos, gorevler } = m.deney
   const liste = useRef<HTMLOListElement>(null)
   const gorevTamamla = useCallback((id: string) => setD((e) => (e.olcumler.includes(id) ? e : { ...e, olcumler: [...e.olcumler, id] })), [setD])
-  const veriYaz = useCallback((f: (v: Veri) => Veri) => setD((e) => ({ ...e, veri: f(e.veri) })), [setD])
+  const veriYaz = useCallback((f: (v: Veri) => Veri) => setD((e) => {
+    const veri = f(e.veri)
+    return veri === e.veri ? e : { ...e, veri }
+  }), [setD])
   const tamamlananlar = useMemo(() => gorevler.filter((g) => gorevBittiMi(g, d)).map((g) => g.id), [gorevler, d])
   const ozellik: SahneProps = { aktif: gorevler[d.gorev].id, gorevTamamla, tamamlananlar, tahminler: d.tahminler, secimler: d.secimler, veri: d.veri, veriYaz }
   const panelli = gorevler.some((g) => g.Panel)

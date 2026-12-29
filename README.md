@@ -8,7 +8,7 @@ bir öğrenme sitesidir. Öğrenci önce tahmin eder, sonra adım adım dener ve
 
 ## Durum
 
-Site iskeleti hazır; henüz açık bir simülasyon yoktur. Güncel durum:
+İlk simülasyon açık: **Yüzer mi, Batar mı?** (9. sınıf Fizik, kaldırma kuvveti). Güncel durum:
 [yol haritası](docs/YOL-HARITASI.md).
 
 | Ders | Planlanan simülasyon | Karşılanan kazanım |
@@ -18,8 +18,8 @@ Site iskeleti hazır; henüz açık bir simülasyon yoktur. Güncel durum:
 | [Biyoloji](docs/haritalar/biyoloji.md) | 26 | 62 / 84 |
 | **Toplam** | **89** | **246 / 328** |
 
-İlk sürümde her dersten beş, toplam 15 simülasyon hedefleniyor. İlk yapılacak simülasyon
-"Yüzer mi, Batar mı?" (kaldırma kuvveti, 9. sınıf).
+İlk sürümde her dersten beş, toplam 15 simülasyon hedefleniyor. Sırada
+"Devre Laboratuvarı" (10. sınıf Fizik) var.
 
 ## Depoda ne var?
 
@@ -28,6 +28,7 @@ Site iskeleti hazır; henüz açık bir simülasyon yoktur. Güncel durum:
 | [CLAUDE.md](CLAUDE.md) | Yapay zekâ için çalışma talimatı |
 | [docs/PROJE.md](docs/PROJE.md) | Amaç, kararlar ve kurallar |
 | [docs/YOL-HARITASI.md](docs/YOL-HARITASI.md) | Yapılacaklar ve ilerleme |
+| [docs/senaryolar/](docs/senaryolar/) | Simülasyonların öğretmen onaylı ders senaryoları |
 | [docs/haritalar/](docs/haritalar/) | Ders ders seçilen simülasyonlar ve gerekçeleri |
 | [veri/simulasyonlar.json](veri/simulasyonlar.json) | Aynı listenin sitenin kullanacağı veri hali |
 | [src/](src/) | Sitenin kodu |

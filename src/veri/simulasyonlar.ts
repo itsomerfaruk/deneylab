@@ -69,6 +69,9 @@ export function ilkSurum(ders: Ders): Simulasyon[] {
 /** Üzerinde çalışılan simülasyon: planlama bitmiş, yayın başlamamış ilk kayıt. */
 export const siradaki = simulasyonlar.find((s) => s.durum !== 'planlandi' && !yayinda(s))
 
+/** Karşılama sayfasında öne çıkan: önce açık bir simülasyon, yoksa üzerinde çalışılan */
+export const vitrin = simulasyonlar.find(yayinda) ?? siradaki
+
 export const yol = (s: Simulasyon, sinif: Sinif = s.siniflar[0]) =>
   `/sinif/${sinif}/${s.ders}/${s.id.toLowerCase()}`
 

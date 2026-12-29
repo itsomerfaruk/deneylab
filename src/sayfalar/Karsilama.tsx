@@ -13,7 +13,7 @@ import pilotGenis from '@/gorseller/yuzer-mi-genis.webp'
 import pilotKare from '@/gorseller/yuzer-mi-kare.webp'
 import { cn } from '@/kutuphane/cn'
 import { useBaslik } from '@/kutuphane/baslik'
-import { DERSLER, DERS_ADI, SINIFLAR, ilkSurum, siradaki, simulasyonlar, sinifMi, yayinda, yol } from '@/veri/simulasyonlar'
+import { DERSLER, DERS_ADI, SINIFLAR, ilkSurum, siradaki, simulasyonlar, sinifMi, vitrin, yayinda, yol } from '@/veri/simulasyonlar'
 
 export function Karsilama() {
   useBaslik(
@@ -80,23 +80,40 @@ function Giris() {
           style={{ maskImage: 'linear-gradient(transparent, #000 14%)' }}
         />
       </div>
-      {siradaki && (
+      {vitrin && (
         <div className="kap relative z-10 -mt-7 sm:-mt-12 lg:-mt-20">
           <DusunceSorusu
-            s={siradaki}
+            s={vitrin}
             className="rounded-2xl bg-white p-6 text-foreground shadow-[0_18px_50px_-18px_rgb(15_23_42/0.45)] sm:p-8 lg:min-h-56"
             yan={
               <div className="flex flex-col items-start gap-2 border-t pt-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-12">
-                <DurumRozeti s={siradaki} />
-                <PilotBaglantisi ad={siradaki.ad} yol={yol(siradaki)} />
-                <p className="text-slate-700">Yapılacak ilk simülasyon</p>
+                <DurumRozeti s={vitrin} />
+                <p className="font-display text-xl font-semibold">{vitrin.ad}</p>
+                {yayinda(vitrin) ? (
+                  <>
+                    <p className="text-slate-700">{vitrin.siniflar.join(' ve ')}. sınıf {DERS_ADI[vitrin.ders]}. Önce tahmin et, sonra laboratuvarda dene.</p>
+                    <DeneDugmesi yol={yol(vitrin)} />
+                  </>
+                ) : (
+                  <PilotBaglantisi ad="Simülasyonun sayfası" yol={yol(vitrin)} />
+                )}
               </div>
             }
-            ek={<PilotBaglantisi ad={`Simülasyon: ${siradaki.ad}`} yol={yol(siradaki)} kucuk />}
+            ek={yayinda(vitrin) ? <DeneDugmesi yol={yol(vitrin)} /> : <PilotBaglantisi ad={`Simülasyon: ${vitrin.ad}`} yol={yol(vitrin)} kucuk />}
           />
         </div>
       )}
     </section>
+  )
+}
+
+function DeneDugmesi({ yol }: { yol: string }) {
+  return (
+    <Button asChild className="mt-3">
+      <Link to={yol}>
+        Simülasyonu aç <ArrowRight aria-hidden />
+      </Link>
+    </Button>
   )
 }
 
@@ -205,7 +222,7 @@ function IlkSimulasyonlar() {
     <section id="ilk-simulasyonlar" tabIndex={-1} className="kap py-20 lg:py-24">
       <h2 className="text-4xl sm:text-5xl">İlk 15 simülasyon</h2>
       <p className="mt-4 max-w-2xl text-lg text-slate-700">
-        Toplam {simulasyonlar.length} simülasyon planlandı. Her dersten önce bu beşi yapılacak; hazır oldukça burada açılacak.
+        Toplam {simulasyonlar.length} simülasyon planlandı. Her dersten önce bu beşi yapılıyor; hazır oldukça burada açılıyor.
       </p>
       <div className="mt-10 grid gap-x-10 gap-y-12 lg:grid-cols-3">
         {DERSLER.map((d) => {

@@ -43,7 +43,7 @@ const bak = (kosul, ne) => {
 }
 
 const BOYUT = { telefon: [390, 844], bilgisayar: [1440, 900], tahta: [1920, 1080] }
-const SAYFALAR = ['/', '/sinif/9', '/sinif/12', '/sinif/9/fizik', '/sinif/11/kimya', '/sinif/10/biyoloji', '/sinif/9/fizik/f5', '/sinif/12/kimya/k4', '/sinif/11/biyoloji/b17', '/sablon', '/f5-onizleme', '/olmayan-sayfa']
+const SAYFALAR = ['/', '/sinif/9', '/sinif/12', '/sinif/9/fizik', '/sinif/11/kimya', '/sinif/10/biyoloji', '/sinif/9/fizik/f5', '/sinif/12/kimya/k4', '/sinif/11/biyoloji/b17', '/sablon', '/olmayan-sayfa']
 
 async function yeni(boyut, ek = {}) {
   const [width, height] = BOYUT[boyut]
@@ -104,6 +104,19 @@ for (const boyut of Object.keys(BOYUT)) {
   bak(Math.abs((await s.evaluate(() => scrollY)) - once) < 5, `${boyut}: geri dönünce kalınan yere gelmedi`)
   await s.getByRole('link', { name: 'Ana sayfa', exact: true }).click()
   bak((await s.getByRole('tab', { selected: true }).textContent())?.startsWith('11'), `${boyut}: son sınıf hatırlanmadı`)
+  await s.context().close()
+}
+
+// Açık simülasyon: ana sayfadan ve listeden tek tıkla açılır, "Yakında" yazmaz
+for (const boyut of Object.keys(BOYUT)) {
+  const s = await yeni(boyut)
+  await s.goto(TABAN + '/')
+  await s.getByRole('link', { name: 'Simülasyonu aç' }).first().click()
+  await s.getByText('Bir arkadaşın şöyle diyor').waitFor({ timeout: 15000 }).catch(() => bak(false, `${boyut}: ana sayfadan simülasyon açılmadı`))
+  bak(!(await s.locator('main').getByText('Yakında').count()), `${boyut}: açık simülasyonda "Yakında" yazıyor`)
+  await s.goto(TABAN + '/sinif/9/fizik')
+  await s.getByRole('heading', { name: 'Açık simülasyonlar' }).waitFor()
+  bak(await s.getByText('1 simülasyon açık, 8 tanesi yakında').isVisible(), `${boyut}: listede açık simülasyon sayısı yok`)
   await s.context().close()
 }
 
@@ -215,7 +228,7 @@ for (const boyut of Object.keys(BOYUT)) {
 // F5 baştan sona: her boyutta bir öğrenci gibi yürünür (araclar/f5-yuru.mjs)
 for (const boyut of Object.keys(BOYUT)) {
   const s = await yeni(boyut)
-  await s.goto(TABAN + '/f5-onizleme')
+  await s.goto(TABAN + '/sinif/9/fizik/f5')
   await s.getByText('Bir arkadaşın şöyle diyor').waitFor()
   // Yavaş makinede çizim beklenmesin diye en düşük kalite seçilir (telefonda kendiliğinden düşer)
   await f5Yuru(s, {

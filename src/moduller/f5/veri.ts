@@ -26,6 +26,16 @@ export const hesapla = ({ cisim, sivi }: Olcum) => {
   const v = hacim(bicim)
   return { hava: agirlik(kutle), sivida: dinamometre(kutle, v, ro), kaldirma: kaldirma(v, ro), tasan: v * ro }
 }
+/** Ölçümü tabloya ekler; aynı deney zaten varsa tabloyu olduğu gibi bırakır. */
+export const olcumEkle = (v: F5Veri, o: Olcum): F5Veri => {
+  const l = v.g4 ?? [ILK_OLCUM]
+  return l.some((x) => x.cisim === o.cisim && x.sivi === o.sivi) ? v : { ...v, g4: [...l, o] }
+}
+type Deneme = NonNullable<F5Veri['g2']>[number]
+/** Kutu denemesini ekler. Askıda kalan kutu, en az 1 cm farklı derinlikteyse yeni deneme sayılır. */
+export const denemeEkle = (v: F5Veri, d: Deneme): F5Veri =>
+  v.g2?.some((x) => x.kutle === d.kutle && Math.abs((x.yer ?? 0) - (d.yer ?? 0)) < 1) ? v : { ...v, g2: [...(v.g2 ?? []), d] }
+
 /** İki deney arasında farklı olan değişkenler */
 export function farklar(a: Olcum, b: Olcum): Degisken[] {
   const [ma, ha] = a.cisim.split('-')

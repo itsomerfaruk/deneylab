@@ -3,7 +3,7 @@ import type { Bildirim, SahneProps } from '@/sablon/tipler'
 import { Benzetim, HAVADA } from './benzetim'
 import { batanHacim, boyu, hacim, type CisimId, type SiviId } from './fizik'
 import { DISARIDA, TASARIM } from './icerik'
-import { DORT, ILK_OLCUM, olculduMu, type Dort, type F5Veri, type Olcum } from './veri'
+import { DORT, denemeEkle, olculduMu, olcumEkle, type Dort, type F5Veri, type Olcum } from './veri'
 
 interface Lab {
   b: Benzetim
@@ -110,8 +110,7 @@ export function Laboratuvar({ aktif, veri, veriYaz, gorevTamamla, secimler, chil
       }
       if (g === 'g2' && b.cisim === 'saydam-kutu') {
         const yer = s === 'askida' ? Math.round(b.derinlik * 10) / 10 : undefined
-        const varMi = eski.g2?.some((x) => x.kutle === b.kutle && (x.yer === yer || Math.abs((x.yer ?? 0) - (yer ?? 0)) < 1))
-        if (!varMi) yaz((e) => ({ ...e, g2: [...(e.g2 ?? []), { kutle: b.kutle, sonuc: s, yer }] }))
+        yaz((e) => denemeEkle(e, { kutle: b.kutle, sonuc: s, yer }))
       }
     }
     if (b.yer === 'asili') {
@@ -121,9 +120,9 @@ export function Laboratuvar({ aktif, veri, veriYaz, gorevTamamla, secimler, chil
         if (k !== undefined && !eski.g3?.[k]) yaz((e) => ({ ...e, g3: { ...e.g3, [k]: true } }))
       }
       if (g === 'g4' && tutarli) {
+        // Tabloya bakıp ekleme tek işlemde yapılır; yavaş cihazda aynı satır iki kez yazılmaz
         const o: Olcum = { cisim: b.cisim, sivi: b.sivi }
-        const varMi = (eski.g4 ?? [ILK_OLCUM]).some((x) => x.cisim === o.cisim && x.sivi === o.sivi)
-        if (b.batan > V - 0.01 && !varMi) yaz((e) => ({ ...e, g4: [...(e.g4 ?? [ILK_OLCUM]), o] }))
+        if (b.batan > V - 0.01) yaz((e) => olcumEkle(e, o))
       }
       if (g === 'g5') {
         const k = ([1, 4, 8] as const).find((x) => Math.abs(b.derinlik - x) < 0.06)

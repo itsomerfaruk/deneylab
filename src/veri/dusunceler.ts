@@ -1,4 +1,4 @@
-import type { Simulasyon } from './simulasyonlar'
+import { yayinda, type Simulasyon } from './simulasyonlar'
 
 export type Yanit = 'dogru' | 'yanlis' | 'emin-degil'
 export interface Karsilik {
@@ -43,4 +43,8 @@ const OZEL: Record<string, Record<Yanit, Karsilik>> = {
   },
 }
 
-export const karsilik = (s: Simulasyon, y: Yanit): Karsilik => (OZEL[s.id] ?? GENEL)[y]
+export function karsilik(s: Simulasyon, y: Yanit): Karsilik {
+  const k = (OZEL[s.id] ?? GENEL)[y]
+  // Simülasyon açıldıysa "açılınca" denmez
+  return yayinda(s) ? { ...k, metin: k.metin.replace(/([Ss])imülasyon açılınca/, '$1imülasyonda') } : k
+}

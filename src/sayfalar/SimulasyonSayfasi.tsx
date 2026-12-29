@@ -8,7 +8,6 @@ import { DurumRozeti } from '@/bilesenler/DurumRozeti'
 import { DusunceSorusu } from '@/bilesenler/DusunceSorusu'
 import { Breadcrumb } from '@/bilesenler/ui/breadcrumb'
 import { Button } from '@/bilesenler/ui/button'
-import pilot from '@/gorseller/yuzer-mi-kare.webp'
 import { cn } from '@/kutuphane/cn'
 import { useBaslik } from '@/kutuphane/baslik'
 import { moduller } from '@/moduller'
@@ -83,42 +82,30 @@ function HazirModul({ yukle }: { yukle: () => Promise<Modul> }) {
     }
   }, [yukle])
   if (hata) return <p className="text-xl">Simülasyon yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.</p>
-  return modul ? <SimulasyonSablonu modul={modul} /> : <p className="min-h-96 text-xl">Simülasyon yükleniyor…</p>
+  return modul ? (
+    <SimulasyonSablonu modul={modul} />
+  ) : (
+    <div className="min-h-96 text-xl">
+      <p className="yalniz-js">Simülasyon yükleniyor…</p>
+      <noscript>Bu simülasyon için tarayıcında JavaScript açık olmalı.</noscript>
+    </div>
+  )
 }
 
 /** Hazır olmayan simülasyonun sayfası: boş kalmaz, sonucu söylemeden konuya hazırlar. */
 function Tanitim({ s, sinif }: { s: Simulasyon; sinif: Sinif }) {
   const diger = listele(sinif, s.ders).filter((x) => x.id !== s.id)
-  const pilotMu = s.id === 'F5'
   return (
     <>
       <p className="max-w-3xl text-lg text-slate-700">
         Bu simülasyon henüz hazır değil. Açılana kadar üzerinde düşünmen için sorusunu şimdiden bırakıyoruz.
       </p>
-      {/* Yalnızca deneme bağlantısında: yayımlanmamış simülasyon buradan denenir */}
-      {pilotMu && import.meta.env.MODE === 'deneme' && (
-        <Button asChild className="mt-5">
-          <Link to="/f5-onizleme">Simülasyonu dene</Link>
-        </Button>
-      )}
-      <div className={cn('mt-8 grid items-start gap-10', pilotMu && 'lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-16')}>
+      <div className="mt-8">
         <div>
           <DusunceSorusu s={s} className="rounded-2xl bg-primary-soft p-6 sm:p-8" />
           <h2 className="mt-12 text-2xl">Bu simülasyonda öğrenci ne yapacak?</h2>
           <p className="mt-3 max-w-2xl text-lg">{s.ogrenciNeYapar}.</p>
         </div>
-        {pilotMu && (
-          <figure>
-            <img
-              src={pilot}
-              width={1100}
-              height={1100}
-              alt="Su dolu cam kabın üzerinde iplerle asılı büyük bir tahta blok ve küçük bir çelik bilye"
-              className="w-full rounded-2xl"
-            />
-            <figcaption className="mt-3 text-slate-700">Tanıtım görseli; simülasyonun kendisi değildir.</figcaption>
-          </figure>
-        )}
       </div>
 
       <h2 className="mt-14 text-2xl">Beş adımda ilerleyecek</h2>

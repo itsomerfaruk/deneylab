@@ -325,7 +325,11 @@ Kimya öğretmeni beşini de 30 Aralık 2026'da onayladı (onay proje sahibince 
 
 ## 22. Kimya simülasyonları kodlanırken uyulacak kurallar (30 Aralık 2026)
 
-- **Sıra:** K21, K6, K14, K4, K23. Promptları `docs/promptlar/kimya.md` içindedir. Biri ana dala girmeden ötekine başlanmaz.
+- **Sıra:** K21, K6, K14, K4, K23. Prompt ve sahne notları `docs/promptlar/kimya.md` içindedir. Teker teker yapılır; biri bitmeden ötekine başlanmaz.
+- **Bu beş simülasyona özel istisna (proje sahibinin kararı, 30 Aralık 2026):** Beşi tek sohbette, ara onay beklenmeden yapılır. Görünümü çalışan yapay zekâ üç ekran
+  boyutunda kendisi denetler. Denemeleri geçen simülasyon ana dalla birleştirilir ve yayımlanır; öğretmen bitmiş hâline yayından sonra bakar. O zamana kadar belgelere
+  "öğretmenin son kontrolü bekleniyor" yazılır. Bölüm 12 ve 14'teki "ayrı sohbet" ve "önce görünüm onayı" kuralları öteki simülasyonlarda sürer.
+- **Denemesi geçmeyen simülasyon birleştirilmez;** dalında kalır, nedeni yol haritasına yazılır.
 - **Üç görünüm aynı hesaptan beslenir.** Kapta görünen renk ve miktar, tanecik sayıları ve denklem aynı anda değişir; uyuştukları testle denetlenir.
 - **Tanecik görünümü:** Az sayıda tanecik oranları doğru gösterir. Yanında "Bu bir modeldir; renkler ve boyutlar temsilîdir" yazar. Tanecikler türüne göre yalnızca
   renkle değil, simgeyle de ayrılır. Hareket durdurulabilir.

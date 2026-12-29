@@ -8,8 +8,8 @@ Devre Laboratuvarı (F13) da fizik öğretmenince onaylandı ve `main` dalında 
 Elektriği Üret (F24) de fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
 Işık Elektron Söker mi? (F35) de fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
 Deprem ve Rezonans (F16) da fizik öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026). İlk sürümün beş fizik simülasyonu tamamlandı.
-Beş kimya senaryosunun (K4, K14, K6, K21, K23) hepsi kimya öğretmenince onaylandı (30 Aralık 2026); `kimya-senaryolari` dalında, `main` ile birleştirilmeyi bekliyor.
-**Sıradaki iş:** Titrasyon Ustası'nın (K21) kodlanması; kendi sohbetinde ve `k21` dalında. Beş simülasyonun promptu `docs/promptlar/kimya.md` içinde hazır; açık karar kalmadı.
+Beş kimya senaryosunun (K4, K14, K6, K21, K23) hepsi kimya öğretmenince onaylandı ve `main` dalında (30 Aralık 2026).
+**Sıradaki iş:** Beş kimya simülasyonunun kodlanması; tek sohbette, sırayla: K21, K6, K14, K4, K23. Prompt `docs/promptlar/kimya.md` içinde hazır; açık karar kalmadı.
 **Ondan sonra:** Biyoloji senaryoları (ders başına bir sohbet, `docs/PROJE.md` bölüm 12). Simülasyonların kodlanması öğretmen onayından sonradır.
 Teker teker; biri yayına girmeden ötekine başlanmaz.
 
@@ -91,7 +91,12 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
   - [x] K14, K6, K21 ve K23 senaryoları
   - [x] Öğretmen için Word dosyaları
   - [x] Kimya öğretmeninin onayı (30 Aralık 2026, proje sahibince iletildi)
-- [ ] Kimya senaryolarının `main` ile birleştirilmesi (proje sahibinin onayıyla)
+- [x] Kimya senaryolarının `main` ile birleştirilmesi (30 Aralık 2026, proje sahibinin onayıyla)
+- [ ] Titrasyon Ustası (K21)
+- [ ] Dağda Çay Demlemek (K6)
+- [ ] Kristal Bahçesi (K14)
+- [ ] Molekül Atölyesi (K4)
+- [ ] Çinko-Bakır Pili (K23)
 - [ ] Kalan simülasyonlar. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar
 
 ## Aşama 4: Büyüme

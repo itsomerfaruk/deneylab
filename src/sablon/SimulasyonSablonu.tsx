@@ -217,6 +217,7 @@ function DeneyAdimi({ m, d, setD, serbest }: { m: Modul; d: Ilerleme; setD: (f: 
         <div className={cn(panelli && 'z-10 max-lg:-mx-4 max-lg:bg-white max-lg:pb-2 sm:max-lg:-mx-8 [@media(min-height:600px)]:sticky [@media(min-height:600px)]:top-18 lg:[@media(min-height:600px)]:top-22')}>
           <Sahne {...ozellik} />
           {m.modelUyarisi && <p className="mt-3 text-slate-700">Bu bir modeldir; renkler ve boyutlar temsilîdir.</p>}
+          {m.uyari && <p className="mt-2 text-sm text-slate-700 max-lg:px-4 sm:max-lg:px-8 lg:mt-3 lg:text-base">{m.uyari}</p>}
         </div>
         <div>
           <h3 className="text-xl">Görevler</h3>
@@ -439,6 +440,15 @@ export function SimulasyonSablonu({ modul: m, gorev }: { modul: Modul; gorev?: n
                   </li>
                 ))}
               </ul>
+              {m.aciklama.not && (
+                <section className="mt-6 flex gap-3 rounded-lg border-2 border-slate-400 bg-muted px-4 py-3">
+                  <Info className="mt-1 size-5 shrink-0 text-slate-700" aria-hidden />
+                  <div>
+                    <h3 className="text-lg">{m.aciklama.not.baslik}</h3>
+                    <p className="mt-1"><Kalin>{m.aciklama.not.metin}</Kalin></p>
+                  </div>
+                </section>
+              )}
               {m.aciklama.matematik && (
                 <details className="mt-6 rounded-lg border px-4 py-1">
                   <summary className="flex min-h-12 cursor-pointer items-center font-semibold text-primary">Matematiksel modeli göster</summary>

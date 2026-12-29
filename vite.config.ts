@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vitest/config'
 
 const ARAMA =
-  'Turkish high-school science simulation site (grades 9-12: physics, chemistry, biology), trial version. Visitors pick a grade and subject and open simulations. Yüzer mi, Batar mı? is a buoyancy lesson and Devre Laboratuvarı a circuit lesson, in 3D labs. Elektriği Üret is an induction lesson: a wire frame between magnets, a magnet sliding into a coil, a hand-cranked generator with two LEDs, and a transformer, with live graphs and tables. Işık Elektron Söker mi? shows a phototube, a lamp and meters for the photoelectric effect.'
+  'Turkish high-school science simulation site (grades 9-12: physics, chemistry, biology), trial version. Visitors pick a grade and subject and open simulations. Yüzer mi, Batar mı? is a buoyancy lab and Devre Laboratuvarı a circuit lab, in 3D. Elektriği Üret is an induction lesson: a wire frame between magnets, a magnet sliding into a coil, a hand-cranked generator with two LEDs, and a transformer. Işık Elektron Söker mi? shows a phototube, a lamp and meters for the photoelectric effect. Deprem ve Rezonans is a shake-table lesson on resonance, with a fault section and an intensity map.'
 
 // SITE_KOKU: site bir alt klasörde yayımlanıyorsa o yol (GitHub Pages'te "/deneylab/").
 // "deneme" kipi: tek klasörden açılan, adresi # ile çalışan test sürümü.

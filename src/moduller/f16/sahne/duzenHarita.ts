@@ -4,6 +4,7 @@ import { golgeli, kose, kutu } from '@/sahne3b/parca'
 import type { Duzen } from '@/sahne3b/SahneTuvali'
 import type { Benzetim } from '../benzetim'
 import { ILCELER, ILCE_SIRASI, siddet, type IlceId, type Siddet } from '../fizik'
+import { SIDDET_RENK } from '../renk'
 import { Isaret, fbm, gurultu, karistir, pikselDoku, rozet, yumusak, type Renk } from './arazi'
 import { hedef } from './duzenKesit'
 import { HARITA, USSU, YON } from './yerlesim'
@@ -15,9 +16,12 @@ export const ilceYeri = (id: IlceId) => {
   const r = ILCELER[id].km * olcek
   return { x: USSU.x + Math.cos(a) * r, z: USSU.z - Math.sin(a) * r }
 }
+/** Dokunulan yer: ilçe ile rozetinin arası */
+export const ilceDokunma = (id: IlceId) => {
+  const { x, z } = ilceYeri(id)
+  return new THREE.Vector3(x, 2.5, z - 1.4)
+}
 const YERLER = ILCE_SIRASI.map((id) => ({ id, ...ilceYeri(id) }))
-/** Şiddetin rengi; Roma rakamı her zaman üstünde yazar */
-export const SIDDET_RENK: Record<Siddet, string> = { III: '#cfe3ff', IV: '#8fe3ea', V: '#a8e58a', VI: '#ffe14d', VII: '#ffab40' }
 
 /** Irmağın yatağı: haritayı kuzeyden güneye geçer, güneydeki göle dökülür */
 const irmak = (z: number) => 5 + 3.2 * Math.sin(z * 0.23 + 0.6) + 1.3 * Math.sin(z * 0.61)

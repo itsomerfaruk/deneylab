@@ -7,7 +7,7 @@ import { NavigationType, Router, parsePath, type To } from 'react-router'
  */
 const hashten = (h: string) => {
   const [, ad, gorev] = h.match(/^#?(.*?)(?:-gorev(\d))?$/)!
-  return /^sinif-|^sablon$|^f16-deneme$/.test(ad)
+  return /^sinif-|^sablon$/.test(ad)
     ? { pathname: '/' + ad.replaceAll('-', '/'), hash: '', search: gorev ? `?gorev=${gorev}` : '' }
     : { pathname: '/', hash: ad ? '#' + ad : '', search: '' }
 }

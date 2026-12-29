@@ -1,6 +1,6 @@
 # DeneyLab: kararlar ve kurallar
 
-Son güncelleme: 29 Aralık 2026
+Son güncelleme: 30 Aralık 2026
 
 Projenin bütün kararları buradadır; her karar değiştiğinde güncellenir. Yapılacak işler ve ilerleme
 için `docs/YOL-HARITASI.md` dosyasına bakın.
@@ -233,7 +233,7 @@ Fizik öğretmeni 29 Aralık 2026'da onayladı. Ayrıntı: `docs/senaryolar/f13.
 - **F16:** Yıkım, ses ve gerçek deprem görüntüsü yok; harita kurgu, kamera sallanmaz. Büyüklük 5,0 ve 6,0 ile sınırlı. İzolatör
   bilyeli altlıktır; yüksek modelin boyu 31 cm'dir. Şiddetler
   yayımlanmış bir bağıntıyla hesaplandı. Ekranda formül yok.
-- **Şablonda eksik:** modüle özel uyarı cümlesi (F16). F24 ve F35 için gerekenler eklendi (bölüm 18 ve 19).
+- **Şablonda eksik kalan yok.** F24, F35 ve F16 için gerekenler eklendi (bölüm 18, 19 ve 20).
 
 ## 17. F13 kodlanırken alınan kararlar (29 Aralık 2026)
 
@@ -282,3 +282,22 @@ Proje sahibi ve fizik öğretmeni bitmiş simülasyonu 29 Aralık 2026'da onayla
 - **Ortak parçalara eklenenler:** 3B sahne döngüsü (`src/sahne3b/SahneTuvali.tsx`), kablo (`tel.ts`), ince cam (`cam.ts`), sahnenin altındaki
   göstergeler (`src/bilesenler/sahne.tsx`), sayı kutusu (`src/bilesenler/SayiKutusu.tsx`), grafikte üçgen işaret, eksen altı değer ve eğik ad,
   şablonda ön bilgi ve tahminlerde kalın yazı, sayı ile birimi ayırmayan `src/kutuphane/birim.ts`.
+
+## 20. F16 kodlanırken alınan kararlar (30 Aralık 2026)
+
+Proje sahibi sahnelerin görünümünü 30 Aralık 2026'da onayladı. Bitmiş simülasyon iki onayı bekliyor: proje sahibi ve fizik öğretmeni.
+
+- **Hareket gerçek hesaptır:** Tepeler hareket denklemiyle adım adım yürütülür (`benzetim.ts`). Tablodaki genlik bağıntıdan gelir; ikisinin uyuştuğu
+  testle denetlenir. Ölçüm, hareket yerleşince kendiliğinden yazılır; bekleme en çok 9 saniyedir.
+- **"Hareketi azalt" ayarı:** Hareket yerine tepenin gidip geldiği aralık çizgiyle ve şeridin iki uçtaki duruşuyla görünür. "Hareketi durdur" düğmesi
+  herkese aynı görünümü verir. Ölçüm ve sayaç bundan etkilenmez.
+- **Konum grafiği akmaz:** Hareket yerleşince 1 saniye, çekip bırakınca 2 saniye çizer ve durur.
+- **İzolatör:** Kaymanın 15/16'sı altlıkta, 1/16'sı şerittedir; bu pay 1 Hz ve 4 Hz'lik doğal frekanslardan çıkar.
+- **Sönümleyicili model çekilince sayılmaz:** Yağ, hareketi hemen durdurur. Doğal frekansı, ilk ölçümüyle birlikte tabloya yazılır.
+- **Öneri kartı** yalnızca 1 Hz ve 4 Hz arasından seçtirir. Sönümleyici 6 Hz'te de işe yaramıyor (1,7 mm); bu seçenek sunulsaydı doğru yanıt yanlış sayılırdı.
+- **Yer kesiti:** Düşey ve yatay ölçek aynıdır (1 km = 1,2 cm). Etiket üç noktadan (A, B, C) birine konur.
+- **Harita:** İlçelerin uzaklığı ölçeklidir (1 km = 0,4 cm); arazi kodla üretilir ve kurgudur.
+- **Metinler** senaryodan betikle çıkarıldı; `icerik.test.ts` aynı kaldıklarını, `fizik.test.ts` tabloları denetler.
+- **Senaryoda düzeltme bekleyen satır (bölüm 9, ekranda görünmez):** 5,0 büyüklüğü ve 0 km için yuvarlanmamış şiddet 6,0 yazıyor, bağıntı 5,9 veriyor. Sayılar,
+  kaynağın "kırılan faya uzaklık" katsayılarıyla bulunmuş; metin "odağa uzaklık" diyor. İki katsayı takımı da aynı sekiz dereceyi verir.
+- **Şablona eklenenler (ikisi de isteğe bağlı):** sahnenin altında duran modüle özel uyarı (`uyari`), 4. adımda özetten sonra not kutusu (`aciklama.not`).

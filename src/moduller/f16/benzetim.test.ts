@@ -84,6 +84,35 @@ describe('çekip bırakma', () => {
   })
 })
 
+describe('konum algılayıcının kaydı', () => {
+  it('sarsmada hareket yerleşince 1 saniye çizer ve durur; en büyük değeri tablodaki genliktir', () => {
+    const b = kur(UC_MODEL, 4)
+    b.calistir(true)
+    yurut(b, 0.9)
+    expect(b.kayit).toBeNull()
+    yurut(b, 11)
+    const { bitti, iz } = b.kayit!
+    expect(bitti).toBe(true)
+    for (const m of UC_MODEL) {
+      expect(iz[m]!.at(-1)![0]).toBeCloseTo(1, 1)
+      const enCok = Math.max(...iz[m]!.map(([, x]) => Math.abs(x)))
+      expect(Math.abs(enCok - genlik(MODELLER[m], 4))).toBeLessThan(0.02 * genlik(MODELLER[m], 4) + 0.06)
+    }
+    b.frekansSec(5)
+    expect(b.kayit).toBeNull()
+  })
+  it('serbest titreşimi 2 saniye çizer; sönümleyicili model hemen durduğu için sayılmaz', () => {
+    const b = kur(['izolatorlu'], 4)
+    b.cekBirak('izolatorlu', 18)
+    yurut(b, 3)
+    expect([b.kayit!.tur, b.kayit!.bitti, b.kosuyor]).toEqual(['serbest', true, false])
+    b.modelKoy(['sonumleyicili'])
+    b.cekBirak('sonumleyicili', 18)
+    yurut(b, 3)
+    expect([b.sayac, b.kayit]).toEqual([null, null])
+  })
+})
+
 describe('düzenek', () => {
   it('çalışırken frekans değişince modeller durur, sonra yeniden sallanır', () => {
     const b = kur(UC_MODEL, 2)

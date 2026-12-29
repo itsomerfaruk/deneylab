@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { mesh, kose } from '@/sahne3b/parca'
 import type { Duzen } from '@/sahne3b/SahneTuvali'
 import type { Benzetim } from '../benzetim'
-import { mm } from '../bicim'
+import { mm, modelAdi } from '../bicim'
 import { ALTLIK_PAYI, MODELLER, seritEgrisi, type ModelId } from '../fizik'
 import { algilayiciYap } from './algilayici'
 import { dipYukseklik, modelYap, seritYap } from './model'
@@ -27,13 +27,13 @@ function aralikYap(id: ModelId) {
   const golgeM = new THREE.MeshBasicMaterial({ color: '#ffe34d', transparent: true, opacity: 0.5, depthWrite: false, toneMapped: false })
   const uclar = [-1, 1].map((s) => ({ s, ...seritYap(MODELLER[id].boy, golgeM) }))
   g.add(...uclar.map((u) => u.o))
-  const tepeY = TABLA.ust + dipYukseklik(id) + MODELLER[id].boy
+  const y0 = tepeY(id)
   return {
     g,
     yaz(a: number, pxCm: number) {
       // Çizgiler küçük ekranda da seçilsin
       const k = pxCm ? Math.max(0.16, 2.6 / pxCm) : 0.2
-      const y = tepeY + PLAKA.kalin + 1.7
+      const y = y0 + PLAKA.kalin + 1.7
       ;[[kenar, k * 2], [cizgi, k]].forEach(([l, w]) => {
         const [yol, sol, sag] = l as THREE.Mesh[]
         const e = w as number
@@ -47,12 +47,17 @@ function aralikYap(id: ModelId) {
       const alt = id === 'izolatorlu' ? a * ALTLIK_PAYI : 0
       for (const { s, o, eg } of uclar) {
         o.visible = a > 0.12
-        o.position.set(s * alt, tepeY - MODELLER[id].boy, 0)
+        o.position.set(s * alt, y0 - MODELLER[id].boy, 0)
         eg(seritEgrisi(MODELLER[id].boy, s * (a - alt)))
       }
     },
   }
 }
+
+const tepeY = (id: ModelId) => TABLA.ust + dipYukseklik(id) + MODELLER[id].boy
+const DIK = new THREE.Vector3(0, 1, 0)
+/** Hareketsiz tepe noktası (dünya koordinatı) */
+export const tepe = (id: ModelId, ek = 0) => new THREE.Vector3(MODEL_X[id], tepeY(id) + ek, MODEL_Z).applyAxisAngle(DIK, CAPRAZ)
 
 /** Görev 1-3: sarsma tablası, bina modelleri ve konum algılayıcılar */
 export function tablaDuzeni(): Duzen<Benzetim> {
@@ -77,12 +82,6 @@ export function tablaDuzeni(): Duzen<Benzetim> {
       kurulan.set(id, (k = { m, a, ar }))
     }
     return k
-  }
-  const tepeY = (id: ModelId) => TABLA.ust + dipYukseklik(id) + MODELLER[id].boy
-  /** Hareketsiz tepe noktası (dünya koordinatı) */
-  const tepe = (id: ModelId, ek = 0) => {
-    hat.updateWorldMatrix(true, false)
-    return new THREE.Vector3(MODEL_X[id], tepeY(id) + ek, MODEL_Z).applyMatrix4(hat.matrixWorld)
   }
   /** mm → çizimdeki cm */
   const cm = (b: Benzetim, x: number) => (x / 10) * b.buyutme
@@ -129,7 +128,8 @@ export function tablaDuzeni(): Duzen<Benzetim> {
       const l: Record<string, THREE.Vector3> = {}
       for (const id of b.modeller) {
         const a = b.olcum(id)
-        l[a === null ? MODELLER[id].ad : `${MODELLER[id].ad}: ${mm(a)}`] = tepe(id, b.oynuyor ? 3.2 : 4.3)
+        const ad = modelAdi(id, b.modeller.length === 1)
+        l[a === null ? ad : `${ad}: ${mm(a)}`] = tepe(id, b.oynuyor ? 3.2 : 4.3)
       }
       return l
     },

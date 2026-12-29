@@ -61,6 +61,8 @@ export interface Modul {
   onBilgi?: string
   /** Atom, molekül, alan gibi temsilî görüntülerde true */
   modelUyarisi?: boolean
+  /** Modüle özel uyarı; deney boyunca sahnenin altında durur (F16: sonuç gerçek bir binanın güvenliğini anlatmaz) */
+  uyari?: string
   /** Kimya: gözlük, eldiven, "Bunu evde denemeyin" gibi uyarılar */
   guvenlik?: string[]
   soru: Soru
@@ -76,6 +78,8 @@ export interface Modul {
     ozet: string[]
     /** İsteyen öğrencinin açtığı bölüm */
     matematik?: string[]
+    /** Özetten sonra ayrı bir kutuda duran not (F16: gerçek binalar için not) */
+    not?: Bildirim
   }
   aktarmalar: Soru[]
   kapanis?: string

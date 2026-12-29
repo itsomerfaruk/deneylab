@@ -2,10 +2,8 @@ import * as THREE from 'three'
 import { firca } from '@/sahne3b/dokular'
 import { golgeli, krom, kutu, mesh, plastik } from '@/sahne3b/parca'
 import { ALTLIK_PAYI, MODELLER, seritEgrisi, type Egri, type ModelId } from '../fizik'
+import { MODEL_RENK } from '../renk'
 import { AYAK, IZOLATOR, PLAKA, SERIT, SONUMLEYICI } from './yerlesim'
-
-/** Modellerin rengi: kat plakasının boyalı ön kenarı ve grafikteki çizgi aynıdır; adı her zaman yanında yazar */
-export const MODEL_RENK: Record<ModelId, string> = { yuksek: '#1d4ed8', orta: '#c2410c', alcak: '#0f766e', izolatorlu: '#7c3aed', sonumleyicili: '#a16207' }
 
 /** Taşlanmış metal. Koyu duvarı yansıtınca siyah görünmesin diye bir bölümü mat yansıtır. */
 const metal = (renk: string, puruz: number, tohum: number) => {

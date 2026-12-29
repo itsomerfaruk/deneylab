@@ -9,11 +9,20 @@ export const SAYMA = 2
 /** Elle çekilebilen en büyük uzaklık ve "Çek ve bırak" düğmesinin çekme süresi */
 export const CEKME = { enCok: 20, sure: 0.5 }
 const ADIM = 1 / 600
+/** Konum algılayıcının kaydı: sarsmada hareket yerleşince 1 s, serbest titreşimde 2 s; ikisi de sonra durur */
+export const KAYIT = { sarsma: 1, serbest: SAYMA, aralik: 1 / 120 }
 
 interface Tepe {
   /** Tepenin yere göre yeri (mm) ve hızı (mm/s) */
   x: number
   v: number
+}
+export interface Kayit {
+  tur: 'sarsma' | 'serbest'
+  t: number
+  bitti: boolean
+  /** Her modelin tepesi: [zaman (s), yer (mm)] */
+  iz: Partial<Record<ModelId, [number, number][]>>
 }
 interface Sayac {
   model: ModelId
@@ -51,9 +60,13 @@ export class Benzetim {
   /** Elle veya düğmeyle çekilen model */
   cekilen: { model: ModelId; mm: number; hedef: number; birak: boolean } | null = null
   sayac: Sayac | null = null
+  kayit: Kayit | null = null
 
   // Yer kesiti ve harita
   etiket: { odak?: Nokta; merkez?: Nokta } = {}
+  /** Yerleştirilmek üzere seçilen etiket ve son denenen yer */
+  seciliEtiket: 'odak' | 'merkez' = 'odak'
+  sonEtiket: { e: 'odak' | 'merkez'; n: Nokta } | null = null
   buyukluk: Buyukluk = 6
   ilce: IlceId | null = null
   /** Şiddeti okunan ilçeler; ötekilerde soru işareti durur */
@@ -63,7 +76,7 @@ export class Benzetim {
     this.durdur()
   }
   /** Görevin başlangıç durumu; görüntü seçimleri korunur */
-  hazirla(a: Partial<Pick<Benzetim, 'duzen' | 'modeller' | 'frekans' | 'buyukluk' | 'okunan' | 'etiket'>>) {
+  hazirla(a: Partial<Pick<Benzetim, 'duzen' | 'modeller' | 'frekans' | 'buyukluk' | 'okunan' | 'etiket' | 'seciliEtiket'>>) {
     const { oynuyor, yakin, altBosluk, buyutme } = this
     Object.assign(this, new Benzetim(), { oynuyor, yakin, altBosluk, buyutme }, a)
     this.durdur()
@@ -71,10 +84,12 @@ export class Benzetim {
   private durdur() {
     this.tepe = Object.fromEntries(this.modeller.map((m) => [m, { x: 0, v: 0 }]))
     this.tabla = this.hiz = this.guc = this.faz = this.fren = 0
-    this.cekilen = this.sayac = null
+    this.cekilen = this.sayac = this.kayit = null
   }
+  /** Tabladaki model değişir; tabla kapanır */
   modelKoy(modeller: readonly ModelId[]) {
     this.modeller = modeller
+    this.acik = false
     this.durdur()
   }
   /** Çalışırken frekans değişirse modeller önce durdurulur, sonra yeniden sallanır */
@@ -83,11 +98,12 @@ export class Benzetim {
     if (y === this.frekans) return
     if (this.acik) this.fren = FREN
     this.frekans = y
+    if (this.acik) this.kayit = null
   }
   calistir(acik: boolean) {
     if (acik === this.acik) return
     this.acik = acik
-    this.cekilen = this.sayac = null
+    this.cekilen = this.sayac = this.kayit = null
     if (acik && this.kipirdiyor) this.fren = FREN
   }
 
@@ -95,7 +111,7 @@ export class Benzetim {
   cek(model: ModelId, x: number) {
     if (this.acik) return
     const y = Math.max(-CEKME.enCok, Math.min(CEKME.enCok, x))
-    this.sayac = null
+    this.sayac = this.kayit = null
     this.cekilen = { model, mm: y, hedef: y, birak: false }
     this.tepe[model] = { x: y, v: 0 }
   }
@@ -103,13 +119,15 @@ export class Benzetim {
     const c = this.cekilen
     if (!c) return
     this.cekilen = null
-    if (Math.abs(c.mm) < 1) return
+    // Yağlı sönümleyici hareketi hemen durdurur; sayılacak titreşim kalmaz
+    if (Math.abs(c.mm) < 1 || c.model === 'sonumleyicili') return
+    this.kayit = { tur: 'serbest', t: 0, bitti: false, iz: { [c.model]: [[0, c.mm]] } }
     this.sayac = { model: c.model, cekme: c.mm, t: 0, n: 0, bitti: false }
   }
   /** Düğmeyle: yavaşça çeker, sonra bırakır */
   cekBirak(model: ModelId, x: number) {
     if (this.acik) return
-    this.sayac = null
+    this.sayac = this.kayit = null
     this.tepe[model] = { x: 0, v: 0 }
     this.cekilen = { model, mm: 0, hedef: x, birak: true }
   }
@@ -144,7 +162,7 @@ export class Benzetim {
   }
   /** Göstergeleri değiştiren bir iş sürüyor mu? */
   get kosuyor() {
-    return (this.acik && !this.yerlesti) || !!this.cekilen?.birak || (!!this.sayac && !this.sayac.bitti)
+    return (this.acik && !this.kayit?.bitti) || !!this.cekilen?.birak || (!!this.sayac && !this.sayac.bitti)
   }
   get hareketli() {
     return this.duzen === 'tabla' && (this.kosuyor || (this.oynuyor && (this.acik || this.kipirdiyor)))
@@ -153,7 +171,18 @@ export class Benzetim {
   ilerle(dt: number) {
     if (this.duzen !== 'tabla') return
     const n = Math.max(1, Math.round(dt / ADIM))
-    for (let i = 0; i < n; i++) this.adim(dt / n)
+    for (let i = 0; i < n; i++) {
+      this.adim(dt / n)
+      this.kaydet(dt / n)
+    }
+    if (this.acik && !this.kayit && this.yerlesti) this.kayit = { tur: 'sarsma', t: 0, bitti: false, iz: Object.fromEntries(this.modeller.map((m) => [m, [[0, this.tepe[m]!.x]]])) }
+  }
+  private kaydet(h: number) {
+    const k = this.kayit
+    if (!k || k.bitti) return
+    k.t += h
+    k.bitti = k.t >= KAYIT[k.tur] - 1e-9
+    for (const [m, l] of Object.entries(k.iz) as [ModelId, [number, number][]][]) if (k.bitti || k.t - l.at(-1)![0] >= KAYIT.aralik - 1e-9) l.push([k.t, this.tepe[m]!.x])
   }
   /** Tablanın h saniye sonraki yeri ve hızı */
   private tablaYeri(h: number, yon: number): [number, number] {

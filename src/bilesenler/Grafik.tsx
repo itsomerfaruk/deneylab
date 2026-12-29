@@ -42,7 +42,7 @@ function EgikAd({ ad, a: [x1, y1], b: [x2, y2] }: { ad: string; a: [number, numb
 }
 
 /** Ölçüm noktalarını ve üstlerinden geçen doğruları çizen ortak grafik */
-export function Grafik({ baslik, x, y, seriler, eksendeAd, egikAd, dikey = [], yatay = [] }: {
+export function Grafik({ baslik, x, y, seriler, eksendeAd, egikAd, dikey = [], yatay = [], isaretler = [] }: {
   baslik: string
   x: GrafikEksen
   y: GrafikEksen
@@ -54,6 +54,8 @@ export function Grafik({ baslik, x, y, seriler, eksendeAd, egikAd, dikey = [], y
   /** Adıyla işaretlenen düşey ve yatay çizgiler (eş değerlik noktası, dış basınç) */
   dikey?: { x: number; ad: string }[]
   yatay?: { y: number; ad: string }[]
+  /** Eğri ile çizginin kesişimi gibi, adıyla gösterilen noktalar */
+  isaretler?: { x: number; y: number; ad: string }[]
 }) {
   const ALT = eksendeAd ? 84 : 56
   const H = 264 + ALT
@@ -124,6 +126,12 @@ export function Grafik({ baslik, x, y, seriler, eksendeAd, egikAd, dikey = [], y
                 {s.ad}
               </text>
             )}
+          </g>
+        ))}
+        {isaretler.map((n) => (
+          <g key={`${n.x}-${n.y}`}>
+            <circle cx={X(n.x)} cy={Y(n.y)} r="8" fill="none" stroke="#0f172a" strokeWidth="2.5" />
+            {n.ad && <text x={X(n.x) + 13} y={Y(n.y) + 16} fontSize="14" fontWeight="700" fill="#0f172a" stroke="#fff" strokeWidth="4" paintOrder="stroke">{n.ad}</text>}
           </g>
         ))}
       </svg>

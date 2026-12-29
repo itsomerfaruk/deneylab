@@ -23,6 +23,8 @@ export interface Tanecik {
   boy: number
   /** Buluşup başka bir türe dönüşecek eşi */
   es?: Tanecik
+  /** Hızın kendi katı (sıvıda yavaş, gazda hızlı) */
+  hizK?: number
   /** Yeri başkası belirliyorsa (kristal, levha) serbest gezmez */
   sabit?: boolean
   [k: string]: unknown
@@ -76,7 +78,10 @@ export class TanecikKutusu {
       }
     for (const t of l) if (!t.sabit) this.sinirla(t)
   }
+  /** Verilirse taneciği kendi bölgesinde tutar (sıvı, gaz, kabarcık); verilmezse sınır kutunun kenarıdır */
+  sinir: ((t: Tanecik) => void) | null = null
   private sinirla(t: Tanecik) {
+    if (this.sinir) return this.sinir(t)
     const r = this.turler[t.tur].r + 0.5
     if (t.x < r) (t.x = r), (t.vx = Math.abs(t.vx))
     if (t.x > this.en - r) (t.x = this.en - r), (t.vx = -Math.abs(t.vx))
@@ -102,8 +107,9 @@ export class TanecikKutusu {
       const k = 46 * Math.sqrt(dt)
       t.vx = (t.vx + (this.r() - 0.5) * k) * (1 - 0.9 * dt)
       t.vy = (t.vy + (this.r() - 0.5) * k) * (1 - 0.9 * dt)
-      t.x += t.vx * dt * this.hiz
-      t.y += t.vy * dt * this.hiz
+      const hiz = this.hiz * (t.hizK ?? 1)
+      t.x += t.vx * dt * hiz
+      t.y += t.vy * dt * hiz
       t.aci += (t.vx * dt) / 14
     }
     this.it(0.35)
@@ -176,6 +182,14 @@ export const molekul = (atomlar: [number, number, number, string, string?, strin
   }
 }
 const [OKSIJEN, HIDROJEN] = ['#e5484d', '#f8fafc']
+/** Havanın temsilcisi: iki atomlu azot molekülü */
+export const HAVA: TurCizimi = { r: 3.6, renk: '#a9b4c4', ciz: molekul([[-0.42, 0, 0.62, '#a9b4c4', 'N'], [0.42, 0, 0.62, '#a9b4c4', 'N']]) }
+/** Etanol: iki karbon, bir oksijen */
+export const ETANOL: TurCizimi = {
+  r: 4.9,
+  renk: '#3f4754',
+  ciz: molekul([[-0.86, 0.36, 0.24, '#f8fafc'], [-0.72, -0.42, 0.24, '#f8fafc'], [-0.12, -0.6, 0.24, '#f8fafc'], [0.92, 0.3, 0.26, '#f8fafc', 'H'], [-0.5, 0, 0.44, '#4b5563', 'C', '#fff'], [0.06, -0.1, 0.44, '#4b5563', 'C', '#fff'], [0.58, 0.12, 0.44, '#e5484d', 'O', '#fff']]),
+}
 /** Su: iki O–H bağı arasında 104,5° */
 export const SU: TurCizimi = {
   r: 4.3,

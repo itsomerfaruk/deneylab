@@ -92,7 +92,7 @@ export function kiskacYap(x: number, z: number, r: number) {
 }
 
 /** Geriye yatık ekranlı küçük masa ölçeri. yaz: yedi parçalı rakamlarla gösterir. */
-export function masaOlceri(ad: string, birim: string, o: { en?: number; renk?: string; hane?: number } = {}) {
+export function masaOlceri(ad: string, birim: string, o: { en?: number; /** Verilirse ekranda iki satır vardır; ikinci satırın birimi */ ikinci?: string } = {}) {
   const en = o.en ?? 9.4
   const g = new THREE.Group()
   const [boy, derin] = [6.6, 6.5]
@@ -115,11 +115,12 @@ export function masaOlceri(ad: string, birim: string, o: { en?: number; renk?: s
   const yuzBoy = Math.hypot(dz, dy)
   const kalin = 0.36
   on.add(kutu(en - 0.5, yuzBoy - 0.3, 0.12, 0.06, plastik('#26303d', 0.5, 0.3), 0, 0, kalin))
-  const [ew, eh] = [en - 1.3, 3.1]
+  const [ew, eh] = [en - 1.3, o.ikinci ? 3.9 : 3.1]
+  const ekranY = o.ikinci ? 0.62 : 0.7
   const [W, H] = [900, Math.round((900 * eh) / ew)]
   const { c, doku } = canliEkran(W, H)
-  on.add(kutu(ew + 0.25, eh + 0.25, 0.12, 0.05, plastik('#0c0f13', 0.25, 0.9), 0, 0.7, kalin + 0.05))
-  on.add(mesh(new THREE.PlaneGeometry(ew, eh), new THREE.MeshPhysicalMaterial({ map: doku, emissiveMap: doku, emissive: '#ffffff', emissiveIntensity: 0.62, roughness: 0.25, clearcoat: 0.4 }), 0, 0.7, kalin + 0.125))
+  on.add(kutu(ew + 0.25, eh + 0.25, 0.12, 0.05, plastik('#0c0f13', 0.25, 0.9), 0, ekranY, kalin + 0.05))
+  on.add(mesh(new THREE.PlaneGeometry(ew, eh), new THREE.MeshPhysicalMaterial({ map: doku, emissiveMap: doku, emissive: '#ffffff', emissiveIntensity: 0.62, roughness: 0.25, clearcoat: 0.4 }), 0, ekranY, kalin + 0.125))
   const adY = -yuzBoy / 2 + 0.95
   const etiket = mesh(new THREE.PlaneGeometry(en - 1.3, 0.95), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: tuval(810, 95, (k, w, h) => {
     k.fillStyle = '#f2f6fb'
@@ -138,25 +139,32 @@ export function masaOlceri(ad: string, birim: string, o: { en?: number; renk?: s
   return {
     grup: g,
     /** null: ekran boş */
-    yaz(metin: string | null) {
-      const im = String(metin)
+    yaz(metin: string | null, alt?: string) {
+      const im = `${metin}/${alt}`
       if (im === son) return
       son = im
       c.fillStyle = '#b9c9b4'
       c.fillRect(0, 0, W, H)
-      if (metin !== null) {
-        const [bw, bh] = [128, Math.min(270, H * 0.7)]
-        const n = metin.replace('.', '').length
-        c.font = `800 96px ${YAZI}`
-        const birimEn = c.measureText(birim).width
-        const top = n * bw * 1.3
-        const k = Math.min(1, (W - 90 - birimEn) / top)
-        sayiYaz(c, metin, 46, (H - bh) / 2, bw * k, bh, '#141d18', 'rgba(20,29,24,.07)')
+      const satir = (m: string, br: string, y0: number, boy: number, yaziPx: number) => {
+        const [bw, bh] = [boy * 0.62, boy * 0.72]
+        const n = m.replace(/[.]/, '').length
+        c.font = `800 ${yaziPx}px ${YAZI}`
+        const birimEn = c.measureText(br).width
+        const k = Math.min(1, (W - 90 - birimEn) / (n * bw * 1.3))
+        const y = y0 + (boy - bh) / 2
+        const son = o.ikinci ? W - 60 - birimEn - n * bw * k * 1.3 : 46
+        sayiYaz(c, m, son, y, bw * k, bh, '#141d18', 'rgba(20,29,24,.06)')
         c.fillStyle = '#141d18'
         c.textAlign = 'right'
         c.textBaseline = 'alphabetic'
-        c.fillText(birim, W - 34, (H + bh) / 2)
+        c.fillText(br, W - 34, y + bh)
       }
+      if (metin !== null && o.ikinci) {
+        satir(metin, birim, 0, H / 2, 82)
+        satir(alt ?? '', o.ikinci, H / 2, H / 2, 82)
+        c.fillStyle = 'rgba(20,29,24,.35)'
+        c.fillRect(24, H / 2 - 2, W - 48, 4)
+      } else if (metin !== null) satir(metin, birim, 0, Math.min(H, 380), 96)
       doku.needsUpdate = true
     },
   }

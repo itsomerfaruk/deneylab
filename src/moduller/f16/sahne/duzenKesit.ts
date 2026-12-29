@@ -5,6 +5,7 @@ import type { Duzen } from '@/sahne3b/SahneTuvali'
 import type { Benzetim, Nokta } from '../benzetim'
 import { ODAK_KM } from '../fizik'
 import { Isaret, fbm, gurultu, karistir, pikselDoku, rozet, yumusak, type Renk } from './arazi'
+import { duvarDevami } from './duvar'
 import { FAY, KESIT, fayX, kesitYeri } from './yerlesim'
 
 const { olcek, x0, x1, dip, derin, on, taban } = KESIT
@@ -191,7 +192,7 @@ export function kesitDuzeni(): Duzen<Benzetim> {
   golgeli(altlik)
   const yer = golge(en * 1.15, derin * 1.5, 0.6, 0.55)
   yer.position.z = on - derin / 2
-  grup.add(altlik, yer, blokYap())
+  grup.add(altlik, yer, blokYap(), duvarDevami())
   const isaretler = (Object.keys(NOKTALAR) as Nokta[]).map((id) => {
     const i = new Isaret((c, ne) => (ne === 'odak' ? yildiz(c) : ne === 'merkez' ? hedef(c) : rozet(c, ne, '#ffffff')), 2.6, 30)
     i.o.position.copy(NOKTALAR[id].yer)
@@ -208,7 +209,7 @@ export function kesitDuzeni(): Duzen<Benzetim> {
   for (const d of [0, 5, 10, 15]) grup.add(mesh(new THREE.BoxGeometry(1.3, 0.16, 0.05), cm, x0 * olcek + 0.65, kesitYeri(0, d).y, on + 0.06))
 
   const n = kose(x0 * olcek - 0.6, x1 * olcek + 0.6, taban + (dip + 1.4) * olcek, on, on)
-  n.push(new THREE.Vector3(0, taban + (dip + 1.4) * olcek, on - derin))
+  n.push(...kose(x0 * olcek, x0 * olcek + 14, taban + (dip + 3) * olcek, on - derin, on - derin, taban))
   return {
     grup,
     guncelle(b, { pxCm }) {

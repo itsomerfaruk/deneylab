@@ -5,6 +5,7 @@ import type { Benzetim } from '../benzetim'
 import { mm, modelAdi } from '../bicim'
 import { ALTLIK_PAYI, MODELLER, seritEgrisi, type ModelId } from '../fizik'
 import { algilayiciYap } from './algilayici'
+import { duvarDevami } from './duvar'
 import { dipYukseklik, modelYap, seritYap } from './model'
 import { tablaYap } from './tabla'
 import { CAPRAZ, DIREK_Z, GOVDE, MODEL_X, MODEL_Z, PLAKA, TABLA } from './yerlesim'
@@ -64,7 +65,7 @@ export function tablaDuzeni(): Duzen<Benzetim> {
   const grup = new THREE.Group()
   const hat = new THREE.Group()
   hat.rotation.y = CAPRAZ
-  grup.add(hat)
+  grup.add(hat, duvarDevami())
   const tabla = tablaYap()
   hat.add(tabla.sabit, tabla.hareketli)
   const kurulan = new Map<ModelId, { m: ReturnType<typeof modelYap>; a: THREE.Group; ar: ReturnType<typeof aralikYap> }>()
@@ -112,7 +113,8 @@ export function tablaDuzeni(): Duzen<Benzetim> {
     kadraj(b, oran) {
       hat.updateWorldMatrix(true, false)
       const dunya = (n: THREE.Vector3[]) => n.map((p) => p.applyMatrix4(hat.matrixWorld))
-      const enYuksek = Math.max(...b.modeller.map(tepeY)) + (oran < 1.45 ? 6.6 : 5.2)
+      // Üstteki ad, dar ve basık sahnede de kareye sığar
+      const enYuksek = Math.max(...b.modeller.map(tepeY)) + (oran > 2 ? 8 : oran < 1.45 ? 6.6 : 5.2)
       const tek = b.modeller.length === 1
       // Tek modelde yakın görünüm izolatörü ve sönümleyiciyi, üç modelde şeritleri gösterir
       if (b.yakin && tek) return { n: dunya(kose(-9.5, 9.5, TABLA.ust + 14, -3, 8, TABLA.ust - 1)), egim: 0.3 }

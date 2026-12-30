@@ -16,7 +16,7 @@ export class Kabarciklar {
     for (const x of [m, cizgi])
       x.onBeforeCompile = (s) => {
         s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', `#include <opaque_fragment>
-          float kn=1.-abs(dot(normalize(vNormal),normalize(vViewPosition))); float kk=smoothstep(.4,.96,kn); gl_FragColor.a*=mix(.3,1.9,kk); gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.93,.98,1.),kk*.55);`)
+          float kn=1.-abs(dot(normalize(vNormal),normalize(vViewPosition))); float kk=smoothstep(.4,.96,kn); gl_FragColor.a*=mix(.3,1.9,kk); gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.93,.98,1.),kk*.55); gl_FragColor.rgb*=mix(1.,.45,smoothstep(.93,.995,kn));`)
       }
     const r = rastgele(91)
     const [n, k] = [ayar.adet ?? 90, ayar.kucukAdet ?? 220]

@@ -1,5 +1,7 @@
 import * as THREE from 'three'
+import { inceCidar } from './cam'
 import { YAZI, golge, tuval } from './dokular'
+import { SIRA } from './kap'
 import { canliEkran, golgeli, krom, kutu, mesh, plastik, sayiYaz, silY, silZ } from './parca'
 
 /** Kimya laboratuvarının ortak aletleri (cm). Tasarımlar bizimdir, marka taşımaz. */
@@ -185,4 +187,99 @@ export function elektrotYap(tur: 'ph' | 'iletkenlik', boy = 13) {
   }
   g.add(silY(0.72, 3.2, plastik(tur === 'ph' ? '#1f5fbf' : '#8a2f3c', 0.4, 0.5), 0, boy + 1.4, 0, 0.62), silY(0.3, 1.3, plastik('#15191f', 0.6), 0, boy + 3.4, 0, 0.22))
   return golgeli(g)
+}
+
+/** Yuvarlak sayısal basınçölçer; alt ucu bağlantı rakorudur */
+export function basincOlcer(birim = 'kPa') {
+  const g = new THREE.Group()
+  g.add(silY(0.62, 1.6, krom(0.28, '#d6c08a'), 0, 0.8, 0), silY(0.95, 0.7, krom(0.28, '#d6c08a'), 0, 0.9, 0, 0.95, 6))
+  const y = 4.9
+  g.add(silZ(3.7, 2.2, krom(0.2, '#ccd2d9'), 0, y, 0, 3.7, 72), silZ(3.4, 0.2, plastik('#1c222b', 0.45, 0.4), 0, y, 1.12, 3.3, 72))
+  const [W, H] = [640, 330]
+  const { c, doku } = canliEkran(W, H)
+  g.add(kutu(5.2, 2.75, 0.14, 0.05, plastik('#07090c', 0.2, 1), 0, y + 0.25, 1.2))
+  g.add(mesh(new THREE.PlaneGeometry(4.95, 2.55), new THREE.MeshPhysicalMaterial({ map: doku, emissiveMap: doku, emissive: '#ffffff', emissiveIntensity: 0.62, roughness: 0.25 }), 0, y + 0.25, 1.29))
+  const ad = mesh(new THREE.PlaneGeometry(3.2, 0.7), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: tuval(384, 84, (k, w, h) => {
+    k.fillStyle = '#eef2f7'
+    k.font = `800 60px ${YAZI}`
+    k.textAlign = 'center'
+    k.textBaseline = 'middle'
+    k.fillText('BASINÇ', w / 2, h / 2 + 3)
+  }) }), 0, y - 1.85, 1.24)
+  g.add(ad)
+  golgeli(g)
+  let son = ''
+  return {
+    grup: g,
+    yaz(p: number) {
+      const s = p.toFixed(1)
+      if (s === son) return
+      son = s
+      c.fillStyle = '#b9c9b4'
+      c.fillRect(0, 0, W, H)
+      const bw = s.length > 4 ? 92 : 110
+      sayiYaz(c, s, W - 150 - s.replace('.', '').length * bw * 1.3, 62, bw, 206, '#141d18', '')
+      c.fillStyle = '#141d18'
+      c.font = `800 66px ${YAZI}`
+      c.textAlign = 'right'
+      c.textBaseline = 'alphabetic'
+      c.fillText(birim, W - 14, 268)
+      doku.needsUpdate = true
+    },
+  }
+}
+
+/** Kabın üstüne yapıştırılmış, sıvının adını yazan etiket */
+export function kapEtiketi(yazi: string, en: number, boy: number, r: number) {
+  const aci = en / r
+  return new THREE.Mesh(
+    new THREE.CylinderGeometry(r, r, boy, 32, 1, true, -aci / 2, aci),
+    new THREE.MeshStandardMaterial({ roughness: 0.6, map: tuval(512, Math.round((512 * boy) / en), (c, w, h) => {
+      c.fillStyle = '#fbfaf4'
+      c.fillRect(0, 0, w, h)
+      c.strokeStyle = '#1d4f91'
+      c.lineWidth = 10
+      c.strokeRect(12, 12, w - 24, h - 24)
+      c.fillStyle = '#12233b'
+      c.font = `800 ${yazi.length > 4 ? 96 : 130}px ${YAZI}`
+      c.textAlign = 'center'
+      c.textBaseline = 'middle'
+      c.fillText(yazi, w / 2, h / 2 + 6)
+    }) }),
+  )
+}
+
+/** Isıtıcılı su banyosu: cam tekne, içinde su, yanında sıcaklık göstergesi. Kabın duracağı yükseklik `taban`. */
+export function suBanyosu(keskin: THREE.CubeTexture, [en, derin, boy]: [number, number, number] = [21, 15, 8.4], suBoy = 5.6) {
+  const grup = new THREE.Group()
+  const taban = new THREE.Group()
+  taban.add(kutu(en + 1.6, 3.2, derin + 1.6, 0.5, plastik('#e8eaed', 0.4, 0.4), 0, 1.7, 0), kutu(en - 1, 0.3, derin - 1, 0.1, krom(0.4, '#b9bec5'), 0, 3.4, 0))
+  golgeli(taban)
+  grup.add(taban, golge(en * 1.4, derin * 1.5, 0.6, 0.5))
+  const A = 3.5
+  const duvar = (w: number, x: number, z: number, d: number) => {
+    const m = mesh(new THREE.PlaneGeometry(w, boy), inceCidar(keskin, 'on', { yansima: 0.9, kenar: 0.35 }), x, A + boy / 2, z)
+    ;(m.material as THREE.ShaderMaterial).side = THREE.DoubleSide
+    m.rotation.y = d
+    m.renderOrder = z > 0 ? SIRA.on + 1 : SIRA.arka
+    grup.add(m)
+  }
+  duvar(en, 0, derin / 2, 0)
+  duvar(en, 0, -derin / 2, 0)
+  duvar(derin, -en / 2, 0, Math.PI / 2)
+  duvar(derin, en / 2, 0, Math.PI / 2)
+  const cerceve = plastik('#2b323d', 0.5, 0.2)
+  for (const z of [-1, 1]) grup.add(kutu(en + 0.7, 0.5, 0.6, 0.2, cerceve, 0, A + boy, (z * derin) / 2))
+  for (const x of [-1, 1]) grup.add(kutu(0.6, 0.5, derin, 0.2, cerceve, (x * en) / 2, A + boy, 0))
+  const banyo = mesh(new THREE.BoxGeometry(en - 0.2, suBoy, derin - 0.2), new THREE.MeshPhysicalMaterial({ color: '#9fd3e4', transparent: true, opacity: 0.32, roughness: 0.04, clearcoat: 1, depthWrite: false }), 0, A + suBoy / 2 + 0.05, 0)
+  banyo.renderOrder = SIRA.on
+  grup.add(banyo)
+  const olcer = masaOlceri('BANYO', '°C', { en: 8.4 })
+  const x = en / 2 + 5.9
+  olcer.grup.position.set(x, 0, 6)
+  olcer.grup.rotation.y = -0.2
+  const uc = boru([[en / 2 - 2.1, A + 1, 3], [en / 2 - 2.1, A + boy + 1.4, 3], [en / 2 - 0.1, A + boy + 3, 3.4], [x - 1.4, 9, 1], [x + 0.2, 2, 2.4]], 0.17, krom(0.35, '#b7bdc5'))
+  uc.castShadow = true
+  grup.add(olcer.grup, uc)
+  return { grup, taban: A + 0.12, yaz: (t: number) => olcer.yaz(t.toFixed(1)) }
 }

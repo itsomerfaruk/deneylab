@@ -11,7 +11,8 @@ Deprem ve Rezonans (F16) da fizik öğretmenince onaylandı ve `main` dalında a
 Beş kimya senaryosunun (K4, K14, K6, K21, K23) hepsi kimya öğretmenince onaylandı ve `main` dalında (30 Aralık 2026).
 Titrasyon Ustası (K21) `main` dalında açık (30 Aralık 2026); kimya öğretmeninin son kontrolü bekleniyor.
 Dağda Çay Demlemek (K6) `main` dalında açık (30 Aralık 2026); kimya öğretmeninin son kontrolü bekleniyor.
-**Sıradaki iş:** Kalan kimya simülasyonlarının kodlanması; tek sohbette, sırayla: K14, K4, K23. Prompt `docs/promptlar/kimya.md` içinde.
+Kristal Bahçesi (K14) `main` dalında açık (30 Aralık 2026); kimya öğretmeninin son kontrolü bekleniyor.
+**Sıradaki iş:** Kalan kimya simülasyonlarının kodlanması; tek sohbette, sırayla: K4, K23. Prompt `docs/promptlar/kimya.md` içinde.
 **Ondan sonra:** Biyoloji senaryoları (ders başına bir sohbet, `docs/PROJE.md` bölüm 12). Simülasyonların kodlanması öğretmen onayından sonradır.
 Teker teker; biri yayına girmeden ötekine başlanmaz.
 
@@ -110,7 +111,14 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
   - [x] `main` ile birleştirme (30 Aralık 2026)
   - [ ] Proje sahibinin denemesi
   - [ ] Kimya öğretmeninin son kontrolü
-- [ ] Kristal Bahçesi (K14)
+- [x] Kristal Bahçesi (K14): yayında, **kimya öğretmeninin son kontrolü bekleniyor**
+  - [x] Hesaplar ve testleri (`src/moduller/k14/fizik.ts`, `benzetim.ts`)
+  - [x] 3B sahne: 400 mL beher, ısıtıcılı karıştırıcı, terazi, süzme takımı, iletkenlik lambası, kristaller, basınçölçerli 1 L PET şişe (`src/moduller/k14/sahne/`)
+  - [x] Görünümün üç ekran boyutunda denetlenmesi (yapay zekâ; `docs/PROJE.md` bölüm 22'deki istisna)
+  - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
+  - [x] `main` ile birleştirme (30 Aralık 2026)
+  - [ ] Proje sahibinin denemesi
+  - [ ] Kimya öğretmeninin son kontrolü
 - [ ] Molekül Atölyesi (K4)
 - [ ] Çinko-Bakır Pili (K23)
 - [ ] Kalan simülasyonlar. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar

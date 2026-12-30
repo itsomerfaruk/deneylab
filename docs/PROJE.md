@@ -378,3 +378,17 @@ Simülasyon yayında; **kimya öğretmeninin son kontrolü bekleniyor.**
 - **Tanecikler:** Gaz taneciklerinin sayısı basınçla orantılıdır (açık kapta 5 kPa, kapalı şişede 0,8 kPa başına bir tanecik). Kabarcığın içinde yalnızca bütün H₂O molekülleri vardır.
 - **Manzaralar** (kıyı, yayla, dağ kampı) kodla boyanır, odak dışıdır ve gerçek bir yer değildir.
 - **Ortak parçalara eklenenler:** kaynama kabarcıkları ve buhar (`src/sahne3b/kaynama.ts`), iki satırlı masa ölçeri, grafikte adıyla işaretlenen nokta.
+
+## 25. K14 kodlanırken alınan kararlar (30 Aralık 2026)
+
+Simülasyon yayında; **kimya öğretmeninin son kontrolü bekleniyor.**
+
+- **Ok, kapta olandan çıkar:** Benzetim her an "çözünüyor", "kristal oluşuyor", "doymuş" veya "katı yok" der; denklemin yönü ve oku bundan yazılır. Çift yönlü okun açıklaması,
+  ok ilk göründüğünde çıkar ve kalır.
+- **Doymuş çözeltide** tanecik görünümünde bir iyon kristalden ayrılırken aynı türden biri katılır; kristalin büyüklüğü değişmez. Su molekülleri çizilmez, bu ekranda yazar.
+- **Görev 1:** Önce dökülür, karıştırılır, sonra iletkenlik ölçülür ve kalan katı süzülüp tartılır. "Daha uzun karıştır" ve "Katıyı ez" sonrasında "Dipteki katı yine azalmadı" yazar.
+- **Görev 2'deki toplam kütleler** (130 g KNO₃, 50 g NaCl, 15 g seryum sülfat) bizim seçimimizdir: 60 °C'ta da dipte katı kalsın diye.
+- **Görev 4:** 34 °C'lik tepe sıcaklığı ve 80 g'lık sulu kristal, senaryodaki ısı ve kütle bağıntılarından hesaplanır (`fizik.ts`). "Yeniden hazırla" ile deney yinelenebilir.
+- **Görev 5:** Kapak, zorunlu beş ölçüm bitince ve 20 °C ile 4 atm'de açılır. Açıkken kamera kabarcıklara yaklaşır.
+- **Isıtıcının üstü siyah seramiktir;** beyaz ve renksiz kristaller ancak böyle seçiliyor.
+- **Ortak parçalara eklenenler:** kutulara ayırma (`src/bilesenler/KutulaAyirma.tsx`), su banyosu, yuvarlak basınçölçer ve kap etiketi (`src/sahne3b/labAletleri.ts`).

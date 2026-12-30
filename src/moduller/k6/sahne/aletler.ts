@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import { YAZI, firca, golge, tuval } from '@/sahne3b/dokular'
-import { canliEkran, golgeli, krom, kutu, mesh, plastik, sayiYaz, silY, silZ } from '@/sahne3b/parca'
+import { golgeli, krom, kutu, mesh, plastik, silY, silZ } from '@/sahne3b/parca'
 
 /** Tek gözlü elektrikli ocak: cam seramik yüzey, altında kızaran halka */
 export function ocakYap(en = 28, derin = 27) {
@@ -39,66 +39,6 @@ export function ocakYap(en = 28, derin = 27) {
       dugme.rotation.z = guc === 0 ? 0 : guc === 1000 ? 1.15 : -1.15
     },
   }
-}
-
-/** Yuvarlak sayısal basınçölçer; alt ucu bağlantı rakorudur */
-export function basincOlcer(birim = 'kPa') {
-  const g = new THREE.Group()
-  g.add(silY(0.62, 1.6, krom(0.28, '#d6c08a'), 0, 0.8, 0), silY(0.95, 0.7, krom(0.28, '#d6c08a'), 0, 0.9, 0, 0.95, 6))
-  const y = 4.9
-  g.add(silZ(3.7, 2.2, krom(0.2, '#ccd2d9'), 0, y, 0, 3.7, 72), silZ(3.4, 0.2, plastik('#1c222b', 0.45, 0.4), 0, y, 1.12, 3.3, 72))
-  const [W, H] = [640, 330]
-  const { c, doku } = canliEkran(W, H)
-  g.add(kutu(5.2, 2.75, 0.14, 0.05, plastik('#07090c', 0.2, 1), 0, y + 0.25, 1.2))
-  g.add(mesh(new THREE.PlaneGeometry(4.95, 2.55), new THREE.MeshPhysicalMaterial({ map: doku, emissiveMap: doku, emissive: '#ffffff', emissiveIntensity: 0.62, roughness: 0.25 }), 0, y + 0.25, 1.29))
-  const ad = mesh(new THREE.PlaneGeometry(3.2, 0.7), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: tuval(384, 84, (k, w, h) => {
-    k.fillStyle = '#eef2f7'
-    k.font = `800 60px ${YAZI}`
-    k.textAlign = 'center'
-    k.textBaseline = 'middle'
-    k.fillText('BASINÇ', w / 2, h / 2 + 3)
-  }) }), 0, y - 1.85, 1.24)
-  g.add(ad)
-  golgeli(g)
-  let son = ''
-  return {
-    grup: g,
-    yaz(p: number) {
-      const s = p.toFixed(1)
-      if (s === son) return
-      son = s
-      c.fillStyle = '#b9c9b4'
-      c.fillRect(0, 0, W, H)
-      const bw = s.length > 4 ? 92 : 110
-      sayiYaz(c, s, W - 150 - s.replace('.', '').length * bw * 1.3, 62, bw, 206, '#141d18', '')
-      c.fillStyle = '#141d18'
-      c.font = `800 66px ${YAZI}`
-      c.textAlign = 'right'
-      c.textBaseline = 'alphabetic'
-      c.fillText(birim, W - 14, 268)
-      doku.needsUpdate = true
-    },
-  }
-}
-
-/** Kabın üstüne yapıştırılmış, sıvının adını yazan etiket */
-export function kapEtiketi(yazi: string, en: number, boy: number, r: number) {
-  const aci = en / r
-  return new THREE.Mesh(
-    new THREE.CylinderGeometry(r, r, boy, 32, 1, true, -aci / 2, aci),
-    new THREE.MeshStandardMaterial({ roughness: 0.6, map: tuval(512, Math.round((512 * boy) / en), (c, w, h) => {
-      c.fillStyle = '#fbfaf4'
-      c.fillRect(0, 0, w, h)
-      c.strokeStyle = '#1d4f91'
-      c.lineWidth = 10
-      c.strokeRect(12, 12, w - 24, h - 24)
-      c.fillStyle = '#12233b'
-      c.font = `800 ${yazi.length > 4 ? 96 : 130}px ${YAZI}`
-      c.textAlign = 'center'
-      c.textBaseline = 'middle'
-      c.fillText(yazi, w / 2, h / 2 + 6)
-    }) }),
-  )
 }
 
 /** Çelik düdüklü tencere: kapak kolu, ayar valfi ve basınç göstergesi */

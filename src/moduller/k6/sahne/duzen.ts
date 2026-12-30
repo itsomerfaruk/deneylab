@@ -3,14 +3,14 @@ import { inceCidar } from '@/sahne3b/cam'
 import { golge } from '@/sahne3b/dokular'
 import { SIRA, Sivi, camKap, hacimOlcegi } from '@/sahne3b/kap'
 import { Bugu, Kabarciklar } from '@/sahne3b/kaynama'
-import { egriBoru, masaOlceri } from '@/sahne3b/labAletleri'
-import { golgeli, kose, krom, kutu, mesh, plastik, silY } from '@/sahne3b/parca'
+import { basincOlcer, egriBoru, kapEtiketi, masaOlceri, suBanyosu } from '@/sahne3b/labAletleri'
+import { golgeli, kose, krom, mesh, plastik, silY } from '@/sahne3b/parca'
 import type { Duzen } from '@/sahne3b/SahneTuvali'
 import { kapHacmi } from '@/kutuphane/kapHacmi'
 import type { DuzenId } from '../baslangic'
 import type { Benzetim } from '../benzetim'
 import { YUKSEKLIKLER, demlenme, havaBasinci, kaynamaSicakligi } from '../fizik'
-import { basincOlcer, dudukluYap, elPompasi, kapEtiketi, ocakYap } from './aletler'
+import { dudukluYap, elPompasi, ocakYap } from './aletler'
 import { manzaraYap } from './manzara'
 import { BARDAK, BEHER, CAY, DUDUKLU, OCAK_UST, SISE } from './yerlesim'
 
@@ -125,31 +125,9 @@ const caydanlik: Kur = (keskin) => {
 
 const sise: Kur = (keskin) => {
   const grup = new THREE.Group()
-  // Isıtıcılı su banyosu: cam tekne, dibinde ısıtma levhası
-  const [en, derin, boy] = [21, 15, 8.4]
-  const taban = new THREE.Group()
-  taban.add(kutu(en + 1.6, 3.2, derin + 1.6, 0.5, plastik('#e8eaed', 0.4, 0.4), 0, 1.7, 0), kutu(en - 1, 0.3, derin - 1, 0.1, krom(0.4, '#b9bec5'), 0, 3.4, 0))
-  golgeli(taban)
-  grup.add(taban, golge(en * 1.4, derin * 1.5, 0.6, 0.5))
-  const A = 3.5
-  const duvar = (w: number, x: number, z: number, d: number) => {
-    const m = mesh(new THREE.PlaneGeometry(w, boy), inceCidar(keskin, 'on', { yansima: 0.9, kenar: 0.35 }), x, A + boy / 2, z)
-    ;(m.material as THREE.ShaderMaterial).side = THREE.DoubleSide
-    m.rotation.y = d
-    m.renderOrder = z > 0 ? SIRA.on + 1 : SIRA.arka
-    grup.add(m)
-  }
-  duvar(en, 0, derin / 2, 0)
-  duvar(en, 0, -derin / 2, 0)
-  duvar(derin, -en / 2, 0, Math.PI / 2)
-  duvar(derin, en / 2, 0, Math.PI / 2)
-  const cerceve = plastik('#2b323d', 0.5, 0.2)
-  for (const z of [-1, 1]) grup.add(kutu(en + 0.7, 0.5, 0.6, 0.2, cerceve, 0, A + boy, (z * derin) / 2))
-  for (const x of [-1, 1]) grup.add(kutu(0.6, 0.5, derin, 0.2, cerceve, (x * en) / 2, A + boy, 0))
-  const banyo = mesh(new THREE.BoxGeometry(en - 0.2, 5.6, derin - 0.2), new THREE.MeshPhysicalMaterial({ color: '#9fd3e4', transparent: true, opacity: 0.32, roughness: 0.04, clearcoat: 1, depthWrite: false }), 0, A + 2.85, 0)
-  banyo.renderOrder = SIRA.on
-  grup.add(banyo)
-
+  const banyo = suBanyosu(keskin)
+  const A = banyo.taban - 0.12
+  grup.add(banyo.grup)
   const kap = new THREE.Group()
   kap.position.set(0, A + 0.12, 0)
   const cam = camKap(keskin, { dis: SISE.dis, ic: SISE.ic, agiz: 0.22, kenar: 0.75, renk: '#7f9aa6' })
@@ -169,12 +147,6 @@ const sise: Kur = (keskin) => {
     kap.add(e)
   }
   grup.add(kap)
-  const banyoOlcer = masaOlceri('BANYO', '°C', { en: 8.4 })
-  banyoOlcer.grup.position.set(16.4, 0, 6)
-  banyoOlcer.grup.rotation.y = -0.2
-  const uc = egriBoru([[8.4, A + 1, 3], [8.4, A + boy + 1.4, 3], [10.4, A + boy + 3, 3.4], [15, 9, 1], [16.6, 2, 2.4]], 0.17, krom(0.35, '#b7bdc5'))
-  uc.castShadow = true
-  grup.add(banyoOlcer.grup, uc)
   const n = [...kose(-11.6, 12, 29.6, -4, 8.2, 0), ...kose(12, 21, 6, 3, 9)]
   return {
     grup,
@@ -182,7 +154,7 @@ const sise: Kur = (keskin) => {
       sivi.yaz(b.sise.miktar)
       for (const [k, e] of Object.entries(etiketler)) e.visible = k === b.sise.sivi
       basinc.yaz(b.siseBasinc)
-      banyoOlcer.yaz(b.siseSicaklik.toFixed(1))
+      banyo.yaz(b.siseSicaklik)
     },
     kadraj: (_b, oran) => ({ n, egim: oran < 1 ? 0.34 : 0.22 }),
     adlar: () => ({}),

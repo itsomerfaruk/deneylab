@@ -426,3 +426,12 @@ Proje sahibi ve kimya öğretmeni bitmiş simülasyonu 30 Aralık 2026'da onayla
 - **Bilinen ayrıntı:** 250 mL'lik beherdeki 100 mL çözeltiye çinko levhanın yalnızca yaklaşık 2,8 cm'si batar; bu bölüm yaklaşık 5,9 g'dır. Senaryoda 1072 saatte 6,54 g
   azalıyor; bu, batan bölümün tamamından fazladır. Sahnede batan bölüm iyice incelir ama yok olmaz. Onayda değişiklik istenmedi; sayılar senaryodaki gibidir.
 - **Derişim karşılaştırması** isteğe bağlı, kapalı bir bölümdedir; açılınca yeni pil kurulur, kapatılınca ömür deneyi baştan başlar.
+
+## 28. Biyoloji senaryoları yazılırken uyulacak kurallar (30 Aralık 2026)
+
+- **Sıra:** B17, B4, B8, B26, B13. Prompt ve notlar `docs/promptlar/biyoloji.md` içindedir.
+- **Proje sahibinin kararı:** Beş senaryo ve beş öğretmen onay dosyası tek sohbette, ara onay beklenmeden hazırlanır. Biçim, onaylı kimya senaryolarının biçimidir.
+- **Onay sırası değişmez:** Senaryolar `biyoloji-senaryolar` dalında bekler. Biyoloji öğretmeni onaylayınca ana dalla birleştirilir; kodlama ondan sonra başlar.
+- **Sağlık:** Teşhis, tedavi, ilaç adı, doz veya kişisel sağlık yorumu yok. Hastalığı olan öğrenciyi rahatsız edecek dil kullanılmaz.
+- **Görüntü:** Kan yalnızca damarın ve organın içinde görünür. Ameliyat, yara ve kanlı avlanma görüntüsü yok.
+- **B26:** "Tedaviyi yarıda bırakmak direnci artırır" cümlesi bilimsel olarak tartışmalıdır; haritadaki "tedaviyi yarıda keser" fikri senaryoda yeniden değerlendirilir.

@@ -448,3 +448,5 @@ Beşi de taslaktır; **biyoloji öğretmeninin onayı bekleniyor.** Ayrıntı: `
   geçmediği için isteğe bağlı kartta. Dengede iki yöndeki geçiş ayrı ayrı sayılır (80 ve 80). Patates kütleleri yayımlanmış bir üniversite ders sorusundandır.
 - **B8:** Türler kızılgeyik ve kurttur (Kuzeybatı Anadolu'da birlikte yaşadıkları yayımlanmış); orman kurgudur ve sayılar bizim modelimizden gelir, bu ekranda yazar.
   Kurtlar gidince geyik 1000'den 3450'ye çıkar, sonra iner. Süksesyon simülasyonda yok, derste işlenir. Yalnızca enerji piramidi kurulur; %10 aktarım "yaklaşık ve ortalama" diye verilir.
+- **B26:** Haritadaki "tedaviyi yarıda keser" fikri kaldırıldı; direnci artırdığı yönündeki cümle tartışmalı (Llewelyn ve ark., 2017). Yerine virüse karşı gereksiz antibiyotik
+  kullanımı kondu. Direncin önceden var olduğu, kopya kap deneyiyle gösterilir. İlaç adı, miktar, süre ve bakteri üretme yöntemi hiçbir yerde yazmaz.

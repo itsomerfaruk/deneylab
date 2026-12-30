@@ -176,7 +176,51 @@ def b8(s: Senaryo):
         s.ara(satir(ad, f"{yaz(10000 / 10 ** i)} kJ", f"{10 ** i} birim"))
 
 
-SENARYOLAR = {"b17": b17, "b4": b4, "b8": b8}
+def bakteri(nesil: int, antibiyotik: bool = True, duyarli=999_990.0, direncli=10.0, sinir=1_000_000):
+    """(duyarlı, dirençli) dizisi. Antibiyotikte duyarlılar her nesilde onda birine iner, dirençliler ikiye katlanır."""
+    cikti = [(duyarli, direncli)]
+    for _ in range(nesil):
+        if antibiyotik:
+            duyarli *= 2 * 0.05
+            if duyarli < 0.5:
+                duyarli = 0.0
+        else:
+            duyarli *= 2
+        direncli *= 2
+        t = duyarli + direncli
+        if t > sinir:
+            duyarli, direncli = duyarli * sinir / t, direncli * sinir / t
+        cikti.append((duyarli, direncli))
+    return cikti
+
+
+def b26(s: Senaryo):
+    def oran(u, r):
+        o = 100 * r / (u + r)
+        return f"%{yaz(o, 3 if o < 0.01 else 1 if o < 1 or 99 < o < 99.95 else 0)}"
+
+    var, yok = bakteri(20), bakteri(20, antibiyotik=False)
+    for n in (0, 2, 4, 6, 10, 17, 20):
+        u, r = (round(x) for x in var[n])
+        s.ara(satir(n, yaz(u + r), yaz(u), yaz(r), oran(u, r)))
+    for n in (0, 20):
+        u, r = (round(x) for x in yok[n])
+        s.ara(satir(n, yaz(u + r), yaz(u), yaz(r), oran(u, r)))
+    toplam = [round(u) + round(r) for u, r in var]
+    s.dogru(min(toplam) == 260 and toplam.index(260) == 4, "en düşük toplam 4. nesilde 260")
+    s.dogru(toplam.index(1_000_000, 1) == 17, "kap 17. nesilde dolar")
+    ikinci = bakteri(20, duyarli=0.0, direncli=1_000_000.0)
+    s.dogru(min(u + r for u, r in ikinci) == 1_000_000, "ikinci verilişte sayı düşmez")
+    s.ara("| İlk kez verildi (Görev 3) | %0,001 | 1\u00a0000\u00a0000 | 260 |".replace("\u00a0", " "))
+    # Görev 5: günde iki nesil
+    for gun, virus in ((0, 100), (2, 1000), (5, 100), (8, 1)):
+        s.ara(satir(gun, f"{virus} birim", f"{virus} birim", oran(*yok[2 * gun]), oran(*var[2 * gun])))
+    s.ara(f"10 × {yaz(2 ** 17)} = {yaz(10 * 2 ** 17)}")
+    # Görev 2: kopyaların hepsinde aynı koloniler
+    s.dogru(s.metin.count("| Var | 3 | 17, 42, 88 |") == 3, "üç kopyada aynı koloniler")
+
+
+SENARYOLAR = {"b17": b17, "b4": b4, "b8": b8, "b26": b26}
 
 if __name__ == "__main__":
     secilen = [a.lower() for a in sys.argv[1:]] or list(SENARYOLAR)

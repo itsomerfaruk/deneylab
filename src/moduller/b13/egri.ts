@@ -102,22 +102,28 @@ export function kasEgrisi(bas: BasId, aci: number, o: { kasili?: number; gevsek?
   const b0 = alan.findIndex((a, i) => a > 0.2 && i > 2)
   // Üç başlının altı geniş ve yassı bir kiriştir
   const b1 = PAZI(bas) ? NOKTA - 1 - [...alan].reverse().findIndex((a) => a > 0.2) : E.findIndex((p) => p[1] < 5)
-  const et = s0[b1] - s0[b0]
-  const oran = Math.max(0.35, (et + boy - S) / et)
+  // Kısalma ortada en çok, uçlarda azdır; kiriş ile et arasında basamak oluşmaz
+  const pay = E.map((_, i) => {
+    const u = (i - b0 + 3) / (b1 - b0 + 5)
+    return u > 0 && u < 1 ? Math.sin(Math.PI * u) ** 0.5 : 0
+  })
+  const bolum = (i: number) => ((pay[i - 1] + pay[i]) / 2) * (s0[i] - s0[i - 1])
+  const topla = E.slice(1).reduce((t, _, i) => t + bolum(i + 1), 0)
+  const kat = Math.max(-0.68 * (topla / Math.max(...pay)), boy - S) / topla
+  const yeniS = [0]
+  for (let i = 1; i < NOKTA; i++) yeniS.push(yeniS[i - 1] + (s0[i] - s0[i - 1]) + kat * bolum(i))
   const kasili = o.kasili ?? 0
   const yer: Egri['yer'] = []
   const kalin: number[] = []
   for (let i = 0; i < NOKTA; i++) {
-    const s = i <= b0 ? s0[i] : i >= b1 ? boy - (S - s0[i]) : s0[b0] + (s0[i] - s0[b0]) * oran
-    const p = ara(ham, s1, s)
-    const u = Math.min(1, Math.max(0, (i - b0) / (b1 - b0)))
-    const zarf = Math.sin(Math.PI * u) ** 0.8
+    const p = ara(ham, s1, yeniS[i])
     const yassi = !PAZI(bas) && i > b1 ? 1 - 0.45 * Math.min(1, (i - b1) / 3) * Math.min(1, Math.max(0, d) / 0.8) : 1
-    kalin.push((1 + ((1 / Math.sqrt(oran) - 1) * 1.1 + 0.05 * kasili) * zarf) * yassi)
+    kalin.push(((1 + (1 / Math.sqrt(Math.max(0.3, 1 + kat * pay[i])) - 1) * 0.72 * pay[i] + 0.05 * kasili * pay[i])) * yassi)
     if (o.gevsek && bas === 'pazi-uzun') {
       // Gevşek kiriş ip gibi sarkar
-      const v = Math.min(1, Math.max(0, (i - b1 + 1) / (NOKTA - b1)))
-      p[0] += o.gevsek * 0.65 * Math.sin(Math.PI * v) ** 2
+      const orta = Math.round((b0 + b1) / 2)
+      const v = Math.min(1, Math.max(0, (i - orta) / (NOKTA - 1 - orta)))
+      p[0] += o.gevsek * 0.55 * Math.sin(Math.PI * v) ** 2
     }
     yer.push(p)
   }

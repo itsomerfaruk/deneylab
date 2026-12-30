@@ -23,7 +23,7 @@ function BoyOlcer() {
         const d = boyDegisimi(k, b.aci)
         return (
           <div key={k} className="mt-2" data-boy={k}>
-            <p className="flex justify-between text-sm"><span>{AD[k]}</span><strong className="tabular-nums">{olcer ? cm(d) : 'ölçüm aralığı 30°-120°'}</strong></p>
+            <p className="flex justify-between gap-2 text-sm"><span>{AD[k]}</span><strong className="tabular-nums">{olcer ? cm(d) : 'ölçüm aralığı 30°-120°'}</strong></p>
             <svg viewBox="0 0 200 16" className="mt-0.5 w-full" aria-hidden>
               <rect width="200" height="16" rx="3" fill="#f1f5f9" />
               {olcer && <rect x={Math.min(110, 110 + d * 15)} width={Math.abs(d * 15)} y="2" height="12" fill={k === 'pazi' ? '#9c2f26' : '#1d4ed8'} />}
@@ -43,7 +43,7 @@ function KuvvetGostergesi() {
   const f = b.kuvvet
   return (
     <div className="px-3 pt-3">
-      <p className="flex justify-between text-sm"><span className="font-semibold">Pazı kirişindeki kuvvet</span><strong className="tabular-nums">{f !== null ? `${N(f)}, çekme` : ceker ? 'çekme' : '0 N'}</strong></p>
+      <p className="flex justify-between gap-2 text-sm"><span className="font-semibold">Pazı kirişindeki kuvvet</span><strong className="tabular-nums">{f !== null ? `${N(f)}, çekme` : ceker ? 'çekme' : '0 N'}</strong></p>
       <svg viewBox="0 0 300 34" className="mt-1 w-full" aria-hidden>
         <rect x="150" width="150" height="16" rx="3" fill="#dcfce7" />
         <rect width="150" height="16" rx="3" fill="#f1f5f9" />

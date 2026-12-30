@@ -20,8 +20,9 @@ Kalbin Yolculuğu (B17) `main` dalında açık; biyoloji öğretmeninin son kont
 Zardan Geçiş (B4) `main` dalında açık; biyoloji öğretmeninin son kontrolü bekleniyor (30 Aralık 2026).
 Yaşayan Orman (B8) `main` dalında açık; biyoloji öğretmeninin son kontrolü bekleniyor (30 Aralık 2026).
 Dirençli Bakteriler (B26) `main` dalında açık; biyoloji öğretmeninin son kontrolü bekleniyor (30 Aralık 2026).
-**Sıradaki iş:** Son biyoloji simülasyonunun kodlanması: B13. Prompt `docs/promptlar/biyoloji.md`, kurallar `docs/PROJE.md` bölüm 30'da.
-Teker teker; biri yayına girmeden ötekine başlanmaz.
+Kol Nasıl Bükülür? (B13) `main` dalında açık; biyoloji öğretmeninin son kontrolü bekleniyor (30 Aralık 2026).
+İlk sürümün 15 simülasyonu da sitede açık.
+**Sıradaki iş:** Proje sahibinin beş biyoloji simülasyonunu denemesi ve biyoloji öğretmeninin son kontrolü. Öğretmenin görmediği değişiklikler: B4 (bölüm 13), B8 (Görev 3 geri bildirimi, birikim 5 kat), B26 (Görev 5 notu).
 
 ## Aşama 0: Planlama
 
@@ -182,7 +183,14 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
   - [x] `main` ile birleştirme (30 Aralık 2026)
   - [ ] Proje sahibinin denemesi
   - [ ] Biyoloji öğretmeninin son kontrolü
-- [ ] Kol Nasıl Bükülür? (B13)
+- [ ] Kol Nasıl Bükülür? (B13): yayında, öğretmenin son kontrolü bekleniyor
+  - [x] Hesaplar ve testleri (`src/moduller/b13/fizik.ts`, `benzetim.ts`, `egri.ts`)
+  - [x] 3B sahne: anatomi modelinden kol, masada ve dik duruşta; kastan sarkomere beş düzey (`src/moduller/b13/sahne/`)
+  - [x] Görünümün üç ekran boyutunda denetlenmesi (yapay zekâ; `docs/PROJE.md` bölüm 30'daki istisna)
+  - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
+  - [x] `main` ile birleştirme (30 Aralık 2026)
+  - [ ] Proje sahibinin denemesi
+  - [ ] Biyoloji öğretmeninin son kontrolü
 - [ ] Kalan simülasyonlar. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar
 
 ## Aşama 4: Büyüme

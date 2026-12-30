@@ -476,3 +476,20 @@ Biyoloji öğretmeni beşini de 30 Aralık 2026'da onayladı (onay proje sahibin
 | Cümle tamamlama ve model önerme kartı | B17 | B4, B13 |
 | Zar ve iki yönlü sayaç, mikroskop görünümü | B4 | B26 |
 | Çok çizgili zaman grafiği, ok kurma | B8 | B26 (grafik) |
+
+## 31. B17 kodlanırken alınan kararlar (30 Aralık 2026)
+
+Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
+
+- **Gerçek anatomi modeli:** Kalp, akciğer, damar ve deri HuBMAP kütüphanesindendir (CC BY 4.0). Üç dosya toplam yaklaşık 0,6 MB'tır. Gövde kalça hizasında biter ve aşağı doğru söner.
+  Modelin adı ve lisansı sahnenin altında yazar (`modelKaynagi`).
+- **Renk baştan ele verilmez:** Damarlar Görev 1'de ve ölçülene kadar tek renktir (damar duvarının rengi). Ölçülen damar, içindeki kanın rengini alır. Görev 1'de izlenen alyuvarlar da tek renktir.
+- **Kesit:** Dört boşluk aynı anda görünsün diye kesme düzlemi hafif eğiktir; sol kulakçık biraz daha derinden kesildi. Büyük damarlar cam gibi saydamdır, içlerinden geçen alyuvarlar görünür.
+- **Büyük dolaşımın yolu** kol üzerinden izlenir (aort, kol atardamarı, el, toplardamar); bacaklar sahnede yoktur.
+- **Görev 1:** Alyuvar durak durak, öğrencinin düğmesiyle ilerler. Öğrencinin ilk modeli denetlenmeden saklanır; yol izlenince yalnızca yolun koptuğu ilk kart işaretlenir.
+- **Görev 2:** Yönü öğrenci söyler; yanlışsa akan alyuvarlara bakması istenir. **Görev 4:** Net basıncı öğrenci yazar.
+- **Senaryoda olmayan kısa metinler** (düğme adları, "Akan alyuvarları izle.", "Yeniden hesapla.", "İşaretine bak.", "Bu ok, istenen üç oktan biri değil.") `paneller.tsx` içindedir.
+- **Hızlar:** Çizimdeki alyuvarların hızı, sıralaması doğru ama oranı küçültülmüş hızdır; gerçek oran 1000 kattır ve ekranda gösterilemez. Toplam kesit alanı kareleri gerçek orandadır.
+- **Biyolojinin ortak parçaları:** model yükleme (`src/sahne3b/modelYukle.ts`), canlı doku, yarı saydam yüzey, stüdyo ışığı ve alyuvar (`src/sahne3b/organ.ts`), model küçültme betikleri
+  (`araclar/modeller/`), döndürme alanı (`DondurKatmani.tsx`), serbest çizim alanı (`CizimTuvali.tsx`), ok kurma (`OkKurma.tsx`). `KimyaSahnesi` iki görünümle de çalışır; `SahneTuvali`
+  laboratuvar yerine başka bir ortam kurabilir (`ortamYap`). `KartSiralama` öneri almayı ve yanlış kartı işaretlemeyi öğrendi.

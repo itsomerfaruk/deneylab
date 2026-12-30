@@ -213,7 +213,7 @@ export function Yakindan({ b, v, className }: { b: Benzetim; v: B17Veri; classNa
           c.translate(w * (0.5 - k / 2), h * 0.56 - (0.5 - d.ic / 2) * h * k)
           c.scale(k, k)
         }
-        damarCiz(c, w, h, px, { tur, koyu, hiz: g3 ? G3_HIZ[b.damar] : 1.6, zaman: b.zaman, sag, sema: b.sema && g === 'g2', durgun: !b.oynuyor && (g !== 'g2' || !!o), hucreler })
+        damarCiz(c, w, h, px, { tur, koyu, hiz: g3 ? G3_HIZ[b.damar] : 1.6, zaman: b.zaman, sag, sema: b.sema && g === 'g2', durgun: !b.oynuyor && !yakin && (g !== 'g2' || !!o), hucreler })
         if (yakin) {
           c.restore()
           yazi(c, `Duvarı: ${DAMARLAR[b.damar].duvar.toLocaleLowerCase('tr')}`, w / 2, h * 0.13, 15 * px)

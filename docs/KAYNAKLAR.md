@@ -14,6 +14,16 @@ Yeniden üretmek için betikler çalıştırılır, ardından `araclar/gorseller
 
 "Yüzer mi, Batar mı?" görselinde cisimler bilerek suyun üstündedir; deneyin sonucu gösterilmez.
 
+## Hazır 3B modeller
+
+| Dosya | Kaynak ve lisans | Ne değişti? |
+|---|---|---|
+| `src/moduller/b17/sahne/b17-govde.glb`, `b17-damar.glb`, `b17-kesit.glb` | [HuBMAP CCF 3D Reference Object Library](https://hubmapconsortium.github.io/ccf/pages/ccf-3d-reference-library.html) v1.2, erkek kalp, akciğer, damar ve deri modelleri (Browne ve ark., 2021). Lisans: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). İndirildiği yer: `hubmapconsortium/ccf-releases` deposu, `v1.2/models/` | Üçgen sayısı azaltıldı, gövde kalça hizasında kesildi, kalbin önü kesilip duvarları kapatıldı, kol ve boyun damarları uzatıldı, renkler ve hareket kodla eklendi. Betik: `araclar/modeller/b17.py` |
+
+`src/gorseller/alyuvar.webp` bu projenindir (`araclar/modeller/alyuvar.py`); alyuvarın biçimi Evans ve Fung'un (1972) yayımladığı bağıntıdan çizildi.
+
+Modeller Blender modülüyle küçültülür, `gltfpack` (MIT) ile sıkıştırılır; ikisi de siteyle dağıtılmaz. Sitede açmak için three.js'in içindeki Meshopt çözücüsü (MIT) kullanılır.
+
 ## Yazı tipleri
 
 | Yazı tipi | Lisans | Paket |

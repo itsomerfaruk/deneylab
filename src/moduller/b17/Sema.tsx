@@ -14,7 +14,7 @@ const kutu = (i: number) => (i === 0 || i === 4 || i === 5 || i === 9 ? 60 : 98)
 /** İki dolaşımın kapalı yolu. ek: Görev 5'teki doku sıvısı ve lenf damarı. */
 export function ModelSemasi({ durak, ek, className, etiket }: { durak?: number; ek?: boolean; className?: string; etiket: string }) {
   return (
-    <svg viewBox={ek ? '0 0 340 372' : '0 0 340 312'} className={className} role="img" aria-label={etiket}>
+    <svg viewBox={ek ? '-8 6 356 366' : '-8 6 356 302'} className={className} role="img" aria-label={etiket}>
       <defs>
         <marker id="b17-uc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#475569" /></marker>
         <marker id="b17-mavi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d4ed8" /></marker>

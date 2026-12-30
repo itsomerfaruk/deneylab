@@ -63,6 +63,8 @@ export interface Modul {
   modelUyarisi?: boolean
   /** Modüle özel uyarı; deney boyunca sahnenin altında durur (F16: sonuç gerçek bir binanın güvenliğini anlatmaz) */
   uyari?: string
+  /** Hazır 3B modelin sahibi, lisansı ve adresi; sahnenin altında küçük yazar (ayrıntı docs/KAYNAKLAR.md) */
+  modelKaynagi?: { metin: string; adres: string }
   /** Kimya: gözlük, eldiven, "Bunu evde denemeyin" gibi uyarılar */
   guvenlik?: string[]
   soru: Soru

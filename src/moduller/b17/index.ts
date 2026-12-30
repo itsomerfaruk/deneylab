@@ -13,6 +13,7 @@ export const modul: Modul = {
   id: 'b17',
   onBilgi: bagla(ON_BILGI),
   uyari: bagla(SAGLIK),
+  modelKaynagi: { metin: '3B organ modelleri: HuBMAP CCF 3D Reference Object Library (CC BY 4.0). Küçültüldü ve renklendirildi.', adres: 'https://hubmapconsortium.github.io/ccf/pages/ccf-3d-reference-library.html' },
   soru: bagla(SORU),
   tahminler: bagla(TAHMINLER),
   deney: {

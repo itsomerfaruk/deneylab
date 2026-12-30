@@ -172,7 +172,7 @@ export function kilcalDuzeni(): Duzen<Benzetim> {
   const damla = Array.from({ length: M }, (_, i) => ({ u: r(), a: r() * Math.PI * 2, x: -12.5 + r() * 8, uzak: 2.2 + r() * 2.6, dx: 13 + r() * 6, z: r() * 2 - 1, lenf: i % 7 === 0, son: V(-14 + r() * 27, (r() > 0.4 ? -1 : 1) * (2.6 + r() * 5.6), 1.4 + r() * 1.6) }))
   const [q, m4, s3, zengin, fakir, rk] = [new THREE.Quaternion(), new THREE.Matrix4(), V(1, 1, 1), new THREE.Color(KAN.zengin), new THREE.Color(KAN.fakir), new THREE.Color()]
   const NOKTA_T = [0.29, 0.5, 0.7]
-  const halka = new THREE.Mesh(new THREE.TorusGeometry(1, 0.09, 12, 60), new THREE.MeshBasicMaterial({ color: '#ffe066', depthTest: false, transparent: true }))
+  const halka = new THREE.Mesh(new THREE.TorusGeometry(1, 0.045, 12, 60), new THREE.MeshBasicMaterial({ color: '#ffe066', depthTest: false, transparent: true }))
   halka.renderOrder = 20
   grup.add(halka)
   /** Görev 3: atardamarcık, kılcal, toplardamarcık */
@@ -239,8 +239,8 @@ export function kilcalDuzeni(): Duzen<Benzetim> {
       }
     },
     kadraj(b, oran) {
-      if (b.gorev === 'g3' && b.damar === 1) return { n: kose(-22, -9, 9, 0, 0, -3), egim: 0.08 }
-      if (b.gorev === 'g3' && b.damar === 3) return { n: kose(9, 22, 9.5, 0, 0, -3), egim: 0.08 }
+      if (b.gorev === 'g3' && b.damar === 1) return { n: kose(-22, -9, 11.5, 0, 0, -2.5), egim: 0.08 }
+      if (b.gorev === 'g3' && b.damar === 3) return { n: kose(9, 22, 13, 0, 0, -2.5), egim: 0.08 }
       // Dik karede iki uç yine görünür, boşluk kalmaz
       const x = oran < 1 ? 13.6 : 16.5
       return { n: kose(-x, x, 8.4, 0, 0, -10), egim: 0.08 }

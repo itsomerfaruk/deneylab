@@ -221,6 +221,11 @@ function DeneyAdimi({ m, d, setD, serbest }: { m: Modul; d: Ilerleme; setD: (f: 
           <Sahne {...ozellik} />
           {m.modelUyarisi && <p className="mt-3 text-slate-700">Bu bir modeldir; renkler ve boyutlar temsilîdir.</p>}
           {m.uyari && <p className="mt-2 text-sm text-slate-700 max-lg:px-4 sm:max-lg:px-8 lg:mt-3 lg:text-base">{m.uyari}</p>}
+          {m.modelKaynagi && (
+            <p className="mt-2 text-sm text-slate-700 max-lg:px-4 sm:max-lg:px-8">
+              {m.modelKaynagi.metin} <a href={m.modelKaynagi.adres} className="font-semibold text-primary underline underline-offset-2" target="_blank" rel="noreferrer">Kaynak</a>
+            </p>
+          )}
         </div>
         <div>
           <h3 className="text-xl">Görevler</h3>

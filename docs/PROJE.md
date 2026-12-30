@@ -545,3 +545,22 @@ Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
 - **Kavram kartı** 4. adımdaki not kutusundadır; plazmitli ek bilgi isteyen öğrencinin açtığı bölümdedir (şablona `aciklama.ek` eklendi).
 - **Ortak grafiğe** her aralığı aynı kat büyüyen eksen eklendi (`Grafik`, `y.kat`).
 - **Senaryoda olmayan kısa metinler** (düğmeler, "Kaba yeniden bak.", görüntü açıklamaları) `paneller.tsx` ve `LabSahne.tsx` içindedir.
+
+## 35. B13 kodlanırken alınan kararlar (30 Aralık 2026)
+
+Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
+
+- **Gerçek anatomi modeli:** Kemikler, pazı kasının iki başı, üç başlı kol kasının üç başı ve deri BodyParts3D'dendir (CC BY-SA 2.1 Japonya; yaklaşık 330 KB). Senaryoda adı geçen Z-Anatomy indirilemedi;
+  BodyParts3D onun da kaynağıdır. Değiştirilmiş model aynı lisansla dağıtılır; adı ve lisansı sahnenin altında yazar.
+- **Kasın biçimi hesaplanır** (`src/moduller/b13/egri.ts`): kasın üst ucu omuzda durur, alt ucu önkolla döner. Kirişin boyu değişmez; kısalan etli bölüm kalınlaşır. Gevşek pazı kirişi sarkar. Üç başlı kol
+  kasının kirişi dirseğin arkasından dolanır. Görüntüdeki kısalma, boy ölçerdeki sayıya yakındır (30°-120° arasında fark 0,7 cm'den az); öğrencinin okuduğu sayı senaryodaki bağıntıdan gelir.
+- **Yalnızca iki kas çizilir.** Kolu büken öteki kaslar (senaryo, bölüm 10) ekranda yoktur.
+- **Görev 1 ve 2'de kol masada yan yatar**, altında açıölçer vardır; kamera yukarıdan bakar. Model masaya sığsın diye yarı ölçeklidir. Görev 3 ve 4'te kol dik durur; Görev 3'te önkol bir desteğe dayanır, böylece
+  sinyal yokken yer çekimiyle düşmesi gerekmez.
+- **Görev 2'de önkolu önce öğrenci tutar**, sonra bırakır. Böylece "kasılı pazı kası, 90°" başlangıcı fiziksel olarak tutarlı olur. Her durum 90°'den başlar.
+- **Görev 3'te kopuş yerini öğrenci seçer;** program yalnızca kas ve önkolun ne yaptığını yazar.
+- **Görev 5:** Beş düzey sırayla açılır. Uzamış durumda altı uzunluğu öğrenci tek tek ölçer, öteki iki durumda altısı birlikte ölçülür. İlk model önerisine yorum yapılmaz; düzeltme ölçümlerden sonra istenir.
+- **Aktin ve miyozinin çizilen boyu** her durumda piksel piksel aynıdır; testle denetlenir. Kalsiyum, ATP ve çapraz köprü yoktur.
+- **Ağırlık elde bir bantla durur;** yük indirilirken avuçtan kaymaz.
+- **Senaryoda olmayan kısa metinler** (düğmeler, yönlendirmeler, "Zinciri baştan izle.") `paneller.tsx` içindedir.
+- **Ortak parçalara eklenenler:** canlı doku ve yarı saydam yüzey, biçim değiştirirken yüzey yönünü de döndürür (`Hareket.yonlu`), kirişi ayrı renkle çizer (`tonRenk`) ve istenen yerde söner (`solma`).

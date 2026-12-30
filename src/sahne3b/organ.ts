@@ -13,6 +13,8 @@ float okat(vec3 p){ return ogur(p)*.55+ogur(p*2.1+3.7)*.28+ogur(p*4.3+9.1)*.17; 
 export interface Hareket {
   /** GLSL: vec3 oynat(vec3 yer, vec3 yon) */
   kod: string
+  /** kod ayrıca vec3 oynatYon(vec3 yer, vec3 yon) tanımlıyorsa yüzey yönü de döner */
+  yonlu?: boolean
   uniforms: Record<string, THREE.IUniform>
 }
 export interface DokuAyari {
@@ -35,6 +37,8 @@ export interface DokuAyari {
   /** Işığın dokunun içinden geçmesi: kenarlar ve gölgeler bu renge döner */
   ic?: string
   ikiYuz?: boolean
+  /** "ton" özniteliğinin 1 olduğu yerin rengi: kasın kiriş bölümü (B13) */
+  tonRenk?: string
 }
 
 /** Islak canlı doku. Rengi ve kabartısı yüzeyin yerinden hesaplanır; doku dosyası gerekmez. */
@@ -45,22 +49,25 @@ export function doku(a: DokuAyari) {
   })
   const u = {
     uLeke: { value: new THREE.Color(a.leke ?? a.renk) }, uIc: { value: new THREE.Color(a.ic ?? '#5a0f0c') },
+    uTon: { value: new THREE.Color(a.tonRenk ?? a.renk) },
     uLif: { value: (a.lif ?? new THREE.Vector3(0, 1, 0)).clone().normalize() },
   }
   m.userData.u = u
   m.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, u, a.hareket?.uniforms)
     s.vertexShader = s.vertexShader
-      .replace('#include <common>', `#include <common>\nattribute float golge; varying float vGolge; varying vec3 vYer;\n${a.hareket?.kod ?? ''}`)
-      .replace('#include <begin_vertex>', `vec3 transformed=position; vYer=position; vGolge=golge;\n${a.hareket ? 'transformed=oynat(position,normal);' : ''}`)
+      .replace('#include <common>', `#include <common>\nattribute float golge; varying float vGolge; varying vec3 vYer;\n${a.tonRenk ? 'attribute float ton; varying float vTon;' : ''}\n${a.hareket?.kod ?? ''}`)
+      .replace('#include <beginnormal_vertex>', a.hareket?.yonlu ? 'vec3 objectNormal=oynatYon(position,normal);' : '#include <beginnormal_vertex>')
+      .replace('#include <begin_vertex>', `vec3 transformed=position; vYer=position; vGolge=golge;\n${a.tonRenk ? 'vTon=ton;' : ''}\n${a.hareket ? 'transformed=oynat(position,normal);' : ''}`)
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', `#include <common>\nvarying float vGolge; varying vec3 vYer; uniform vec3 uLeke,uIc,uLif;\n${GURULTU}
+      .replace('#include <common>', `#include <common>\nvarying float vGolge; varying vec3 vYer; uniform vec3 uLeke,uIc,uLif,uTon;\n${a.tonRenk ? 'varying float vTon;' : ''}\n${GURULTU}
         float oyuz(vec3 p){ vec3 q=p-uLif*dot(p,uLif); float t=dot(p,uLif);
           float l=${a.lif ? `ogur(vec3(q*${(a.lifSiklik ?? 9).toFixed(2)}+t*.35))` : '.5'};
           return okat(p*${((a.siklik ?? 1.2) * 3).toFixed(2)})*${a.lif ? '.45' : '1.'}+l*${(a.lif ? (a.lifGuc ?? 1) : 0).toFixed(2)}; }`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         float ol=okat(vYer*${(a.siklik ?? 1.2).toFixed(2)});
         diffuseColor.rgb=mix(diffuseColor.rgb,uLeke,smoothstep(${(1 - (a.lekePay ?? 0.45)).toFixed(2)}-.18,${(1 - (a.lekePay ?? 0.45)).toFixed(2)}+.18,ol));
+        ${a.tonRenk ? 'diffuseColor.rgb=mix(diffuseColor.rgb,uTon*(.8+.3*ol),smoothstep(.15,.85,vTon+(ol-.5)*.5));' : ''}
         diffuseColor.rgb*=.86+.28*oyuz(vYer);
         diffuseColor.rgb=mix(diffuseColor.rgb*uIc*1.6,diffuseColor.rgb,smoothstep(.0,.95,vGolge));`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
@@ -70,7 +77,7 @@ export function doku(a: DokuAyari) {
       .replace('#include <aomap_fragment>', '#include <aomap_fragment>\nreflectedLight.indirectDiffuse*=mix(.45,1.,vGolge); reflectedLight.indirectSpecular*=mix(.2,1.,vGolge);')
       .replace('#include <opaque_fragment>', `float kn=pow(1.-saturate(dot(normal,normalize(vViewPosition))),3.); outgoingLight+=uIc*kn*.55;\n#include <opaque_fragment>`)
   }
-  m.customProgramCacheKey = () => JSON.stringify([a.siklik, a.lif, a.lifSiklik, a.lifGuc, a.kabarti, a.lekePay, a.hareket?.kod.length])
+  m.customProgramCacheKey = () => JSON.stringify([a.siklik, a.lif, a.lifSiklik, a.lifGuc, a.kabarti, a.lekePay, a.hareket?.kod.length, a.hareket?.yonlu, !!a.tonRenk])
   return m
 }
 
@@ -78,7 +85,7 @@ export function doku(a: DokuAyari) {
  * Yarı saydam yüzey (deri, akciğer, hücre zarı): karşıdan bakınca içi görünür, kenarları belirginleşir.
  * alt: bu yüksekliğin altında söner (cm)
  */
-export function saydamYuzey({ renk, kenar = renk, ic = 0.05, dis = 0.75, us = 2.4, alt, arka, hareket }: { renk: string; kenar?: string; ic?: number; dis?: number; us?: number; alt?: [number, number]; arka?: boolean; hareket?: Hareket }) {
+export function saydamYuzey({ renk, kenar = renk, ic = 0.05, dis = 0.75, us = 2.4, alt, arka, hareket, solma }: { renk: string; kenar?: string; ic?: number; dis?: number; us?: number; alt?: [number, number]; arka?: boolean; hareket?: Hareket; /** GLSL: saydamlığın çarpanı; vYer (cm) kullanılabilir */ solma?: string }) {
   const u = {
     uRenk: { value: new THREE.Color(renk) }, uKenar: { value: new THREE.Color(kenar) }, uIc: { value: ic }, uDis: { value: dis }, uKat: { value: 1 },
     uIsik: { value: new THREE.Vector3(-0.5, 0.75, 0.45).normalize() }, ...hareket?.uniforms,
@@ -86,12 +93,13 @@ export function saydamYuzey({ renk, kenar = renk, ic = 0.05, dis = 0.75, us = 2.
   const m = new THREE.ShaderMaterial({
     uniforms: u, transparent: true, depthWrite: false, side: arka ? THREE.BackSide : THREE.FrontSide,
     vertexShader: `varying vec3 vN,vG,vYer; ${hareket?.kod ?? ''}
-      void main(){ vec3 p=${hareket ? 'oynat(position,normal)' : 'position'}; vYer=position; vec4 g=modelViewMatrix*vec4(p,1.); vG=-g.xyz; vN=normalize(normalMatrix*normal); gl_Position=projectionMatrix*g; }`,
+      void main(){ vec3 p=${hareket ? 'oynat(position,normal)' : 'position'}; vYer=position; vec4 g=modelViewMatrix*vec4(p,1.); vG=-g.xyz; vN=normalize(normalMatrix*${hareket?.yonlu ? 'oynatYon(position,normal)' : 'normal'}); gl_Position=projectionMatrix*g; }`,
     fragmentShader: `uniform vec3 uRenk,uKenar,uIsik; uniform float uIc,uDis,uKat; varying vec3 vN,vG,vYer;
       void main(){ vec3 n=normalize(vN)*${arka ? '-1.' : '1.'}; vec3 g=normalize(vG); float k=pow(1.-clamp(dot(n,g),0.,1.),${us.toFixed(2)});
         float i=max(0.,dot(n,uIsik)); float p=pow(max(0.,dot(reflect(-uIsik,n),g)),38.);
         vec3 r=mix(uRenk,uKenar,k)*(.62+.5*i)+p*.55; float a=mix(uIc,uDis,k)+p*.35;
         ${alt ? `a*=smoothstep(${alt[0].toFixed(2)},${alt[1].toFixed(2)},vYer.y+max(0.,abs(vYer.x)-24.)*9.);` : ''}
+        ${solma ? `a*=${solma};` : ''}
         gl_FragColor=vec4(r,clamp(a*uKat,0.,1.)); #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`.replace('; #include', ';\n#include'),

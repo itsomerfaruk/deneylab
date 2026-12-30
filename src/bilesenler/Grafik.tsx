@@ -1,6 +1,8 @@
 export interface GrafikEksen {
   ad: string
   enCok: number
+  /** Düşey eksen sıfırın altına iniyorsa en küçük değer (B4: kütledeki azalma) */
+  enAz?: number
   /** Çizgi aralığı */
   aralik: number
   yaz: (x: number) => string
@@ -60,8 +62,9 @@ export function Grafik({ baslik, x, y, seriler, eksendeAd, egikAd, dikey = [], y
   const ALT = eksendeAd ? 84 : 56
   const H = 264 + ALT
   const X = (v: number) => SOL + (v / x.enCok) * (W - SOL - SAG)
-  const Y = (v: number) => H - ALT - (v / y.enCok) * (H - UST - ALT)
-  const cizgiler = (e: GrafikEksen) => Array.from({ length: Math.round(e.enCok / e.aralik) + 1 }, (_, i) => i * e.aralik)
+  const yAlt = y.enAz ?? 0
+  const Y = (v: number) => H - ALT - ((v - yAlt) / (y.enCok - yAlt)) * (H - UST - ALT)
+  const cizgiler = (e: GrafikEksen) => Array.from({ length: Math.round((e.enCok - (e.enAz ?? 0)) / e.aralik) + 1 }, (_, i) => (e.enAz ?? 0) + i * e.aralik)
   const anlatim = [...dikey, ...yatay].map((d) => `${d.ad}. `).join('') + seriler.map((s) => `${s.ad}: ${s.noktalar.length ? s.noktalar.map(([a, b]) => `${x.yaz(a)} için ${y.yaz(b)}`).join('; ') : 'henüz ölçüm yok'}${eksendeAd && s.eksende !== undefined ? `; ${eksendeAd} ${x.yaz(s.eksende)}` : ''}`).join('. ')
   return (
     <figure className="mt-4">
@@ -81,6 +84,7 @@ export function Grafik({ baslik, x, y, seriler, eksendeAd, egikAd, dikey = [], y
           ))}
         </g>
         <path d={`M${SOL} ${UST - 8}V${H - ALT}H${W - SAG + 8}`} fill="none" stroke="#0f172a" strokeWidth="2" />
+        {yAlt < 0 && <line x1={SOL} x2={W - SAG} y1={Y(0)} y2={Y(0)} stroke="#0f172a" strokeWidth="2" />}
         <g fontSize="15" fontWeight="600" fill="#0f172a">
           <text x={W - SAG} y={H - 10} textAnchor="end">{x.ad}</text>
           <text x={10} y={18}>{y.ad}</text>

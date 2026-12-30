@@ -6,6 +6,7 @@ export function CizimTuvali({ ciz, oynuyor, surum, etiket, className }: {
   ciz: (c: CanvasRenderingContext2D, w: number, h: number, px: number, dt: number) => void
   oynuyor: boolean
   surum: string | number
+  /** Boşsa çizim süstür; ekran okuyucu atlar */
   etiket: string
   className?: string
 }) {
@@ -58,7 +59,7 @@ export function CizimTuvali({ ciz, oynuyor, surum, etiket, className }: {
       goz.disconnect()
     }
   }, [oynuyor, oynuyor ? 0 : surum])
-  return <canvas ref={ref} role="img" aria-label={etiket} className={className} />
+  return <canvas ref={ref} {...(etiket ? { role: 'img', 'aria-label': etiket } : { 'aria-hidden': true })} className={className} />
 }
 
 /** Çizimlerde kullanılan resim; yüklenince durağan çizimler yenilenir */

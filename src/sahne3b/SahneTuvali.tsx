@@ -45,6 +45,8 @@ export interface Duzen<B> {
   /** Sahnenin üstünde yazan adlar ve yerleri */
   adlar: (b: B) => Record<string, THREE.Vector3>
   tutamak?: (b: B) => Tutamak
+  /** Bu düzenek laboratuvarda değilse kendi ortamı (mikroskop, zarın yakını) */
+  ortam?: Ortam
 }
 const KALITE = [
   { dpr: 1, golge: 1024 },
@@ -73,12 +75,18 @@ function laboratuvar(kalite: Kalite) {
 function kur<B>(gl: THREE.WebGLRenderer, scene: THREE.Scene, kalite: Kalite, duzenYap: SahneOzellik<B>['duzenYap'], ortamYap?: (kalite: Kalite) => Ortam) {
   const cevre = cevreYap(gl)
   const kok = new THREE.Group()
-  const ortam = ortamYap?.(kalite)
   scene.environment = cevre.yumusak
-  scene.environmentIntensity = ortam?.cevreGucu ?? 0.7
-  scene.background = ortam?.arka ?? new THREE.Color('#2a56bd')
-  if (ortam) kok.add(ortam.kok)
-  else kok.add(laboratuvar(kalite))
+  // Ortak ortam ilk gerektiğinde kurulur; kendi ortamı olan düzenek açılınca gizlenir
+  let ana: Ortam | null = null
+  const ortamlar = new Set<Ortam>()
+  const ortamAc = (o?: Ortam) => {
+    const x = o ?? (ana ??= ortamYap?.(kalite) ?? { kok: laboratuvar(kalite), arka: new THREE.Color('#2a56bd') })
+    if (!ortamlar.has(x)) kok.add(x.kok)
+    ortamlar.add(x)
+    for (const y of ortamlar) y.kok.visible = y === x
+    scene.environmentIntensity = x.cevreGucu ?? 0.7
+    scene.background = x.arka
+  }
   scene.add(kok)
   const duzenler = new Map<string, Duzen<B>>()
   return {
@@ -92,6 +100,7 @@ function kur<B>(gl: THREE.WebGLRenderer, scene: THREE.Scene, kalite: Kalite, duz
         kok.add(d.grup)
       }
       for (const [x, y] of duzenler) y.grup.visible = x === ad
+      ortamAc(d.ortam)
       return d
     },
   }

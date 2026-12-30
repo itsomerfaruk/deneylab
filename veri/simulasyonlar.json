@@ -1678,7 +1678,7 @@
       "yeniProgramKarsiligi": null,
       "puan": 23,
       "ilkSurumSirasi": 5,
-      "durum": "planlandi"
+      "durum": "siradaki"
     },
     {
       "id": "B14",
@@ -1953,7 +1953,7 @@
       "yeniProgramKarsiligi": "yok",
       "puan": 22,
       "ilkSurumSirasi": 4,
-      "durum": "siradaki"
+      "durum": "yayinda"
     }
   ]
 }

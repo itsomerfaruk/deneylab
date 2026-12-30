@@ -457,6 +457,12 @@ export function SimulasyonSablonu({ modul: m, gorev }: { modul: Modul; gorev?: n
                   </div>
                 </section>
               )}
+              {m.aciklama.ek && (
+                <details className="mt-6 rounded-lg border px-4 py-1">
+                  <summary className="flex min-h-12 cursor-pointer items-center font-semibold text-primary">{m.aciklama.ek.baslik}</summary>
+                  <p className="mb-3"><Kalin>{m.aciklama.ek.metin}</Kalin></p>
+                </details>
+              )}
               {m.aciklama.matematik && (
                 <details className="mt-6 rounded-lg border px-4 py-1">
                   <summary className="flex min-h-12 cursor-pointer items-center font-semibold text-primary">Matematiksel modeli göster</summary>

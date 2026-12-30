@@ -5,6 +5,8 @@ export interface GrafikEksen {
   enAz?: number
   /** Çizgi aralığı */
   aralik: number
+  /** Düşey eksende her aralık öncekinin "aralik" katıdır (B26: 1'den 1 000 000'a); enAz sıfırdan büyük verilir */
+  kat?: boolean
   yaz: (x: number) => string
 }
 export interface GrafikSeri {
@@ -23,7 +25,7 @@ export interface GrafikSeri {
   eksende?: number
 }
 
-const [W, SOL, SAG, UST] = [460, 58, 20, 34]
+const [W, SAG, UST] = [460, 20, 34]
 
 const desen = (k: GrafikSeri['kesik'], kucuk?: boolean) => (typeof k === 'string' ? k : k ? (kucuk ? '7 5' : '10 7') : undefined)
 function Isaret({ tur, x, y, r, renk, cizgi = 0 }: { tur: GrafikSeri['isaret']; x: number; y: number; r: number; renk: string; cizgi?: number }) {
@@ -60,11 +62,13 @@ export function Grafik({ baslik, x, y, seriler, eksendeAd, egikAd, dikey = [], y
   isaretler?: { x: number; y: number; ad: string }[]
 }) {
   const ALT = eksendeAd ? 84 : 56
+  const SOL = y.kat ? 88 : 58
   const H = 264 + ALT
   const X = (v: number) => SOL + (v / x.enCok) * (W - SOL - SAG)
   const yAlt = y.enAz ?? 0
-  const Y = (v: number) => H - ALT - ((v - yAlt) / (y.enCok - yAlt)) * (H - UST - ALT)
-  const cizgiler = (e: GrafikEksen) => Array.from({ length: Math.round((e.enCok - (e.enAz ?? 0)) / e.aralik) + 1 }, (_, i) => (e.enAz ?? 0) + i * e.aralik)
+  const yPay = (v: number) => (y.kat ? Math.log(v / yAlt) / Math.log(y.enCok / yAlt) : (v - yAlt) / (y.enCok - yAlt))
+  const Y = (v: number) => H - ALT - yPay(v) * (H - UST - ALT)
+  const cizgiler = (e: GrafikEksen) => e.kat ? Array.from({ length: Math.round(Math.log(e.enCok / e.enAz!) / Math.log(e.aralik)) + 1 }, (_, i) => e.enAz! * e.aralik ** i) : Array.from({ length: Math.round((e.enCok - (e.enAz ?? 0)) / e.aralik) + 1 }, (_, i) => (e.enAz ?? 0) + i * e.aralik)
   const anlatim = [...dikey, ...yatay].map((d) => `${d.ad}. `).join('') + seriler.map((s) => `${s.ad}: ${s.noktalar.length ? s.noktalar.map(([a, b]) => `${x.yaz(a)} için ${y.yaz(b)}`).join('; ') : 'henüz ölçüm yok'}${eksendeAd && s.eksende !== undefined ? `; ${eksendeAd} ${x.yaz(s.eksende)}` : ''}`).join('. ')
   return (
     <figure className="mt-4">

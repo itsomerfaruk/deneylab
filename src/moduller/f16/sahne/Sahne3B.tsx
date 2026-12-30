@@ -23,7 +23,7 @@ const yerler = (b: Benzetim) =>
   : b.duzen === 'kesit' ? (Object.keys(NOKTALAR) as Nokta[]).map((id) => ({ id, p: NOKTALAR[id].yer }))
   : ILCE_SIRASI.map((id) => ({ id, p: ilceDokunma(id) }))
 
-type Ozellik = Omit<SahneOzellik<Benzetim>, 'duzenAdi' | 'duzenYap' | 'oncesi' | 'kare'> & {
+type Ozellik = Omit<SahneOzellik<Benzetim>, 'duzenAdi' | 'duzenYap' | 'ortamYap' | 'oncesi' | 'kare'> & {
   kare: (yansit: Parameters<NonNullable<SahneOzellik<Benzetim>['kare']>>[0], adlar: Parameters<NonNullable<SahneOzellik<Benzetim>['kare']>>[1], dokunma: Dokunma[]) => void
 }
 export default function Sahne3B({ kare, ...o }: Ozellik) {

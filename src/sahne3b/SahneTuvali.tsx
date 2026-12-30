@@ -29,6 +29,13 @@ export interface Gorus {
   pxCm: number
   kamera: THREE.PerspectiveCamera
 }
+/** Laboratuvar odasının yerine geçen ortam: ışıklar, zemin ve arka plan */
+export interface Ortam {
+  kok: THREE.Object3D
+  arka: THREE.Color | THREE.Texture
+  /** Odanın yansıyan ışığının gücü */
+  cevreGucu?: number
+}
 /** Masadaki bir düzenek */
 export interface Duzen<B> {
   grup: THREE.Group
@@ -45,12 +52,8 @@ const KALITE = [
   { dpr: 2, golge: 4096 },
 ] as const
 
-function kur<B>(gl: THREE.WebGLRenderer, scene: THREE.Scene, kalite: Kalite, duzenYap: SahneOzellik<B>['duzenYap']) {
-  const cevre = cevreYap(gl)
-  scene.environment = cevre.yumusak
-  scene.environmentIntensity = 0.7
-  scene.background = new THREE.Color('#2a56bd')
-  const kok = new THREE.Group()
+/** Derslerin ortak odası: güneş, dolgu ışığı, duvar ve masa */
+function laboratuvar(kalite: Kalite) {
   const gunes = new THREE.DirectionalLight('#fff4e4', 2.5)
   gunes.position.set(-30, 58, 34)
   gunes.target.position.set(-2, 0, 2)
@@ -64,7 +67,18 @@ function kur<B>(gl: THREE.WebGLRenderer, scene: THREE.Scene, kalite: Kalite, duz
   gunes.shadow.normalBias = 0.05
   const dolgu = new THREE.DirectionalLight('#cfe0ff', 0.5)
   dolgu.position.set(40, 26, 34)
-  kok.add(gunes, gunes.target, dolgu, odaYap(DUVAR, masaMalzemesi()))
+  return new THREE.Group().add(gunes, gunes.target, dolgu, odaYap(DUVAR, masaMalzemesi()))
+}
+
+function kur<B>(gl: THREE.WebGLRenderer, scene: THREE.Scene, kalite: Kalite, duzenYap: SahneOzellik<B>['duzenYap'], ortamYap?: (kalite: Kalite) => Ortam) {
+  const cevre = cevreYap(gl)
+  const kok = new THREE.Group()
+  const ortam = ortamYap?.(kalite)
+  scene.environment = cevre.yumusak
+  scene.environmentIntensity = ortam?.cevreGucu ?? 0.7
+  scene.background = ortam?.arka ?? new THREE.Color('#2a56bd')
+  if (ortam) kok.add(ortam.kok)
+  else kok.add(laboratuvar(kalite))
   scene.add(kok)
   const duzenler = new Map<string, Duzen<B>>()
   return {
@@ -92,6 +106,8 @@ export interface SahneOzellik<B> {
   duzenAdi?: (b: B) => string
   /** Düzenek ilk gerektiğinde kurulur. keskin: camların yansıttığı oda görüntüsü */
   duzenYap: (ad: string, keskin: THREE.CubeTexture) => Duzen<B>
+  /** Verilirse laboratuvar odası yerine kendi ortamı kurulur (gövde, orman, mikroskop) */
+  ortamYap?: (kalite: Kalite) => Ortam
   /** Her çizimden hemen önce */
   oncesi?: (b: B, azHareket: boolean) => void
   kalite: Kalite
@@ -108,7 +124,7 @@ export interface SahneOzellik<B> {
 const azHareket = () => matchMedia('(prefers-reduced-motion: reduce)').matches
 const v = new THREE.Vector3()
 
-function Dongu<B extends CanliBenzetim>({ benzetim: b, duzenAdi, duzenYap, oncesi, kalite, kaliteDus, sabit, kare }: SahneOzellik<B>) {
+function Dongu<B extends CanliBenzetim>({ benzetim: b, duzenAdi, duzenYap, ortamYap, oncesi, kalite, kaliteDus, sabit, kare }: SahneOzellik<B>) {
   const { gl, scene, camera, size, invalidate } = useThree()
   const [s, setS] = useState<Sahne<B> | null>(null)
   const kam = useRef<{ p: THREE.Vector3; egim: number; pxCm: number; duzenek: string } | null>(null)
@@ -120,7 +136,7 @@ function Dongu<B extends CanliBenzetim>({ benzetim: b, duzenAdi, duzenYap, onces
     // Aletlerin üstündeki yazılar sitenin yazı tipiyle çizilir; önce o yüklenir
     document.fonts.load(`700 40px ${YAZI}`, 'Ağİ+Ω').catch(() => {}).then(() => {
       if (!gecerli) return
-      s = kur(gl, scene, kalite, duzenYap)
+      s = kur(gl, scene, kalite, duzenYap, ortamYap)
       setS(s)
     })
     return () => {
@@ -139,7 +155,7 @@ function Dongu<B extends CanliBenzetim>({ benzetim: b, duzenAdi, duzenYap, onces
       s.birak()
       scene.environment?.dispose()
     }
-  }, [gl, kalite, scene, duzenYap])
+  }, [gl, kalite, scene, duzenYap, ortamYap])
   useEffect(() => invalidate(), [s, invalidate])
 
   useFrame((_, dt) => {

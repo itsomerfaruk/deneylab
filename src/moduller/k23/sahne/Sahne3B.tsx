@@ -7,6 +7,6 @@ const duzenAdi = (b: Benzetim) => (b.gorev === 'g1' ? 'dortlu' : 'pil')
 // Dışarıda durur: her çizimde yeni işlev verilirse sahne baştan kurulur
 const duzenYap = (ad: string, keskin: THREE.CubeTexture) => (ad === 'dortlu' ? dortluDuzeni(keskin) : pilDuzeni(keskin))
 
-export default function Sahne3B(o: Omit<SahneOzellik<Benzetim>, 'duzenAdi' | 'duzenYap' | 'oncesi'>) {
+export default function Sahne3B(o: Omit<SahneOzellik<Benzetim>, 'duzenAdi' | 'duzenYap' | 'ortamYap' | 'oncesi'>) {
   return <SahneTuvali {...o} duzenAdi={duzenAdi} duzenYap={duzenYap} />
 }

@@ -26,7 +26,7 @@ export const cevre = (id: LewisId, y: Yapi, atom: number) =>
 export const EN_COK_BAG = 3
 export const EN_COK_TEK = 4
 
-export type Sonuc = { durum: 'kaldi' | 'eksik' | 'fazla' | 'dogru'; atomlar: number[] }
+export type Sonuc = { durum: 'kaldi' | 'eksik' | 'fazla' | 'esitsiz' | 'dogru'; atomlar: number[] }
 export function denetle(id: LewisId, y: Yapi): Sonuc {
   const l = MOLEKULLER[id].atomlar
   if (kalan(id, y) > 0) return { durum: 'kaldi', atomlar: [] }
@@ -35,7 +35,9 @@ export function denetle(id: LewisId, y: Yapi): Sonuc {
   const eksik = sec((x) => x < 0)
   if (eksik.length) return { durum: 'eksik', atomlar: eksik }
   const fazla = sec((x) => x > 0)
-  return fazla.length ? { durum: 'fazla', atomlar: fazla } : { durum: 'dogru', atomlar: [] }
+  if (fazla.length) return { durum: 'fazla', atomlar: fazla }
+  // CO₂: bir üçlü ve bir tek bağ da oktete uyar, ama molekülün iki bağı aynıdır
+  return { durum: MOLEKULLER[id].baglar.every((b, i) => b[2] === y.bag[i]) ? 'dogru' : 'esitsiz', atomlar: [] }
 }
 /** Doğru yapı; biten molekülün çizimi için */
 export function dogruYapi(id: LewisId): Yapi {

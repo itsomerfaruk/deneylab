@@ -231,9 +231,24 @@ export function modelDuzeni(): Duzen<Benzetim> {
   const q = new THREE.Quaternion()
   const p = new THREE.Vector3()
   const t = new THREE.Vector3()
+  // Merkez atomu ortada durmayan molekül, dönerken savrulmasın diye ortalanır
+  const ortala = (m: Molekul) => (m === MOLEKULLER.ch3cl ? -0.42 : 0)
+  /** 9. sınıf Görev 4, metanın yanında bekleyen klor atomu */
+  const klor = new THREE.Mesh(new THREE.SphereGeometry(ATOM.Cl.r, 48, 32), parlak(ATOM.Cl.renk))
+  const klorAd = new THREE.Sprite(new THREE.SpriteMaterial({ map: simge('Cl'), depthWrite: false, toneMapped: false }))
+  klorAd.scale.setScalar(ATOM.Cl.r * 1.5)
+  klorAd.renderOrder = 3
+  klorAd.name = 'simge'
+  const klorG = new THREE.Group()
+  klorG.add(klor, klorAd)
+  klorG.position.set(7.2, ORTA.y - 1.6, 1.5)
+  golgeli(klorG)
+  klorAd.castShadow = false
+  sahne.add(klorG)
+  const klorVar = (b: Benzetim) => b.gorev === 'g4' && b.sinif === 9 && b.molekul === 'ch4'
   /** Molekülü her duruşta içine alan küre (cm) */
   const yaricap = (m: Molekul, ayrik: boolean) =>
-    Math.max(...m.atomlar.map((a) => v3(a.p).length() * S * (ayrik ? 1.62 : 1) + ATOM[a.e].r), ...(ayrik ? [] : m.ciftler.map(([i, y]) => v3(m.atomlar[i].p).multiplyScalar(S).addScaledVector(v3(y).normalize(), ATOM[m.atomlar[i].e].r + 2.4).length())))
+    Math.max(...m.atomlar.map((a) => (ayrik ? v3(a.p).multiplyScalar(1.62) : v3(a.p)).add(t.set(0, ortala(m), 0)).length() * S + ATOM[a.e].r), ...(ayrik ? [] : m.ciftler.map(([i, y]) => v3(m.atomlar[i].p).multiplyScalar(S).addScaledVector(v3(y).normalize(), ATOM[m.atomlar[i].e].r + 2.4).length())))
   const cevreler = new Map<number, THREE.Vector3[]>()
   const cevre = (r: number, h = r) => {
     if (!cevreler.has(r)) cevreler.set(r, kose(-r, r, ORTA.y + h, -r * 0.4, r * 0.4, ORTA.y - h))
@@ -261,6 +276,7 @@ export function modelDuzeni(): Duzen<Benzetim> {
       for (const x of hazir.values()) x.grup.visible = false
       for (const x of orbitaller.values()) x.grup.visible = false
       const dunya = (v: THREE.Vector3) => v.applyQuaternion(tutucu.quaternion).add(ORTA)
+      klorG.visible = false
       if (orbitalMi(b)) {
         let o = orbitaller.get(b.molekul)
         if (!o) {
@@ -302,6 +318,7 @@ export function modelDuzeni(): Duzen<Benzetim> {
       let k = hazir.get(b.molekul)
       if (!k) {
         k = molekulYap(m)
+        k.grup.position.y = ortala(m) * S
         hazir.set(b.molekul, k)
         tutucu.add(k.grup)
       }
@@ -313,11 +330,13 @@ export function modelDuzeni(): Duzen<Benzetim> {
       k.ciftler.visible = b.cift && b.birlesme === 1
       if (k.aci) k.aci.visible = b.aci
       k.grup.updateWorldMatrix(true, true)
+      klorG.visible = klorVar(b)
+      if (klorG.visible) simgeyiCevir(klorG, kamera)
       for (const g of k.atomlar) simgeyiCevir(g, kamera)
       if (b.aci && k.aci) sonAdlar[aciYaz(bagAcisi(m))] = dunya(k.aciYeri.clone())
     },
     kadraj: (b) => ({
-      n: orbitalMi(b) ? (b.sigma > 0.6 ? cevre(7.3, 5.6) : cevre(9, 5.7)) : cevre(yaricap(MOLEKULLER[b.molekul], !b.bagli) + 0.3),
+      n: klorVar(b) ? cevre(9.4, 5.6) : orbitalMi(b) ? (b.sigma > 0.6 ? cevre(7.3, 5.6) : cevre(9, 5.7)) : cevre(yaricap(MOLEKULLER[b.molekul], !b.bagli) + 0.3),
       egim: 0.1,
     }),
     adlar: () => sonAdlar,

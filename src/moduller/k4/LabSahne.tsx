@@ -143,7 +143,7 @@ export function LabSahne() {
   ) : (
     <>
       <p className="font-display text-xl font-semibold">{m.formul}</p>
-      {lewisMi(b.molekul) && (yapiBilinir && !(cl && !v.lewis?.includes(b.molekul)) ? <LewisCizimi id={b.molekul} className="mx-auto mt-1 max-h-44 w-full" /> : <p className="mt-1 text-slate-700">Lewis yapısını sağdaki tezgâhta kur; doğru olunca burada görünür.</p>)}
+      {lewisMi(b.molekul) && (yapiBilinir && !(cl && !v.lewis?.includes(b.molekul)) ? <LewisCizimi id={b.molekul} className="mx-auto mt-1 max-h-44 w-full" /> : <p className="mt-1 text-slate-700">Lewis yapısını görevdeki tezgâhta kur; doğru olunca burada görünür.</p>)}
       {orbital && (
         <p className="mt-1 text-sm">
           {b.hibrit === null ? 'Karbonun 2s orbitali ile üç tane 2p orbitali ayrı duruyor.' : `Bir karbonda ${b.hibrit} tane ${b.hibritAdi} orbitali${b.kalanP ? ` ve hibritleşmeyen ${b.kalanP} p orbitali` : ''} var.`}

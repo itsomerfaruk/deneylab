@@ -27,7 +27,7 @@ function tupYap(ad: string, renk: string) {
     c.textBaseline = 'middle'
     let p = 210
     do c.font = `800 ${p--}px ${YAZI}`
-    while (c.measureText(ad).width > w * 0.84)
+    while (c.measureText(ad).width > w * 0.7)
     c.fillText(ad, w / 2, h / 2 + 8)
   }) }))
   e.position.y = 21.6

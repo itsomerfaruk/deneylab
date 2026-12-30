@@ -77,6 +77,7 @@ export function LabSahne() {
   return (
     <KimyaSahnesi
       t={t}
+      yatay={aktif !== 'g2' && aktif !== 'g5'}
       Sahne3B={Sahne3B}
       Sema={Sema}
       hazirla={hazirla}

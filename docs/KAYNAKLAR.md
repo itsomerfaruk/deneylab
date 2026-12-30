@@ -34,10 +34,11 @@ Modeller Blender modülüyle küçültülür, `gltfpack` (MIT) ile sıkıştır�
 ## Siteyle dağıtılan kütüphaneler
 
 React, React Router, Radix UI, class-variance-authority, clsx, tailwind-merge ve Tailwind CSS. Simgeler: Lucide.
-3B sahne: three.js ve React Three Fiber (ikisi de MIT). F5, F13, F16, F24, F35, K21, K6, K14, K4, K23 ve B4'teki bütün modeller ve dokular kodla üretilir; hazır model kullanılmadı. F13'teki aletler gerçek ölçülerdedir
+3B sahne: three.js ve React Three Fiber (ikisi de MIT). F5, F13, F16, F24, F35, K21, K6, K14, K4, K23, B4 ve B8'deki bütün modeller ve dokular kodla üretilir; hazır model kullanılmadı. F13'teki aletler gerçek ölçülerdedir
 (kaynaklar `docs/senaryolar/f13.md`, bölüm 6), yüz tasarımları bizimdir ve marka taşımaz. F24'teki bobinlerin ölçüsü `docs/senaryolar/f24.md`, bölüm 6'daki kaynaktandır; alan kutusu, ray ve üreteç bizim tasarımımızdır. F35'teki fotoselin ışık alan yüzeyi
 gerçek ölçüdedir (kaynak `docs/senaryolar/f35.md`, bölüm 6); tüp, ışık kaynağı ve ölçü aletlerinin tasarımı bizimdir. F16'daki sarsma tablası, bina modelleri, izolatör ve sönümleyici bizim tasarımımızdır; ölçüleri
 `docs/senaryolar/f16.md`, bölüm 6 ve 9'dadır. Yer kesiti ve harita kurgudur, gerçek bir yerin verisi kullanılmadı.
 K21'deki büret, erlenmayer ve ölçü aletlerinin tasarımı bizimdir; kapların ölçüleri
 `docs/senaryolar/k21.md`, bölüm 6'dadır. K6'daki kaplar, ocak, pompa ve manzaralar da kodla üretilir; ölçüleri `docs/senaryolar/k6.md`, bölüm 6'dadır. K14'teki kaplar ve kristaller de öyledir (`docs/senaryolar/k14.md`, bölüm 6). K4'teki molekül modelleri, gaz hücresi ve tüpler kodla üretilir; ölçüler `docs/senaryolar/k4.md`, bölüm 6 ve 9'dadır. K23'teki kaplar, levhalar, köprü ve aletler de öyledir (`docs/senaryolar/k23.md`, bölüm 6).
+B8'deki kızılgeyik, kurt, ağaçlar, otlar ve fotokapan görüntüleri de bizimdir: `araclar/modeller/b8_hayvan.py`, `b8_bitki.py` ve `b8_kare.py` ile Blender'da üretildi; fotoğraf veya hazır model kullanılmadı.
 Düğme, sekme gibi temel bileşenler shadcn/ui düzenindedir. Lisans metinleri paketlerin kendi içindedir.

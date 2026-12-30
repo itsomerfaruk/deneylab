@@ -26,82 +26,86 @@ POST = {
 }
 
 
-def post(tur, tuy):
-    """Post rengi köşedeki tondan gelir; tüylü çizimde tüy de aynı rengi alır"""
-    m = bpy.data.materials.new(tur)
+def rampa(tur, t):
+    k = (0, 0.28, 0.52, 0.75, 1)
+    c = np.array(POST[tur])
+    return np.stack([np.interp(t, k, c[:, i]) for i in range(3)], -1)
+
+
+def boyali(ad, puruz):
+    """Rengi köşelere veya tüylere yazılmış malzeme"""
+    m = bpy.data.materials.new(ad)
     m.use_nodes = True
     n, l = m.node_tree.nodes, m.node_tree.links
+    a = n.new("ShaderNodeAttribute")
+    a.attribute_name = "renk"
     b = n["Principled BSDF"]
-    b.inputs["Roughness"].default_value = 0.62
-    a = n.new("ShaderNodeVertexColor")
-    a.layer_name = "Color"
-    s = n.new("ShaderNodeSeparateColor")
-    r = n.new("ShaderNodeValToRGB")
-    for _ in range(3):
-        r.color_ramp.elements.new(0.5)
-    for e, k, c in zip(r.color_ramp.elements, (0, 0.28, 0.52, 0.75, 1), POST[tur]):
-        e.position, e.color = k, (*c, 1)
-    l.new(a.outputs[0], s.inputs[0])
-    l.new(s.outputs[1], r.inputs[0])
-    if tuy:
-        h = n.new("ShaderNodeHairInfo")
-        k = n.new("ShaderNodeHueSaturation")
-        y = n.new("ShaderNodeMapRange")
-        y.inputs[3].default_value, y.inputs[4].default_value = 0.72, 1.25
-        l.new(h.outputs["Random"], y.inputs[0])
-        l.new(y.outputs[0], k.inputs["Value"])
-        l.new(r.outputs[0], k.inputs["Color"])
-        l.new(k.outputs[0], b.inputs["Base Color"])
-    else:
-        l.new(r.outputs[0], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = puruz
+    l.new(a.outputs["Color"], b.inputs["Base Color"])
     return m
 
 
-def tuyle(o, tur, boy, adet=5200, cocuk=16, kalin=1.0, tohum=1, boylar=None):
-    """Tüyler geriye (x eksi) ve aşağı yatar"""
+def tuyle(o, tur, boy, adet=90000, kalin=0.0011, dik=0.30, tohum=1, akis=(-1, 0, -0.38), boylar=None, pay=0.16):
+    """Her tüy yüzeye yatar: akış yönü (geriye ve aşağı) yüzeye izdüşürülür, biraz dikleştirilir. dik: yüzeyden kalkma"""
     boylar = boylar or KISA.get(tur)
-    o.data.materials.clear()
-    o.data.materials.append(post(tur, True))
-    # Tüyler yalnızca yüz köşesine yazılmış rengi okuyabilir
-    kaynak = [tuple(d.color) for d in o.data.color_attributes["Color"].data]
-    o.data.color_attributes.remove(o.data.color_attributes["Color"])
-    ko = o.data.color_attributes.new("Color", "BYTE_COLOR", "CORNER")
-    for l in o.data.loops:
-        ko.data[l.index].color = kaynak[l.vertex_index]
-    o.data.color_attributes.active_color = ko
-    o.data.color_attributes.render_color_index = 0
+    r = np.random.default_rng(tohum)
+    m = o.data
+    nv, nf = len(m.vertices), len(m.polygons)
+    co, no = np.empty(nv * 3), np.empty(nv * 3)
+    m.vertices.foreach_get("co", co)
+    m.vertices.foreach_get("normal", no)
+    co, no = co.reshape(-1, 3), no.reshape(-1, 3)
+    m.calc_loop_triangles()
+    uc = np.empty(len(m.loop_triangles) * 3, int)
+    m.loop_triangles.foreach_get("vertices", uc)
+    uc = uc.reshape(-1, 3)
+    c = np.empty(nv * 4)
+    m.color_attributes["Color"].data.foreach_get("color", c)
+    ton = c.reshape(-1, 4)[:, 1]
+    a = m.color_attributes.new("renk", "FLOAT_COLOR", "POINT")
+    a.data.foreach_set("color", np.concatenate([rampa(tur, ton) * 0.8, np.ones((nv, 1))], 1).ravel())
+    m.materials.clear()
+    m.materials.append(boyali(tur, 0.6))
+    for p in m.polygons:
+        p.use_smooth = True
+    p0, p1, p2 = co[uc[:, 0]], co[uc[:, 1]], co[uc[:, 2]]
+    alan = np.linalg.norm(np.cross(p1 - p0, p2 - p0), axis=1)
     # Göz, burun, tırnak ve boynuz tüysüzdür
-    g = o.vertex_groups.new(name="tuy")
-    uz = o.vertex_groups.new(name="uzunluk")
-    for v in o.data.vertices:
-        t = kaynak[v.index][1]
-        g.add([v.index], 0.0 if t < 0.05 or (tur == "geyik" and "k" not in o and v.co.z > 1.72) else 1.0, "REPLACE")
-        uz.add([v.index], boylar(v.co) if boylar else 1.0, "REPLACE")
-    bpy.context.view_layer.objects.active = o
-    p = o.modifiers.new("tuy", "PARTICLE_SYSTEM").particle_system
-    p.vertex_group_density = "tuy"
-    p.vertex_group_length = "uzunluk"
-    p.seed = tohum
-    a = p.settings
-    a.type = "HAIR"
-    a.count = adet
-    a.hair_length = boy
-    a.hair_step = 4
-    a.normal_factor = 0.0032 * boy / 0.03
-    a.object_align_factor = V((-0.0105, 0, -0.0045)) * (boy / 0.03)
-    a.factor_random = 0.0022 * boy / 0.03
-    a.child_type = "INTERPOLATED"
-    a.rendered_child_count = cocuk
-    a.child_length = 1
-    a.child_roundness = 0.4
-    a.roughness_1 = 0.004
-    a.roughness_2 = 0.012
-    a.clump_factor = 0.32
-    a.root_radius = 0.75 * kalin
-    a.tip_radius = 0.12
-    a.radius_scale = 0.0016 * boy / 0.03
-    a.use_emit_random = True
-    a.material = 1
+    ciplak = (ton[uc] < 0.05).any(1)
+    if tur == "geyik" and "k" not in o:
+        ciplak |= co[uc][:, :, 2].mean(1) > 1.72
+    alan[ciplak] = 0
+    s = r.choice(len(uc), adet, p=alan / alan.sum())
+    u, v = r.random(adet), r.random(adet)
+    ters = u + v > 1
+    u[ters], v[ters] = 1 - u[ters], 1 - v[ters]
+    w = np.stack([1 - u - v, u, v], 1)
+    yer = (co[uc[s]] * w[..., None]).sum(1)
+    n = (no[uc[s]] * w[..., None]).sum(1)
+    n /= np.linalg.norm(n, axis=1, keepdims=True)
+    t = (ton[uc[s]] * w).sum(1)
+    f = np.array(akis, float)
+    y = f - (n @ f)[:, None] * n
+    y /= np.maximum(np.linalg.norm(y, axis=1, keepdims=True), 0.25)
+    # Tutam tutam küçük yön değişimleri
+    g = sum(np.sin(yer @ (r.normal(size=3) * 90) + k)[:, None] * r.normal(size=3) for k in range(5)) * (0.006 if tur == "geyik" else 0.02)
+    L = boy * r.uniform(0.7, 1.15, adet) * (np.array([boylar(V(q)) for q in yer]) if boylar else 1)
+    y = y + n * dik + g + r.normal(0, 0.10, (adet, 3))
+    y /= np.linalg.norm(y, axis=1, keepdims=True)
+    P = np.stack([yer + (y * k - n * 0.32 * dik * k * k) * L[:, None] for k in (0, 0.35, 0.7, 1.0)], 1)
+    h = bpy.data.hair_curves.new("tuy")
+    h.add_curves([4] * adet)
+    h.points.foreach_set("position", P.astype(np.float32).ravel())
+    h.points.foreach_set("radius", np.tile(np.array([1.0, 0.9, 0.62, 0.12]) * kalin, adet).astype(np.float32))
+    renk = h.attributes.new("renk", "FLOAT_COLOR", "POINT")
+    q = rampa(tur, np.clip(t + r.normal(0, 0.03, adet), 0, 1)) * r.uniform(0.84, 1.13, adet)[:, None]
+    # Dip koyu, uç açık
+    q = np.stack([q * k for k in (0.80, 0.92, 1.03, 1.10)], 1).reshape(-1, 3)
+    renk.data.foreach_set("color", np.concatenate([q, np.ones((len(q), 1))], 1).astype(np.float32).ravel())
+    h.materials.append(boyali("tuy", 0.5))
+    k = bpy.data.objects.new("tuy", h)
+    bpy.context.collection.objects.link(k)
+    k.parent = o
     return o
 
 
@@ -115,7 +119,7 @@ def kisa(bas, r, bacak, az=0.4):
     return f
 
 
-KISA = {"geyik": None, "tavsan": kisa((0.17, 0.21), 0.085, 0.035, 0.28), "tilki": kisa((0.42, 0.50), 0.13, 0.17), "domuz": kisa((0.80, 0.42), 0.26, 0.30, 0.35)}
+KISA = {"kurt": lambda c: 0.28 + 0.72 * min(min(1, max(0, (0.60 - c.x) / 0.14)), min(1, max(0, (c.z - 0.20) / 0.22))), "tavsan": kisa((0.17, 0.21), 0.085, 0.035, 0.45), "tilki": kisa((0.42, 0.50), 0.13, 0.17), "domuz": kisa((0.80, 0.42), 0.26, 0.30, 0.35)}
 
 
 def koy(o, x, y, don=0.0, k=1.0, z=0.0):
@@ -260,7 +264,9 @@ def cek(ad, kam, hedef, mercek=60, en=720, boy=450, acik=2.4, ornek=int(__import
         bpy.context.collection.objects.link(k)
     s.render.engine = "CYCLES"
     s.cycles.samples = ornek
-    s.cycles.use_denoising = False
+    s.cycles.use_denoising = True
+    s.cycles.denoiser = "OPENIMAGEDENOISE"
+    s.cycles.denoising_prefilter = "ACCURATE"
     s.cycles.max_bounces = 5
     s.cycles.transparent_max_bounces = 24
     s.cycles_curves.shape = "RIBBONS"
@@ -278,9 +284,9 @@ def cek(ad, kam, hedef, mercek=60, en=720, boy=450, acik=2.4, ornek=int(__import
 
 # ---------- Kareler ----------
 def kurt_geyik(r):
-    koy(tuyle(H.geyik("g", False, "durur"), "geyik", 0.016, 9000, 26, 0.7), 1.55, 2.6, 25)
-    koy(tuyle(H.geyik("g2", False, "yurur"), "geyik", 0.016, 9000, 26, 0.7, tohum=2), 3.1, 4.4, 10)
-    koy(tuyle(H.kurt("k", "iz"), "kurt", 0.055, 5200, 20), -1.25, 0.2, 18)
+    koy(tuyle(H.geyik("g", False, "durur"), "geyik", 0.020, 170000, 0.0011, 0.10), 1.55, 2.6, 25)
+    koy(tuyle(H.geyik("g2", False, "yurur"), "geyik", 0.020, 170000, 0.0011, 0.10, tohum=2), 3.1, 4.4, 10)
+    koy(tuyle(H.kurt("k", "iz"), "kurt", 0.058, 150000, 0.0010, 0.24), -1.25, 0.2, 18)
     zemin(r, 210, 6)
     arka(r)
     return dict(kam=(-0.6, -6.6, 1.25), hedef=(0.45, 1.2, 0.72), mercek=52)
@@ -288,15 +294,15 @@ def kurt_geyik(r):
 
 def iki_erkek(r):
     for ad, x, d, t in (("g", -1.62, 0, 1), ("g2", 1.62, 180, 2)):
-        koy(tuyle(H.geyik(ad, True, "durur"), "geyik", 0.017, 9000, 26, 0.7, tohum=t), x, 0.4, d)
+        koy(tuyle(H.geyik(ad, True, "durur"), "geyik", 0.022, 190000, 0.0011, 0.12, tohum=t), x, 0.4, d)
     zemin(r, 200, 6)
     arka(r)
     return dict(kam=(0.2, -7.6, 1.35), hedef=(0, 0.4, 1.12), mercek=50)
 
 
 def geyik_tavsan(r):
-    koy(tuyle(H.geyik("g", False, "otlar"), "geyik", 0.016, 9000, 26, 0.7), -0.45, 1.0, 5)
-    koy(tuyle(H.tavsan("t"), "tavsan", 0.017, 7000, 14), 1.05, -1.35, 160, 1.25)
+    koy(tuyle(H.geyik("g", False, "otlar"), "geyik", 0.020, 170000, 0.0011, 0.10), -0.45, 1.0, 5)
+    koy(tuyle(H.tavsan("t"), "tavsan", 0.019, 130000, 0.00035, 0.26), 1.05, -1.35, 160, 1.25)
     zemin(r, 230, 5.5, yogun=0.75)
     arka(r)
     return dict(kam=(0.5, -5.8, 0.85), hedef=(0.35, 0.3, 0.55), mercek=50, acik=3.6)
@@ -433,10 +439,7 @@ def kene(r):
     for d in a.data:
         d.color = (1, 0.50 + 0.05 * r.normal(), 0, 1)
     o["k"] = 9
-    tuyle(o, "geyik", 0.022, 26000, 26, 0.9)
-    s = o.particle_systems[0].settings
-    s.object_align_factor = (-0.010, -0.002, 0)
-    s.normal_factor = 0.0035
+    tuyle(o, "geyik", 0.030, 190000, 0.00034, 0.20, akis=(-1, -0.25, 0))
     g = H.Govde()
     e = H.A
     g.ekle(lambda p: H.elips(p, e(0, 0.006, 0), e(0.0105, 0.0052, 0.0082)), 0.002)
@@ -475,22 +478,22 @@ def mese_ot(r):
 
 
 def tavsan(r):
-    koy(tuyle(H.tavsan("t"), "tavsan", 0.017, 9000, 20), 0.0, 0.0, 18)
+    koy(tuyle(H.tavsan("t"), "tavsan", 0.019, 130000, 0.00035, 0.26), 0.0, 0.0, 18)
     zemin(r, 230, 4, yogun=0.42)
     arka(r, 12)
     return dict(kam=(0.35, -1.65, 0.30), hedef=(0.02, 0, 0.13), mercek=62, acik=4)
 
 
 def geyik(r):
-    koy(tuyle(H.geyik("g", True, "durur"), "geyik", 0.017, 9000, 26, 0.7), -0.55, 1.4, 14)
-    koy(tuyle(H.geyik("g2", False, "otlar"), "geyik", 0.016, 9000, 26, 0.7, tohum=3), 1.5, 2.9, -165)
+    koy(tuyle(H.geyik("g", True, "durur"), "geyik", 0.022, 190000, 0.0011, 0.12), -0.55, 1.4, 14)
+    koy(tuyle(H.geyik("g2", False, "otlar"), "geyik", 0.020, 170000, 0.0011, 0.10, tohum=3), 1.5, 2.9, -165)
     zemin(r, 230, 6, yogun=0.9)
     arka(r)
     return dict(kam=(0.4, -5.6, 1.15), hedef=(0.1, 1.4, 1.02), mercek=45)
 
 
 def domuz(r):
-    koy(tuyle(H.domuz("d"), "domuz", 0.075, 5600, 16, 1.5), -0.1, 0.2, 16)
+    koy(tuyle(H.domuz("d"), "domuz", 0.085, 110000, 0.0014, 0.22), -0.1, 0.2, 16)
     zemin(r, 90, 5, 5200, 0.7)
     for _ in range(16):
         palamut(r.uniform(0.3, 1.5), r.uniform(-0.9, 0.1), 0.035, 1.5, r.uniform(0, 3))
@@ -499,15 +502,15 @@ def domuz(r):
 
 
 def tilki(r):
-    koy(tuyle(H.tilki("t"), "tilki", 0.034, 8200, 20), 0.02, 0.1, 14)
+    koy(tuyle(H.tilki("t"), "tilki", 0.040, 150000, 0.00065, 0.24), 0.02, 0.1, 14)
     zemin(r, 170, 4, 4200, 0.55)
     arka(r, 13)
     return dict(kam=(0.4, -2.5, 0.48), hedef=(-0.06, 0.1, 0.30), mercek=55, acik=3)
 
 
 def kurt(r):
-    koy(tuyle(H.kurt("k", "yurur"), "kurt", 0.055, 6200, 22), 0.0, 0.1, 16)
-    koy(tuyle(H.kurt("k2", "durur"), "kurt", 0.055, 5200, 16, tohum=4), 1.4, 2.6, 160)
+    koy(tuyle(H.kurt("k", "yurur"), "kurt", 0.058, 150000, 0.0010, 0.24), 0.0, 0.1, 16)
+    koy(tuyle(H.kurt("k2", "durur"), "kurt", 0.058, 150000, 0.0010, 0.24, tohum=4), 1.4, 2.6, 160)
     zemin(r, 180, 5, 3600, 0.7)
     arka(r)
     return dict(kam=(0.6, -4.0, 0.80), hedef=(0.08, 0.2, 0.54), mercek=52, acik=3)
@@ -527,7 +530,7 @@ def mantar(r):
         o = ag("mantar", v, f, np.repeat([0.1, 0.12, 0.12, 0.15, 0.3, 0.75, 0.85, 0.95, 1, 1], n), malzeme("mantar", [(0.72, 0.64, 0.50), (0.55, 0.40, 0.22), (0.40, 0.20, 0.075), (0.27, 0.12, 0.045)], 0.45))
         for q in o.data.polygons:
             q.use_smooth = True
-        o.location, o.scale, o.rotation_euler = (x, y, z), (b, b, b), (0.1, e, 0)
+        o.location, o.scale, o.rotation_euler = (x, y, z), (b * 0.82, b * 0.82, b), (0.1, e, 0)
     arka(r, 9)
     return dict(kam=(0.12, -1.75, 0.42), hedef=(-0.02, -0.05, 0.22), mercek=55, acik=3.6)
 

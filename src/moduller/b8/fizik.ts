@@ -57,6 +57,6 @@ export const URETICI = 10000
 export const ORANLAR = [10, 5, 20] as const
 export type Oran = (typeof ORANLAR)[number]
 export const BASAMAKLAR = ['Üretici (bitki)', 'Otçul (kızılgeyik)', 'Etçil (kurt)'] as const
-export const enerji = (basamak: number, oran: number) => URETICI * (oran / 100) ** basamak
+export const enerji = (basamak: number, oran: number) => (URETICI * oran ** basamak) / 100 ** basamak
 /** Atılamayan maddenin yoğunluğu: bu modelde her basamakta 5 kat (varsayım) */
 export const birikim = (basamak: number) => 5 ** basamak

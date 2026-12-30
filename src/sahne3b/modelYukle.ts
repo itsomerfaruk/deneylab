@@ -26,6 +26,11 @@ function ac(m: THREE.Mesh, olcek: number) {
     const t = new Float32Array(p.count)
     for (let i = 0; i < p.count; i++) t[i] = r.getX(i)
     g.setAttribute('golge', new THREE.BufferAttribute(t, 1))
+    // Yeşil kanal başka bir bilgi taşıyorsa (B8: post tonu) ayrıca verilir
+    const y = new Float32Array(p.count)
+    let ayri = false
+    for (let i = 0; i < p.count; i++) if (Math.abs((y[i] = r.getY(i)) - t[i]) > 0.02) ayri = true
+    if (ayri) g.setAttribute('ton', new THREE.BufferAttribute(y, 1))
   }
   g.setIndex(m.geometry.index)
   return g

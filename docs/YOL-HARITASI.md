@@ -15,7 +15,7 @@ Kristal Bahçesi (K14) kimya öğretmenince onaylandı ve `main` dalında açık
 Molekül Atölyesi (K4) kimya öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026).
 Çinko-Bakır Pili (K23) kimya öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026).
 İlk sürümün beş kimya simülasyonu tamamlandı.
-**Şimdiki iş:** Biyoloji senaryoları ve öğretmen onay dosyaları (`biyoloji-senaryolar` dalı): B17, B4, B8 ve B26 bitti; B13 sırada. Kurallar `docs/PROJE.md` bölüm 28'de.
+**Şimdiki iş:** Biyoloji senaryoları ve öğretmen onay dosyaları (`biyoloji-senaryolar` dalı): Beş biyoloji senaryosu da (B17, B4, B8, B26, B13) yazıldı; biyoloji öğretmeninin onayı bekleniyor. Kurallar `docs/PROJE.md` bölüm 28'de.
 Biyoloji öğretmeni hiçbirini henüz görmedi. Simülasyonların kodlanması ve ana dalla birleştirme öğretmen onayından sonradır.
 Teker teker; biri yayına girmeden ötekine başlanmaz.
 
@@ -143,7 +143,7 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
   - [x] B4 senaryosu ve onay dosyası (onay bekliyor)
   - [x] B8 senaryosu ve onay dosyası (onay bekliyor)
   - [x] B26 senaryosu ve onay dosyası (onay bekliyor)
-  - [ ] B13 senaryosu ve onay dosyası
+  - [x] B13 senaryosu ve onay dosyası (onay bekliyor)
   - [ ] Biyoloji öğretmeninin onayı
   - [ ] `main` ile birleştirme
 - [ ] Kalan simülasyonlar. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar

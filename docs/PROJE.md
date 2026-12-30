@@ -450,3 +450,4 @@ Beşi de taslaktır; **biyoloji öğretmeninin onayı bekleniyor.** Ayrıntı: `
   Kurtlar gidince geyik 1000'den 3450'ye çıkar, sonra iner. Süksesyon simülasyonda yok, derste işlenir. Yalnızca enerji piramidi kurulur; %10 aktarım "yaklaşık ve ortalama" diye verilir.
 - **B26:** Haritadaki "tedaviyi yarıda keser" fikri kaldırıldı; direnci artırdığı yönündeki cümle tartışmalı (Llewelyn ve ark., 2017). Yerine virüse karşı gereksiz antibiyotik
   kullanımı kondu. Direncin önceden var olduğu, kopya kap deneyiyle gösterilir. İlaç adı, miktar, süre ve bakteri üretme yöntemi hiçbir yerde yazmaz.
+- **B13:** Kol masada yatay durur; yer çekimi "gevşeyen kas iter" yanılgısını beslemesin. Program sınırı (s. 56) nedeniyle kalsiyum, ATP ve çapraz köprüler yoktur. Kısalmadan kasılma ayrı bir görevdir.

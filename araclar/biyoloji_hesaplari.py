@@ -220,7 +220,36 @@ def b26(s: Senaryo):
     s.dogru(s.metin.count("| Var | 3 | 17, 42, 88 |") == 3, "üç kopyada aynı koloniler")
 
 
-SENARYOLAR = {"b17": b17, "b4": b4, "b8": b8, "b26": b26}
+def b13(s: Senaryo):
+    # Görev 1: boy değişimi; pazı 100°'de, üç başlı 90°'de ölçülmüş, açıyla orantılı
+    pazi, uc = round(12.8 * 0.56, 1), round(12.7 * 0.28, 1)
+    isaret = lambda x: ("+" if x > 0 else "") + yaz(x, 1)
+    for aci in (30, 60, 90, 120):
+        s.ara(satir(f"{aci}°" + (" (başlangıç)" if aci == 30 else ""), f"{isaret(-pazi * (aci - 30) / 100)} cm", f"{isaret(uc * (aci - 30) / 90)} cm"))
+    # Görev 4: kaldıraç
+    for yuk in (0, 1, 2, 4):
+        f = 9.81 * (1.6 * 16 + yuk * 33) / 4.5
+        s.ara(satir(f"{yuk} kg" if yuk else "Yük yok", "90°'de sabit", "Değişmiyor", f"{yaz(f)} N"))
+    s.dogru(abs(0.0223 * 70 - 1.6) < 0.05, "önkol ve el yaklaşık 1,6 kg")
+    # Görev 5: sarkomer
+    a, ak = 1.60, 1.27
+    boylar = (3.40, 3.00, 2.60)
+    s.ara(satir("Sarkomer (Z'den Z'ye)", *(yaz(x, 2) for x in boylar)))
+    s.ara(satir("Miyozin ipliği = A bandı", *(yaz(a, 2) for _ in boylar)))
+    s.ara(satir("Aktin ipliği (her biri)", *(yaz(ak, 2) for _ in boylar)))
+    s.ara(satir("I bandı", *(yaz(x - a, 2) for x in boylar)))
+    h = [round(x - 2 * ak, 6) for x in boylar]
+    s.ara(satir("H bandı", *(yaz(x, 2) for x in h)))
+    s.ara(satir("Bir yandaki üst üste binme", *(yaz(round((a - x) / 2, 6), 2) for x in h)))
+    s.dogru(all(x > 0 for x in h), "H bandı hiçbir durumda sıfıra inmiyor")
+    n = 0.128 / 2.8e-6
+    s.dogru(45_500 < n < 46_500, "uç uca yaklaşık 46 000 sarkomer")
+    s.dogru(yaz(46_000 * 0.80e-6 * 100, 1) == "3,7", "toplam kısalma 3,7 cm")
+    # Aktarma 2
+    s.ara(f"Sarkomer {yaz(a + 1.60, 2)} µm'den {yaz(a + 1.20, 2)} µm'ye inmiştir")
+
+
+SENARYOLAR = {"b17": b17, "b4": b4, "b8": b8, "b26": b26, "b13": b13}
 
 if __name__ == "__main__":
     secilen = [a.lower() for a in sys.argv[1:]] or list(SENARYOLAR)

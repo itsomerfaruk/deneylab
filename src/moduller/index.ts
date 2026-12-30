@@ -13,6 +13,7 @@ export const moduller: Record<string, () => Promise<ModulKaynagi>> = {
   K14: () => import('./k14').then((m) => m.modul),
   K4: () => import('./k4').then((m) => m.modul),
   K23: () => import('./k23').then((m) => m.modul),
+  B17: () => import('./b17').then((m) => m.modul),
   F5: () => import('./f5').then((m) => m.modul),
   F13: () => import('./f13').then((m) => m.modul),
   F16: () => import('./f16').then((m) => m.modul),

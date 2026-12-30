@@ -17,6 +17,6 @@ const oncesi = (b: Benzetim, azHareket: boolean) => {
   if (b.donus === 'gercek' && azHareket) b.aci = 0
 }
 
-export default function Sahne3B(o: Omit<SahneOzellik<Benzetim>, 'duzenAdi' | 'duzenYap' | 'oncesi'>) {
+export default function Sahne3B(o: Omit<SahneOzellik<Benzetim>, 'duzenAdi' | 'duzenYap' | 'ortamYap' | 'oncesi'>) {
   return <SahneTuvali {...o} duzenAdi={duzenAdi} duzenYap={duzenYap} oncesi={oncesi} />
 }

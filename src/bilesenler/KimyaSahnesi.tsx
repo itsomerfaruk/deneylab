@@ -19,13 +19,13 @@ const Baslik = ({ children, sag }: { children: ReactNode; sag?: ReactNode }) => 
 )
 
 /**
- * Kimya simülasyonlarının üç görünümü: kapta görünen, taneciklerde olan, denklemde (veya simgede) yazan.
+ * Kimya simülasyonlarının üç görünümü: kapta görünen, taneciklerde olan, denklemde (veya simgede) yazan. Biyolojide iki görünüm vardır.
  * Üçü de aynı benzetimden beslenir. Geniş ekranda yan yana, telefonda alt altadır; telefonda "Kapta" ekranda kalır.
  */
-export function KimyaSahnesi<B extends CanliDuzenek>({ t, Sahne3B, Sema, etiket, tarif, gostergeler, dugmeler, ustunde, tanecik, tanecikAlti, denklem, denklemAdi = 'Denklemde', kaptaYerine, yatay, buyukAd = 'Kapta', ortaAd = 'Taneciklerde' }: {
+export function KimyaSahnesi<B extends CanliDuzenek>({ t, Sahne3B, Sema, etiket, tarif, gostergeler, dugmeler, ustunde, tanecik, tanecikAlti, denklem, denklemAdi = 'Denklemde', kaptaYerine, yatay, buyukAd = 'Kapta', ortaAd = 'Taneciklerde', modelUyarisi = ortaAd === 'Taneciklerde', hazirla, zemin = 'bg-[#2a56bd]' }: {
   t: Tezgah<B>
   /** Sahnenin 3B çizimi; ilk gerektiğinde yüklenir */
-  Sahne3B: ComponentType<Omit<SahneOzellik<B>, 'duzenAdi' | 'duzenYap' | 'oncesi'>>
+  Sahne3B: ComponentType<Omit<SahneOzellik<B>, 'duzenAdi' | 'duzenYap' | 'ortamYap' | 'oncesi'>>
   /** 3B açılmayan cihazda onun yerini tutan çizim */
   Sema: ComponentType<{ b: B; className?: string }>
   etiket: string
@@ -37,7 +37,8 @@ export function KimyaSahnesi<B extends CanliDuzenek>({ t, Sahne3B, Sema, etiket,
   ustunde?: ReactNode
   tanecik: ReactNode
   tanecikAlti?: ReactNode
-  denklem: ReactNode
+  /** Verilmezse iki görünüm vardır (biyoloji) */
+  denklem?: ReactNode
   denklemAdi?: string
   /** Kapta yapılan ölçüm yoksa sahnenin yerine geçen kart */
   kaptaYerine?: ReactNode
@@ -49,6 +50,12 @@ export function KimyaSahnesi<B extends CanliDuzenek>({ t, Sahne3B, Sema, etiket,
   ortaAd?: string
   /** Geniş düzenekler: sahne üstte boydan boya, öteki iki görünüm altında */
   yatay?: boolean
+  /** Ortadaki görünümün altında model uyarısı */
+  modelUyarisi?: boolean
+  /** 3B modeller indirilir; indirilemezse ders çizim ve düğmelerle yürür */
+  hazirla?: () => Promise<unknown>
+  /** Sahne açılana kadar görünen zemin */
+  zemin?: string
 }) {
   const { b, yap, uyandir, cizimYok } = t
   const [hazir, setHazir] = useState<null | boolean>(null)
@@ -62,8 +69,11 @@ export function KimyaSahnesi<B extends CanliDuzenek>({ t, Sahne3B, Sema, etiket,
   useEffect(() => {
     const v = webglVar()
     setKalite(ilkKalite())
-    setHazir(v)
-  }, [])
+    if (!v || !hazirla) return setHazir(v)
+    let gecerli = true
+    hazirla().then(() => gecerli && setHazir(true), () => gecerli && setHazir(false))
+    return () => void (gecerli = false)
+  }, [hazirla])
   // Sahne çiziliyorsa hareketi çizim döngüsü, çizilmiyorsa tezgâhın saati ilerletir
   useEffect(() => {
     cizimYok.current = !hazir || !!kaptaYerine
@@ -71,7 +81,7 @@ export function KimyaSahnesi<B extends CanliDuzenek>({ t, Sahne3B, Sema, etiket,
 
   return (
     <div className={cn('max-lg:contents lg:grid lg:gap-3', yatay ? 'lg:grid-cols-2' : 'lg:grid-cols-[minmax(0,1.32fr)_minmax(0,1fr)]')}>
-      <section aria-label={buyukAd} className={cn(EKRANDA_KALAN, 'lg:static! lg:z-auto', yatay ? 'lg:col-span-2' : 'lg:row-span-2')}>
+      <section aria-label={buyukAd} className={cn(EKRANDA_KALAN, 'lg:static! lg:z-auto', yatay ? 'lg:col-span-2' : denklem && 'lg:row-span-2')}>
         <div className="overflow-hidden lg:rounded-xl lg:border">
           <Baslik
             sag={
@@ -88,7 +98,8 @@ export function KimyaSahnesi<B extends CanliDuzenek>({ t, Sahne3B, Sema, etiket,
             {buyukAd}
           </Baslik>
           {kaptaYerine ?? (
-            <div className={cn('relative h-[34svh] min-h-64 overflow-hidden bg-[#2a56bd] select-none sm:h-[44svh]', yatay ? 'lg:h-[min(40vh,30rem)]' : 'lg:h-[min(58vh,43rem)]')}>
+            <div className={cn('relative h-[34svh] min-h-64 overflow-hidden select-none sm:h-[44svh]', yatay ? 'lg:h-[min(40vh,30rem)]' : 'lg:h-[min(58vh,43rem)]', zemin)}>
+              {hazir === null && hazirla && <p className="grid h-full place-items-center text-lg text-white">Model yükleniyor…</p>}
               {hazir === false && (
                 <div className="flex h-full flex-col bg-white">
                   <p className="bg-primary-soft px-4 py-2 text-center text-sm text-blue-950">
@@ -115,13 +126,15 @@ export function KimyaSahnesi<B extends CanliDuzenek>({ t, Sahne3B, Sema, etiket,
         {tanecik}
         <div className="px-3 py-2 text-sm">
           {tanecikAlti}
-          {ortaAd === 'Taneciklerde' && <p className="mt-1 text-slate-700">{MODEL_UYARISI}</p>}
+          {modelUyarisi && <p className="mt-1 text-slate-700">{MODEL_UYARISI}</p>}
         </div>
       </section>
-      <section aria-label={denklemAdi} className="min-w-0 overflow-hidden rounded-xl border">
-        <Baslik>{denklemAdi}</Baslik>
-        <div className="px-3 py-2.5">{denklem}</div>
-      </section>
+      {denklem && (
+        <section aria-label={denklemAdi} className="min-w-0 overflow-hidden rounded-xl border">
+          <Baslik>{denklemAdi}</Baslik>
+          <div className="px-3 py-2.5">{denklem}</div>
+        </section>
+      )}
       {hazir && !kaptaYerine && <div className="lg:col-span-2 max-lg:hidden"><KaliteSecimi kalite={kalite} otomatik={otomatik} sec={(k, o) => { setOtomatik(o); setKalite(k) }} /></div>}
     </div>
   )

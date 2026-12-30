@@ -172,7 +172,7 @@ class Belge:
             p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Twips(330), Twips(-190)
             bosluk(p, 0, 2)
 
-    def tablo(self, satirlar, basliklar=None, genislikler=None, yan_zemin=False, yukseklik=None):
+    def tablo(self, satirlar, basliklar=None, genislikler=None, yan_zemin=False, yukseklik=None, bitisik=False):
         satirlar = [[temizle(h) for h in s] for s in satirlar]
         hepsi = ([basliklar] if basliklar else []) + satirlar
         n = len(hepsi[0])
@@ -199,9 +199,9 @@ class Belge:
                     p = c.paragraphs[0] if k == 0 else c.add_paragraph()
                     kosu(p, par, boyut if boyut != 11 else None, kalin=bas)
                     # Küçük tablolar bölünmesin; başlık satırı ilk veri satırıyla kalsın
-                    bosluk(p, 0, 0, bas or (len(hepsi) <= 7 and i < len(hepsi) - 1))
+                    bosluk(p, 0, 0, bas or bitisik or (len(hepsi) <= 7 and i < len(hepsi) - 1))
         p = self.d.add_paragraph()
-        bosluk(p, 0, 0)
+        bosluk(p, 0, 0, bitisik)
         p.paragraph_format.line_spacing = Pt(8)
 
     @staticmethod
@@ -390,7 +390,7 @@ def uret(ad: str) -> Path:
     # 7. Onay
     b.baslik("7. Onay ve düzeltmeler")
     b.tablo([["☐", "Onaylıyorum."], ["☐", "Aşağıdaki düzeltmeler yapılırsa onaylıyorum."],
-             ["☐", "Düzeltmelerden sonra yeniden görmek istiyorum."]], ["Seçiniz", "Karar"], [1200, 8666])
+             ["☐", "Düzeltmelerden sonra yeniden görmek istiyorum."]], ["Seçiniz", "Karar"], [1200, 8666], bitisik=True)
     b.tablo([["Düzeltmeler", ""], ["Adı soyadı", ""], ["Tarih ve imza", ""]], genislikler=[2200, 7666], yan_zemin=True,
             yukseklik=[2400, 420, 700])
     cikti = yol.with_name(f"{ad}-ogretmen-onay.docx")

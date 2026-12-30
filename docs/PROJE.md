@@ -446,3 +446,5 @@ Beşi de taslaktır; **biyoloji öğretmeninin onayı bekleniyor.** Ayrıntı: `
   isteğe bağlı bir karttır; yerine Starling hipotezi (kılcal damar alışverişi) ve lenf eklendi. Kan gerçek renginde görünür, mavi şema yalnızca ölçümden sonra açılır.
 - **B4:** Program "konsantrasyon" diyor; ekranda ilk geçtiği yerde "konsantrasyon (derişim)" yazar. İzotonik, hipertonik, hipotonik, plazmoliz ve turgor programın bu bölümünde
   geçmediği için isteğe bağlı kartta. Dengede iki yöndeki geçiş ayrı ayrı sayılır (80 ve 80). Patates kütleleri yayımlanmış bir üniversite ders sorusundandır.
+- **B8:** Türler kızılgeyik ve kurttur (Kuzeybatı Anadolu'da birlikte yaşadıkları yayımlanmış); orman kurgudur ve sayılar bizim modelimizden gelir, bu ekranda yazar.
+  Kurtlar gidince geyik 1000'den 3450'ye çıkar, sonra iner. Süksesyon simülasyonda yok, derste işlenir. Yalnızca enerji piramidi kurulur; %10 aktarım "yaklaşık ve ortalama" diye verilir.

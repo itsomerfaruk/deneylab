@@ -136,7 +136,47 @@ def b4(s: Senaryo):
         onceki = d
 
 
-SENARYOLAR = {"b17": b17, "b4": b4}
+def orman(g0=1000.0, w0=20.0, k=100.0, b0=70.0, yil=40, adim=200):
+    """Bitki (%), kızılgeyik ve kurt; her yılın başındaki değerler."""
+    b, g, w = b0, g0, w0
+    cikti, d = [(b, g, w)], 1 / adim
+    for _ in range(yil):
+        for _ in range(adim):
+            db = 0.3 * b * (1 - b / k) - 0.00009 * g * b
+            dg = g * (0.005 * b - 0.15 - 0.01 * w)
+            dw = 0.25 * w * (g / 1000 - 1)
+            b, g, w = b + db * d, g + dg * d, w + dw * d
+        cikti.append((b, g, w))
+    return cikti
+
+
+def b8(s: Senaryo):
+    on = lambda x: yaz(round(x / 10) * 10)
+    olagan = orman()
+    s.dogru(all(abs(b - 70) < 1e-6 and abs(g - 1000) < 1e-6 and abs(w - 20) < 1e-6 for b, g, w in olagan), "başlangıç denge noktası")
+    kurak = orman(k=60, yil=10)
+    for y in (0, 1, 3, 5, 10):
+        b, g, w = kurak[y]
+        s.ara(satir(y, f"%{yaz(b)}", on(g), yaz(w)))
+    kurtsuz = orman(w0=0, yil=100)
+    tepe = max(range(101), key=lambda y: kurtsuz[y][1])
+    s.dogru(tepe == 11, "en yüksek geyik sayısı 11. yılda")
+    for y in (0, 5, 11, 20, 30, 40):
+        b, g, _ = kurtsuz[y]
+        s.ara(satir(y, "1000", "%70", on(g) + (" (en yüksek)" if y == tepe else ""), f"%{yaz(b)}"))
+    s.dogru(abs((0.005 * 70 - 0.15) - 0.20) < 1e-9, "kurtsuz artış yılda %20 ile başlar")
+    for ad, k in (("Olağan", 100), ("Olağanın %60'ı", 60)):
+        for g0 in (200, 1000, 3000):
+            o = orman(g0=g0, w0=0, k=k, b0=0.7 * k, yil=100)
+            s.ara(satir(ad, g0, on(max(g for _, g, _ in o)), f"Yaklaşık {yaz(round(o[100][1] / 100) * 100)}"))
+    # Enerji
+    for i, ad in enumerate(("Üretici (bitki)", "Otçul (kızılgeyik)", "Etçil (kurt)")):
+        s.ara(satir(ad, *(f"{yaz(10000 * p ** i)} kJ" for p in (0.05, 0.10, 0.20))))
+    for i, ad in enumerate(("Bitki", "Kızılgeyik", "Kurt")):
+        s.ara(satir(ad, f"{yaz(10000 / 10 ** i)} kJ", f"{10 ** i} birim"))
+
+
+SENARYOLAR = {"b17": b17, "b4": b4, "b8": b8}
 
 if __name__ == "__main__":
     secilen = [a.lower() for a in sys.argv[1:]] or list(SENARYOLAR)

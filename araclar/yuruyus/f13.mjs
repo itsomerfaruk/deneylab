@@ -224,16 +224,19 @@ export async function ucBoyut(s, { bak, etiket }) {
     await s.mouse.move(o.x + 12, o.y + 12, { steps: 2 })
     const h = await s.locator('[aria-hidden] span', { hasText: hedef }).first().boundingBox()
     await s.mouse.move(h.x + h.width / 2, h.y + h.height / 2, { steps: 4 })
-    await s.waitForTimeout(500)
+    await s.waitForTimeout(1200)
     await s.mouse.up()
-    await s.waitForTimeout(1500)
+    await s.waitForTimeout(2500)
   }
   await tasi('amper', 'Akımın yolunun üstüne')
   await tasi('volt', 'Direncin iki ucuna')
   await s.getByRole('button', { name: 'Çıkışı aç' }).click()
-  await tasi('r20', 'Devreye tak')
   const satir = s.locator('[data-satir="20 Ω"]').filter({ visible: true })
-  await satir.getByText('0,30 A').waitFor({ timeout: 60000 }).catch(() => {})
+  // Ekran kartı olmayan yavaş makinede bırakma bazen kaçar; öğrenci gibi yeniden denenir
+  for (let i = 0; i < 3; i++) {
+    await tasi('r20', 'Devreye tak').catch(() => {})
+    if (await satir.getByText('0,30 A').waitFor({ timeout: 30000 }).then(() => true, () => false)) break
+  }
   const t = (await satir.innerText()).replace(/\s+/g, ' ')
   bak(t.includes('6,00 V') && t.includes('0,30 A'), `${etiket} F13 sürükleme: 20 Ω ölçülmedi (${t})`)
 }

@@ -1,5 +1,6 @@
 import { useId, useState } from 'react'
 import { cn } from '@/kutuphane/cn'
+import { okVar, type Ok } from '@/kutuphane/ok'
 import type { Bildirim } from '@/sablon/tipler'
 import { Uyari } from './deney'
 
@@ -11,9 +12,6 @@ export interface OkDugumu {
   y: number
   renk?: string
 }
-export type Ok = [string, string]
-const ayni = (a: Ok, b: Ok) => a[0] === b[0] && a[1] === b[1]
-export const okVar = (l: Ok[], o: Ok) => l.some((x) => ayni(x, o))
 
 /** Ok kurma: önce okun başladığı, sonra vardığı kutuya basılır. Sürüklemek gerekmez; klavyeyle de yapılır. */
 export function OkKurma({ baslik, dugumler, hazir = [], oklar, ekle, denetle, tamam, oran = 'aspect-[4/3]', sil }: {

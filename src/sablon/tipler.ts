@@ -84,6 +84,8 @@ export interface Modul {
     matematik?: string[]
     /** Özetten sonra ayrı bir kutuda duran not (F16: gerçek binalar için not) */
     not?: Bildirim
+    /** İsteyen öğrencinin açtığı ek bilgi (B26: direncin bakteriler arasında aktarılması) */
+    ek?: Bildirim
   }
   aktarmalar: Soru[]
   /** Aktarma soruları yanıtlanmadan da simülasyon biter (K4, 12. sınıf: örnekler program sınırının dışında) */

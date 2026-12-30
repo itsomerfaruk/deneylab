@@ -527,3 +527,21 @@ Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
 - **Senaryoda olmayan kısa metinler** (düğmeler, ok ve ad uyarıları, temsil notu) `paneller.tsx` ve `Sema.tsx` içindedir.
 - **Ortak parçalara eklenenler:** `ZamanGrafigi` çizgi biçimi, karşılaştırma çizgisi ve ölçüm noktası çizer; `modelYukle` köşe renginin ikinci kanalını (post tonu) da verir; ok tipi `src/kutuphane/ok.ts` dosyasına
   taşındı.
+
+## 34. B26 kodlanırken alınan kararlar (30 Aralık 2026)
+
+Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
+
+- **Hiçbir bakteri yaşarken türünü değiştirmez.** Mikroskop alanında dirençli bakteri yalnızca dirençlinin bölünmesiyle çoğalır, duyarlı olan soluklaşıp kaybolur. Bu kural 20 nesil boyunca testle denetlenir
+  (`src/moduller/b26/bakteriler.ts`).
+- **Mikroskopta görünen küçük bir örnektir:** İzlenen dirençli bakterinin çevresi çizilir; en çok 34 bakteri sığar. Oran 4. nesilden sonra hesaptakiyle aynıdır; öncesinde duyarlılar alana sığmaz. Ekranda
+  "Görüntü, kaptaki küçük bir alandır; sayılar için göstergelere bak." yazar.
+- **Kaptaki koloni yoğunluğu** sayının basamağıyla değişir (260 ile 1 000 000 aynı kapta görülebilsin diye). Dirençliler turuncu renk, halka ve "D" harfiyle ayrılır.
+- **Görev 1:** Beş bakterinin boyu eşittir (2 µm) ve göstergede yazar. Direnç geni, ancak öğrenci C'nin DNA'sına bakınca çizilir.
+- **Görev 2:** Kadife damga ana kaba ve kopyaya aynı yönde basılır; kapaklar yalnızca o sırada açılır. Numaralar yanda büyük çizimde okunur ve öğrenci üç kopyanın numaralarını kendisi yazar. Ana kapta 17, 42 ve 88
+  numaralı kolonilerin üçüne de bakılması istenir; öteki kolonilere de bakılabilir.
+- **Görev 5'te virüsler** büyütülerek çizilir; gerçekte bakteriden çok daha küçük oldukları yanında yazar.
+- **İlaç adı, miktar, tedavi süresi ve üretme yöntemi** kodda ve ekranda yoktur; testle denetlenir.
+- **Kavram kartı** 4. adımdaki not kutusundadır; plazmitli ek bilgi isteyen öğrencinin açtığı bölümdedir (şablona `aciklama.ek` eklendi).
+- **Ortak grafiğe** her aralığı aynı kat büyüyen eksen eklendi (`Grafik`, `y.kat`).
+- **Senaryoda olmayan kısa metinler** (düğmeler, "Kaba yeniden bak.", görüntü açıklamaları) `paneller.tsx` ve `LabSahne.tsx` içindedir.

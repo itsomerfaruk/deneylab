@@ -34,7 +34,7 @@ Modeller Blender modülüyle küçültülür, `gltfpack` (MIT) ile sıkıştır�
 ## Siteyle dağıtılan kütüphaneler
 
 React, React Router, Radix UI, class-variance-authority, clsx, tailwind-merge ve Tailwind CSS. Simgeler: Lucide.
-3B sahne: three.js ve React Three Fiber (ikisi de MIT). F5, F13, F16, F24, F35, K21, K6, K14, K4, K23, B4 ve B8'deki bütün modeller ve dokular kodla üretilir; hazır model kullanılmadı. F13'teki aletler gerçek ölçülerdedir
+3B sahne: three.js ve React Three Fiber (ikisi de MIT). F5, F13, F16, F24, F35, K21, K6, K14, K4, K23, B4, B8 ve B26'daki bütün modeller ve dokular kodla üretilir; hazır model kullanılmadı. F13'teki aletler gerçek ölçülerdedir
 (kaynaklar `docs/senaryolar/f13.md`, bölüm 6), yüz tasarımları bizimdir ve marka taşımaz. F24'teki bobinlerin ölçüsü `docs/senaryolar/f24.md`, bölüm 6'daki kaynaktandır; alan kutusu, ray ve üreteç bizim tasarımımızdır. F35'teki fotoselin ışık alan yüzeyi
 gerçek ölçüdedir (kaynak `docs/senaryolar/f35.md`, bölüm 6); tüp, ışık kaynağı ve ölçü aletlerinin tasarımı bizimdir. F16'daki sarsma tablası, bina modelleri, izolatör ve sönümleyici bizim tasarımımızdır; ölçüleri
 `docs/senaryolar/f16.md`, bölüm 6 ve 9'dadır. Yer kesiti ve harita kurgudur, gerçek bir yerin verisi kullanılmadı.

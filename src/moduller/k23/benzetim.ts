@@ -1,5 +1,5 @@
 import { DENEMELER, DERISIMLER, type DenemeId, type DerisimId, type KopruId } from './baslangic'
-import { AKIM, DERISIM, DURAKLAR, METAL, OMUR, anot, katot, pilDurumu, tepkimeOlur, znCuGerilimi, type Metal } from './fizik'
+import { AKIM, DERISIM, DURAK_SAAT, METAL, OMUR, anot, katot, pilDurumu, tepkimeOlur, znCuGerilimi, type Metal } from './fizik'
 
 /** Ekrandaki hızlar (1/s): gerçekte dakikalar ve günler süren olaylar hızlandırılmıştır */
 const HIZ = { dal: 1 / 0.9, tepkime: 1 / 5.5, bekle: 1 / 2.6, kopru: 1 / 1.1, durak: 1 / 6, olay: 1 / 1.5, voltOlay: 1 / 3.6 }
@@ -174,14 +174,13 @@ export class Benzetim {
 
   // --- Görev 5 ---
   get durak() {
-    return DURAKLAR.findIndex((d) => Math.min(d, OMUR) >= this.saat - 1e-6)
+    return DURAK_SAAT.findIndex((d) => d >= this.saat - 1e-6)
   }
   ilerlet() {
     if (this.derisim || this.saat < this.hedefSaat) return
-    const s = DURAKLAR[this.durak + 1]
+    const s = DURAK_SAAT[this.durak + 1]
     if (s === undefined) return
-    // Tablodaki 1072 saat, pilin ömrünün yuvarlanmış değeridir
-    this.hedefSaat = s === 1072 ? OMUR : s
+    this.hedefSaat = s
     this.alet = 'amper'
   }
   derisimSec(d: DerisimId | null) {
@@ -217,7 +216,7 @@ export class Benzetim {
     if (!this.kalkan && (this.kopru === 'yok' || this.kopruY === 1)) this.izleme = Math.min(1, this.izleme + dt * HIZ.bekle)
 
     if (this.saat < this.hedefSaat) {
-      const once = [...DURAKLAR].reverse().find((d) => d < this.hedefSaat - 1e-6)!
+      const once = [...DURAK_SAAT].reverse().find((d) => d < this.hedefSaat - 1)!
       this.saat = Math.min(this.hedefSaat, this.saat + (this.hedefSaat - once) * dt * HIZ.durak)
       if (this.saat === this.hedefSaat) this.alet = 'volt'
     }

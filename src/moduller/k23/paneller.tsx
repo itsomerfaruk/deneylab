@@ -6,7 +6,7 @@ import { Button } from '@/bilesenler/ui/button'
 import type { Bildirim, SahneProps } from '@/sablon/tipler'
 import { DENEMELER, DERISIMLER, KOPRULER, PILLER, type KopruId } from './baslangic'
 import { gram, mA, molar, potansiyel, sayi, volt } from './bicim'
-import { DURAKLAR, METAL, METALLER, OMUR, anot, katot, pilDurumu, standartGerilim, tepkimeOlur, toplamTepkime, znCuGerilimi, type Metal } from './fizik'
+import { DURAKLAR, DURAK_SAAT, METAL, METALLER, anot, katot, pilDurumu, standartGerilim, tepkimeOlur, toplamTepkime, znCuGerilimi, type Metal } from './fizik'
 import { ETIKET_YANLIS, GOREVLER, NOT, SIRALA_YANLIS } from './icerik'
 import { useLab } from './lab'
 import { ekle, g4Bulundu, pilId, type K23Veri } from './veri'
@@ -254,7 +254,7 @@ export function Panel5({ veri }: SahneProps) {
         baslik="Görev 5 ölçümleri"
         basliklar={['Süre (5,0 mA)', 'Zn²⁺', 'Cu²⁺', 'Çinko levha', 'Bakır levha', 'Gerilim']}
         satirlar={DURAKLAR.map((d, i): Satir => {
-          const p = pilDurumu(d === 1072 ? OMUR : d)
+          const p = pilDurumu(DURAK_SAAT[i])
           const l = i === 0 ? [molar(1), molar(1), 'Başlangıç kütlesi', 'Başlangıç kütlesi', volt(p.gerilim)] : [molar(p.zn), molar(p.cu), `${gram(p.znAzalan)} azaldı`, `${gram(p.cuArtan)} arttı`, i === 3 ? 'Hızla sıfıra iner' : volt(p.gerilim)]
           return { id: `${d} saat`, ad: SURE[i], hucreler: l.map((x) => (v.g5?.includes(d) ? x : <Bos />)) }
         })}

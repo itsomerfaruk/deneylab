@@ -54,8 +54,9 @@ export function pilDurumu(s: number) {
   const son = Math.min(1, cu / 0.004)
   return { zn, cu, znAzalan: mol * MOL.zn, cuArtan: mol * MOL.cu, gerilim: cu > 0 ? znCuGerilimi(zn, cu) * son : 0 }
 }
-/** Tabloda okunan süreler; sonuncusu pilin ömrüdür */
+/** Tabloda okunan süreler (saat): pilin ömrünün yarısı, onda dokuzu ve tamamı; ekranda tam saate yuvarlanır */
 export const DURAKLAR = [0, 536, 965, 1072] as const
+export const DURAK_SAAT = [0, 0.5, 0.9, 1].map((x) => x * OMUR)
 
 /** Metal, öteki metalin iyonuna elektron verir mi? (Görev 1) */
 export const tepkimeOlur = (metal: Metal, iyon: Metal) => METAL[metal].e0 < METAL[iyon].e0

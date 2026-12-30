@@ -20,6 +20,8 @@ export function Laboratuvar({ aktif, veri, veriYaz, gorevTamamla, children }: Pr
   // Anot ile katodun adı ve elektronların yönü, öğrenci anodu bulana kadar yazılmaz
   const adi = aktif === 'g3' || aktif === 'g5' || (aktif === 'g2' && !!v.etiket) || (aktif === 'g4' && !!b.sol.metal && !!b.sag.metal && g4Bulundu(v, pilId(b.sol.metal, b.sag.metal)))
   b.adiGorunur = adi
+  // Adlar değişince sahne yeniden çizilir
+  useEffect(() => yap(() => {}), [adi, yap])
 
   useEffect(() => {
     if (b.gorev !== aktif) return

@@ -435,3 +435,12 @@ Proje sahibi ve kimya öğretmeni bitmiş simülasyonu 30 Aralık 2026'da onayla
 - **Sağlık:** Teşhis, tedavi, ilaç adı, doz veya kişisel sağlık yorumu yok. Hastalığı olan öğrenciyi rahatsız edecek dil kullanılmaz.
 - **Görüntü:** Kan yalnızca damarın ve organın içinde görünür. Ameliyat, yara ve kanlı avlanma görüntüsü yok.
 - **B26:** "Tedaviyi yarıda bırakmak direnci artırır" cümlesi bilimsel olarak tartışmalıdır; haritadaki "tedaviyi yarıda keser" fikri senaryoda yeniden değerlendirilir.
+
+## 29. B17, B4, B8, B26 ve B13 senaryolarında alınan kararlar (30 Aralık 2026)
+
+Beşi de taslaktır; **biyoloji öğretmeninin onayı bekleniyor.** Ayrıntı: `docs/senaryolar/b17.md`, `b4.md`, `b8.md`, `b26.md`, `b13.md` (13. bölümlerinde gerekçeleriyle).
+
+- **Betikler:** Word dosyaları `araclar/onay_dosyasi.py` ile senaryodan üretilir, elle değiştirilmez. Ölçüm tabloları `araclar/biyoloji_hesaplari.py` ile
+  yeniden hesaplanıp senaryoyla karşılaştırılır.
+- **B17:** MEB 2026 programı kalbin çalışma mekanizmasını, pıhtılaşmayı ve gazların taşınma mekanizmasını kapsam dışı bırakıyor (s. 65). Bu yüzden kapakçık-basınç karşılaştırması
+  isteğe bağlı bir karttır; yerine Starling hipotezi (kılcal damar alışverişi) ve lenf eklendi. Kan gerçek renginde görünür, mavi şema yalnızca ölçümden sonra açılır.

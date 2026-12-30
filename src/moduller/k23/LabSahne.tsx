@@ -87,7 +87,7 @@ export function LabSahne() {
           etiket={g1 ? `${METAL[b.denemeBilgi.levha].ad} levhanın yüzeyi ve ${METAL[b.denemeBilgi.iyon].iyon} iyonları.` : `İki yarı hücrenin tanecik modeli. ${b.akiyor && goster ? `Elektronlar telde ${METAL[b.anot!].ad.toLocaleLowerCase('tr')} levhadan ${METAL[b.katot!].ad.toLocaleLowerCase('tr')} levhaya gidiyor; köprüden iyonlar geçiyor.` : 'Telde ve köprüde ilerleyen tanecik yok.'}`}
           className="aspect-[5/3] w-full"
           zemin={(c, w, h, px) => {
-            if (!g1) return pilZemini(c, b, px, w, h)
+            if (!g1) return pilZemini(c, b, px, w, h, goster)
             const d = c.createLinearGradient(0, 0, 0, h)
             d.addColorStop(0, '#e6f2f9')
             d.addColorStop(1, '#c6e0ee')

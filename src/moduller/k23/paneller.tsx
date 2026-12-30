@@ -15,6 +15,18 @@ const Durum = ({ children }: { children: ReactNode }) => <p className="mt-2 min-
 const Dugmeler = ({ children }: { children: ReactNode }) => <div className="mt-4 flex flex-wrap gap-2">{children}</div>
 const Bilgi = ({ children }: { children: string }) => <p className="mt-3 rounded-lg bg-primary-soft px-4 py-3 text-blue-950"><Kalin>{children}</Kalin></p>
 
+/** Uzun yazılı satırlarda telefon kartı: ad üstte, yazı altında */
+const uzunKart = (adlar: string[]) =>
+  function UzunKart({ hucreler }: { hucreler: ReactNode[] }) {
+    return (
+      <dl className="mt-1 space-y-1 text-[0.95rem]">
+        {adlar.map((x, i) => <div key={x}><dt className="text-sm text-slate-700">{x}</dt><dd className="font-semibold">{hucreler[i]}</dd></div>)}
+      </dl>
+    )
+  }
+const KART1 = uzunKart(['Kapta görünen', 'Tepkime', 'Elektron veren'])
+const KART3 = uzunKart(['Akım', 'Telden geçen', 'Köprüden geçen'])
+
 /** Görev 1: dört levha, dört çözelti */
 export function Panel1({ veri }: SahneProps) {
   const { b, yap } = useLab()
@@ -38,11 +50,7 @@ export function Panel1({ veri }: SahneProps) {
           const olur = tepkimeOlur(d.levha, d.iyon)
           return { id: ad, ad, hucreler: var_(d.id) ? [d.gorunen, olur ? toplamTepkime(d.levha, d.iyon) : 'Yok', olur ? METAL[d.levha].simge : 'Yok'] : [<Bos key="a" />, <Bos key="b" />, <Bos key="c" />] }
         })}
-        KartIci={({ hucreler }) => (
-          <dl className="mt-1 space-y-1 text-[0.95rem]">
-            {['Kapta görünen', 'Tepkime', 'Elektron veren'].map((x, i) => <div key={x}><dt className="text-sm text-slate-700">{x}</dt><dd className="font-semibold">{hucreler[i]}</dd></div>)}
-          </dl>
-        )}
+        KartIci={KART1}
       />
       {DENEMELER.every((d) => var_(d.id)) && <Bilgi>{NOT.istemli}</Bilgi>}
     </>
@@ -167,6 +175,7 @@ export function Panel3({ veri, secimler }: SahneProps) {
         sikisik
         baslik="Görev 3 ölçümleri"
         basliklar={['Köprü', 'Akım', 'Telden geçen', 'Köprüden geçen']}
+        KartIci={KART3}
         satirlar={KOPRULER.map((k): Satir => ({ id: KOPRU_AD[k], ad: KOPRU_AD[k], hucreler: satir[k].map((x) => (oku(k) ? x : <Bos />)) }))}
       />
     </>

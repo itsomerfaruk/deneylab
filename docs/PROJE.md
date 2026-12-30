@@ -410,3 +410,19 @@ Simülasyon iki sınıfta da yayında; **kimya öğretmeninin son kontrolü bekl
 - **Orbital renkleri:** hibrit ve σ sarı, p ve π pembe (ikincisi yeşil); adları ve renkleri sahnede yazar. Boyları temsilîdir.
 - **Ortak parçalara eklenenler:** `KimyaSahnesi` bölüm adları, `KutulaAyirma` için yanlış kartın geri dönmesi. Lewis tezgâhı şimdilik modülün içindedir (`src/moduller/k4/LewisTezgahi.tsx`);
   K26 ve K27'de gerekince ortak yere taşınır.
+
+## 27. K23 kodlanırken alınan kararlar (30 Aralık 2026)
+
+Simülasyon yayında; **kimya öğretmeninin son kontrolü bekleniyor.** Beş kimya simülasyonunun sonuncusudur.
+
+- **Geniş düzen:** İki kap ve ölçü aleti yan yana sığsın diye "Kapta" görünümü üstte boydan boya durur, öteki ikisi altındadır (`KimyaSahnesi`, `yatay`).
+- **Sayaçlar ile hareket aynı hesaptandır:** Bir olayda telden 2 elektron geçer; köprüden bakır kabına 2 K⁺, çinko kabına 2 NO₃⁻ çıkar. Çizilen iyonların yük toplamı her kapta sıfırdır
+  (`benzetim.test.ts`).
+- **Görev 2 ve 4'te voltmetre bağlıyken** elektronlar yavaş ilerler. Gerçek bir voltmetreden neredeyse hiç elektron geçmez; yön görünsün diye böyle çizildi.
+- **Görev 4:** Anodu öğrenci söyler; bulana kadar elektronların yönü, yarı tepkimeler ve "A −", "K +" yazıları gizlidir. Yanlış seçimde görevin ipucu çıkar.
+- **Görev 5'te gerilim, dirence bağlıyken değil, durakta voltmetreyle okunur.** Pil 100 Ω'a akım verirken uçlarındaki gerilim, iç direnç yüzünden 1,10 V değil yaklaşık 0,50 V olurdu.
+  Duraklar pilin ömrünün yarısı, onda dokuzu ve tamamıdır; ekranda 536, 965 ve 1072 saat yazar.
+- **Hızlandırılmış zaman** kütleleri, derişimleri, gerilimi, mavi rengi, levhaların kalınlığını ve çizilen iyon sayılarını birlikte değiştirir.
+- **Öğretmene sorulacak ayrıntı:** 250 mL'lik beherdeki 100 mL çözeltiye çinko levhanın yalnızca yaklaşık 2,8 cm'si batar; bu bölüm yaklaşık 5,9 g'dır. Senaryoda 1072 saatte 6,54 g
+  azalıyor; bu, batan bölümün tamamından fazladır. Sahnede batan bölüm iyice incelir ama yok olmaz. Sayılar senaryodaki gibi bırakıldı.
+- **Derişim karşılaştırması** isteğe bağlı, kapalı bir bölümdedir; açılınca yeni pil kurulur, kapatılınca ömür deneyi baştan başlar.

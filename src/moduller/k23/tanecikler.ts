@@ -255,7 +255,7 @@ const telYolu = (s: number): [number, number] => {
   return [100 - x0, P.tel + u - dik - yatay]
 }
 
-export function pilZemini(c: C, b: Benzetim, px: number, w: number, h: number) {
+export function pilZemini(c: C, b: Benzetim, px: number, w: number, h: number, goster: boolean) {
   c.fillStyle = '#f7f9fc'
   c.fillRect(0, 0, w, h)
   for (const yan of ['sol', 'sag'] as const) {
@@ -348,6 +348,11 @@ export function pilZemini(c: C, b: Benzetim, px: number, w: number, h: number) {
     }
     c.restore()
   }
+  if (goster && b.akiyor) {
+    // Köprüden çıkan iyonların yönü: K⁺ katodun, NO₃⁻ anodun kabına
+    ok(c, ayna(P.kol + 0.2, b.saga) * px, 45.5 * px, 1, px * 2.8, '#6d28d9', true)
+    ok(c, ayna(P.kol + 0.2, !b.saga) * px, 45.5 * px, 1, px * 2.8, '#c2410c', true)
+  }
 }
 export function pilOnu(c: C, b: Benzetim, px: number, w: number, goster: boolean) {
   const devre = b.tel && b.sol.metal && b.sag.metal
@@ -371,10 +376,6 @@ export function pilOnu(c: C, b: Benzetim, px: number, w: number, goster: boolean
     if (yon && b.akiyor) for (const x of [24, 76]) ok(c, x * px, (P.tel + 5.4) * px, yon, px * 4, '#0f172a')
   }
   if (goster && b.akiyor) {
-    // Köprüdeki iyonların yönü
-    const alt = 45.5
-    ok(c, ayna(P.kol + 0.2, b.saga) * px, alt * px, 1, px * 2.6, '#6d28d9', true)
-    ok(c, ayna(P.kol + 0.2, !b.saga) * px, alt * px, 1, px * 2.6, '#c2410c', true)
     // Anottan ayrılan atom
     const p = b.olayP
     const sag = !b.saga

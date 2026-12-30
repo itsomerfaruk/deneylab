@@ -13,7 +13,8 @@ Titrasyon Ustası (K21) `main` dalında açık (30 Aralık 2026); kimya öğretm
 Dağda Çay Demlemek (K6) `main` dalında açık (30 Aralık 2026); kimya öğretmeninin son kontrolü bekleniyor.
 Kristal Bahçesi (K14) `main` dalında açık (30 Aralık 2026); kimya öğretmeninin son kontrolü bekleniyor.
 Molekül Atölyesi (K4) `main` dalında açık (30 Aralık 2026); kimya öğretmeninin son kontrolü bekleniyor.
-**Sıradaki iş:** Kalan kimya simülasyonlarının kodlanması; tek sohbette, sırayla: K23. Prompt `docs/promptlar/kimya.md` içinde.
+Çinko-Bakır Pili (K23) `main` dalında açık (30 Aralık 2026); kimya öğretmeninin son kontrolü bekleniyor.
+**Sıradaki iş:** Beş kimya simülasyonunun proje sahibince denenmesi ve kimya öğretmeninin son kontrolü.
 **Ondan sonra:** Biyoloji senaryoları (ders başına bir sohbet, `docs/PROJE.md` bölüm 12). Simülasyonların kodlanması öğretmen onayından sonradır.
 Teker teker; biri yayına girmeden ötekine başlanmaz.
 
@@ -128,7 +129,14 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
   - [x] `main` ile birleştirme (30 Aralık 2026)
   - [ ] Proje sahibinin denemesi
   - [ ] Kimya öğretmeninin son kontrolü
-- [ ] Çinko-Bakır Pili (K23)
+- [x] Çinko-Bakır Pili (K23): yayında, **kimya öğretmeninin son kontrolü bekleniyor**
+  - [x] Hesaplar ve testleri (`src/moduller/k23/fizik.ts`, `benzetim.ts`)
+  - [x] 3B sahne: dört beherde tepkimeler, iki yarı hücreli pil, U tuz köprüsü, maşalı kablolar, voltmetre, ampermetre ve direnç, aşınan çinko ile kalınlaşan bakır levha (`src/moduller/k23/sahne/`)
+  - [x] Görünümün üç ekran boyutunda denetlenmesi (yapay zekâ; `docs/PROJE.md` bölüm 22'deki istisna)
+  - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
+  - [x] `main` ile birleştirme (30 Aralık 2026)
+  - [ ] Proje sahibinin denemesi
+  - [ ] Kimya öğretmeninin son kontrolü
 - [ ] Kalan simülasyonlar. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar
 
 ## Aşama 4: Büyüme

@@ -97,7 +97,46 @@ def b17(s: Senaryo):
         s.dogru((kul > kar) == (k1 == "Açık") and (kar > aort) == (k2 == "Açık"), f"{ad} kapakçıkları")
 
 
-SENARYOLAR = {"b17": b17}
+def b4(s: Senaryo):
+    # Görev 1: her tanecik dakikada 1/4 olasılıkla karşıya geçer
+    sol, sag = 640.0, 0.0
+    for dk in range(21):
+        a, b = sol / 4, sag / 4
+        if dk < 5 or dk == 20:
+            if dk < 5:
+                s.dogru(all(abs(x - round(x)) < 1e-9 for x in (sol, sag, a, b)), f"{dk}. dakikada tam sayı")
+            net = round(a - b)
+            s.ara(satir(f"{dk}. dakika", round(sol), round(sag), round(a), round(b), f"{net} sağa" if net else "0"))
+        sol, sag = sol - a + b, sag + a - b
+    # Görev 3: alyuvarın hacmi
+    b = 0.4
+    v = lambda c: b + (1 - b) * 0.9 / c
+    for ad, c in (("%0,9 tuzlu su | Hücrenin içine denk", 0.9), ("%1,8 tuzlu su | İki katı", 1.8), ("%0,6 tuzlu su | Üçte ikisi", 0.6)):
+        s.ara(f"| {ad} | %{yaz(100 * v(c))} |")
+    s.dogru(abs(v(0.45) - 1.6) < 1e-9 and v(0.6) < v(0.5) < v(0.45), "%0,6'da hacim, patlama sınırındaki hacmin altında")
+    # Görev 4: soğan hücresi; 0,3 M ile denk, saf suda duvar basıncıyla dengelenir
+    b, c0, rt, e = 0.1, 0.3, 8.314462e-3 * 298.15, 10
+    s.ara(f"| 0,6 M şekerli su | İki katı | %{yaz(100 * (b + (1 - b) * c0 / 0.6))} |")
+    alt, ust = 1.0, 1.5
+    for _ in range(80):
+        m = (alt + ust) / 2
+        alt, ust = (m, ust) if rt * c0 * (1 - b) / (m - b) > e * (m - 1) else (alt, m)
+    s.ara(f"| Saf su | Yok | %{yaz(100 * alt)} |")
+    s.ara(f"V ≈ {yaz(alt, 2)} ve basınç ≈ {yaz(e * (alt - 1), 1)} MPa")
+    # Görev 5: patates
+    veri = [(12, 13.8), (13, 14.3), (10, 10.7), (14, 14.6), (11, 11.2), (12, 11.6), (11, 10), (14, 12.1)]
+    onceki = None
+    for i, (x, y) in enumerate(veri):
+        d = 100 * (y - x) / x
+        m = yaz(abs(d), 1)
+        s.ara(satir(f"{yaz(i / 10, 1)} M" + (" (saf su)" if i == 0 else ""), f"{yaz(x, 1)} g", f"{yaz(y, 1)} g", ("+" if d > 0 else "−") + "%" + m))
+        if onceki is not None and onceki > 0 > d:
+            s.dogru(i == 5, "işaret 0,4 ile 0,5 M arasında değişiyor")
+        s.dogru(onceki is None or d < onceki, "değişim konsantrasyonla azalıyor")
+        onceki = d
+
+
+SENARYOLAR = {"b17": b17, "b4": b4}
 
 if __name__ == "__main__":
     secilen = [a.lower() for a in sys.argv[1:]] or list(SENARYOLAR)

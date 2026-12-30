@@ -444,3 +444,5 @@ Beşi de taslaktır; **biyoloji öğretmeninin onayı bekleniyor.** Ayrıntı: `
   yeniden hesaplanıp senaryoyla karşılaştırılır.
 - **B17:** MEB 2026 programı kalbin çalışma mekanizmasını, pıhtılaşmayı ve gazların taşınma mekanizmasını kapsam dışı bırakıyor (s. 65). Bu yüzden kapakçık-basınç karşılaştırması
   isteğe bağlı bir karttır; yerine Starling hipotezi (kılcal damar alışverişi) ve lenf eklendi. Kan gerçek renginde görünür, mavi şema yalnızca ölçümden sonra açılır.
+- **B4:** Program "konsantrasyon" diyor; ekranda ilk geçtiği yerde "konsantrasyon (derişim)" yazar. İzotonik, hipertonik, hipotonik, plazmoliz ve turgor programın bu bölümünde
+  geçmediği için isteğe bağlı kartta. Dengede iki yöndeki geçiş ayrı ayrı sayılır (80 ve 80). Patates kütleleri yayımlanmış bir üniversite ders sorusundandır.

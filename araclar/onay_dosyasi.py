@@ -209,7 +209,7 @@ class Belge:
         """İçeriğe göre: hiçbir sözcük bölünmesin, kalan yer uzun sütunlara gitsin."""
         duz = [[re.sub(r"\*\*", "", s[j]) for s in hepsi] for j in range(n)]
         birim = 128 if n <= 5 else 116 if n <= 7 else 106
-        en_az = [min(3200, max(max((len(w) for w in x.split()), default=1) for x in k) * birim + 230) for k in duz]
+        en_az = [min(3200, max(max((len(w) for w in re.split(r"[ \n]", x)), default=1) for x in k) * birim + 230) for k in duz]
         istek = [max(max(len(x) for x in k) * 105 + 200, en_az[j]) for j, k in enumerate(duz)]
         if sum(en_az) >= GENISLIK:
             g = [w * GENISLIK / sum(en_az) for w in en_az]
@@ -316,7 +316,8 @@ def uret(ad: str) -> Path:
             bekleyen = temizle(re.sub(r"^\*\*Sonuç sorusu[^:]*:\*\*\s*", "", x[1]))
         elif x[0] == "tablo" and bekleyen and x[1][0][0] == "Kimlik":
             hipotez = " (hipotez)" if x[1][0][1] == "Hipotez" else ""
-            sorular.append((f"{gorev}{hipotez}: {bekleyen}", x[1]))
+            ayrac = "" if gorev.endswith("?") and not hipotez else ":"
+            sorular.append((f"{gorev}{hipotez}{ayrac} {bekleyen}", x[1]))
             bekleyen = None
         elif bekleyen and x[0] == "p":
             pass  # "Hipotez seçilince yorum yapılmaz" açıklaması 3. bölümün başında bir kez yazar

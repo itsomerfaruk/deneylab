@@ -12,7 +12,7 @@ import { cn } from '@/kutuphane/cn'
 import { useBaslik } from '@/kutuphane/baslik'
 import { moduller } from '@/moduller'
 import { SimulasyonSablonu } from '@/sablon/SimulasyonSablonu'
-import type { Modul } from '@/sablon/tipler'
+import { modulSec, type Modul, type ModulKaynagi } from '@/sablon/tipler'
 import {
   DERS_ADI,
   bul,
@@ -32,7 +32,7 @@ export function SimulasyonSayfasi() {
   const sinif = sinifMi(p.sinif)
   const ders = dersMi(p.ders)
   const s = sinif && ders && bul(sinif, ders, p.id)
-  return s ? <Icerik key={s.id} s={s} sinif={sinif} /> : <Bulunamadi />
+  return s ? <Icerik key={`${s.id}/${sinif}`} s={s} sinif={sinif} /> : <Bulunamadi />
 }
 
 function Icerik({ s, sinif }: { s: Simulasyon; sinif: Sinif }) {
@@ -74,7 +74,7 @@ function Icerik({ s, sinif }: { s: Simulasyon; sinif: Sinif }) {
   )
 }
 
-function HazirModul({ yukle, s, sinif }: { yukle: () => Promise<Modul>; s: Simulasyon; sinif: Sinif }) {
+function HazirModul({ yukle, s, sinif }: { yukle: () => Promise<ModulKaynagi>; s: Simulasyon; sinif: Sinif }) {
   const [arama] = useSearchParams()
   const gorev = /^[1-9]$/.test(arama.get('gorev') ?? '') ? Number(arama.get('gorev')) : undefined
   const [modul, setModul] = useState<Modul | null>(null)
@@ -82,13 +82,13 @@ function HazirModul({ yukle, s, sinif }: { yukle: () => Promise<Modul>; s: Simul
   useEffect(() => {
     let gecerli = true
     yukle().then(
-      (m) => gecerli && setModul(m),
+      (m) => gecerli && setModul(modulSec(m, sinif)),
       () => gecerli && setHata(true),
     )
     return () => {
       gecerli = false
     }
-  }, [yukle])
+  }, [yukle, sinif])
   if (hata) return <p className="text-xl">Simülasyon yüklenemedi. İnternet bağlantını kontrol edip sayfayı yenile.</p>
   return modul ? (
     <>

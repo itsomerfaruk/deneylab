@@ -22,7 +22,7 @@ const Baslik = ({ children, sag }: { children: ReactNode; sag?: ReactNode }) => 
  * Kimya simülasyonlarının üç görünümü: kapta görünen, taneciklerde olan, denklemde (veya simgede) yazan.
  * Üçü de aynı benzetimden beslenir. Geniş ekranda yan yana, telefonda alt altadır; telefonda "Kapta" ekranda kalır.
  */
-export function KimyaSahnesi<B extends CanliDuzenek>({ t, Sahne3B, Sema, etiket, tarif, gostergeler, dugmeler, ustunde, tanecik, tanecikAlti, denklem, denklemAdi = 'Denklemde', kaptaYerine, yatay }: {
+export function KimyaSahnesi<B extends CanliDuzenek>({ t, Sahne3B, Sema, etiket, tarif, gostergeler, dugmeler, ustunde, tanecik, tanecikAlti, denklem, denklemAdi = 'Denklemde', kaptaYerine, yatay, buyukAd = 'Kapta', ortaAd = 'Taneciklerde' }: {
   t: Tezgah<B>
   /** Sahnenin 3B çizimi; ilk gerektiğinde yüklenir */
   Sahne3B: ComponentType<Omit<SahneOzellik<B>, 'duzenAdi' | 'duzenYap' | 'oncesi'>>
@@ -41,6 +41,12 @@ export function KimyaSahnesi<B extends CanliDuzenek>({ t, Sahne3B, Sema, etiket,
   denklemAdi?: string
   /** Kapta yapılan ölçüm yoksa sahnenin yerine geçen kart */
   kaptaYerine?: ReactNode
+  /**
+   * Kapta ölçüm yapılmayan görevlerde büyük alan başka bir görünümündür (K4: büyük alanda döndürülen model, yanında kapta duran madde).
+   * Model uyarısı hep "Taneciklerde" görünümünün altındadır.
+   */
+  buyukAd?: string
+  ortaAd?: string
   /** Geniş düzenekler: sahne üstte boydan boya, öteki iki görünüm altında */
   yatay?: boolean
 }) {
@@ -65,7 +71,7 @@ export function KimyaSahnesi<B extends CanliDuzenek>({ t, Sahne3B, Sema, etiket,
 
   return (
     <div className={cn('max-lg:contents lg:grid lg:gap-3', yatay ? 'lg:grid-cols-2' : 'lg:grid-cols-[minmax(0,1.32fr)_minmax(0,1fr)]')}>
-      <section aria-label="Kapta" className={cn(EKRANDA_KALAN, 'lg:static! lg:z-auto', yatay ? 'lg:col-span-2' : 'lg:row-span-2')}>
+      <section aria-label={buyukAd} className={cn(EKRANDA_KALAN, 'lg:static! lg:z-auto', yatay ? 'lg:col-span-2' : 'lg:row-span-2')}>
         <div className="overflow-hidden lg:rounded-xl lg:border">
           <Baslik
             sag={
@@ -79,7 +85,7 @@ export function KimyaSahnesi<B extends CanliDuzenek>({ t, Sahne3B, Sema, etiket,
               </span>
             }
           >
-            Kapta
+            {buyukAd}
           </Baslik>
           {kaptaYerine ?? (
             <div className={cn('relative h-[34svh] min-h-64 overflow-hidden bg-[#2a56bd] select-none sm:h-[44svh]', yatay ? 'lg:h-[min(40vh,30rem)]' : 'lg:h-[min(58vh,43rem)]')}>
@@ -101,14 +107,15 @@ export function KimyaSahnesi<B extends CanliDuzenek>({ t, Sahne3B, Sema, etiket,
             </div>
           )}
           {!kaptaYerine && <dl className="flex flex-wrap gap-1.5 px-2 py-1.5 sm:gap-2 sm:px-3">{gostergeler}</dl>}
+          {buyukAd === 'Taneciklerde' && <p className="px-3 pb-2 text-sm text-slate-700">{MODEL_UYARISI}</p>}
         </div>
       </section>
-      <section aria-label="Taneciklerde" className="flex min-w-0 flex-col overflow-hidden rounded-xl border">
-        <Baslik>Taneciklerde</Baslik>
+      <section aria-label={ortaAd} className="flex min-w-0 flex-col overflow-hidden rounded-xl border">
+        <Baslik>{ortaAd}</Baslik>
         {tanecik}
         <div className="px-3 py-2 text-sm">
           {tanecikAlti}
-          <p className="mt-1 text-slate-700">{MODEL_UYARISI}</p>
+          {ortaAd === 'Taneciklerde' && <p className="mt-1 text-slate-700">{MODEL_UYARISI}</p>}
         </div>
       </section>
       <section aria-label={denklemAdi} className="min-w-0 overflow-hidden rounded-xl border">

@@ -39,7 +39,7 @@ export function bittiMi(m: Modul, d: Ilerleme, adim: number): boolean {
     case 3:
       return true
     default:
-      return m.aktarmalar.every((a) => dogruMu(a, d.aktarmalar[a.id]))
+      return !!m.aktarmaIstegeBagli || m.aktarmalar.every((a) => dogruMu(a, d.aktarmalar[a.id]))
   }
 }
 

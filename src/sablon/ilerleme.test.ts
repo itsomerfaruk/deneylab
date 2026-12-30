@@ -1,6 +1,7 @@
-import { afterEach, beforeEach, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { BOS, acikMi, bittiMi, oku, yaz } from './ilerleme'
 import { ornekModul as m } from './ornekModul'
+import { modulSec, type Modul } from './tipler'
 
 const depo = new Map<string, string>()
 beforeEach(() =>
@@ -50,4 +51,14 @@ it('ilerleme hatırlanır, bozuk kayıtta baştan başlar', () => {
 
 it('örnek modülde her tahminin ve her soru yanıtının kendi geri bildirimi vardır', () => {
   for (const s of [m.soru, ...m.tahminler, ...m.aktarmalar]) for (const x of s.secenekler) expect(x.geriBildirim, x.metin).toBeTruthy()
+})
+
+describe('sınıfa göre içerik ve isteğe bağlı aktarma', () => {
+  const iki = (sinif: number): Modul => ({ ...m, id: `iki-${sinif}`, aktarmaIstegeBagli: sinif === 12 })
+  it('modül işlevse sınıfın içeriği seçilir; nesneyse olduğu gibi kalır', () => {
+    expect([modulSec(iki, 9).id, modulSec(iki, 12).id, modulSec(m, 9)]).toEqual(['iki-9', 'iki-12', m])
+  })
+  it('aktarma isteğe bağlıysa son adım yanıtsız da biter', () => {
+    expect([bittiMi(iki(9), BOS, 4), bittiMi(iki(12), BOS, 4)]).toEqual([false, true])
+  })
 })

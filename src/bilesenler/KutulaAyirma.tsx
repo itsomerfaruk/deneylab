@@ -12,7 +12,7 @@ export interface AyrilacakKart {
   kutu: string
 }
 /** Kartları kutulara ayırma. Sürüklemek gerekmez: her kartın altında kutuların düğmeleri vardır; altta kutuların içi görünür. */
-export function KutulaAyirma({ baslik, kartlar, kutular, yanlis, tamam, bitti, dugme = 'Ayırmayı denetle' }: {
+export function KutulaAyirma({ baslik, kartlar, kutular, yanlis, tamam, bitti, dugme = 'Ayırmayı denetle', geriDoner }: {
   baslik: string
   kartlar: AyrilacakKart[]
   kutular: string[]
@@ -20,6 +20,8 @@ export function KutulaAyirma({ baslik, kartlar, kutular, yanlis, tamam, bitti, d
   tamam: boolean
   bitti: () => void
   dugme?: string
+  /** Yanlış kutuya konan kart kutudan çıkar */
+  geriDoner?: boolean
 }) {
   const [secim, setSecim] = useState<Record<string, string>>({})
   const [hatali, setHatali] = useState<string[]>([])
@@ -73,6 +75,7 @@ export function KutulaAyirma({ baslik, kartlar, kutular, yanlis, tamam, bitti, d
           onClick={() => {
             const h = kartlar.filter((k) => secim[k.id] !== k.kutu).map((k) => k.id)
             setHatali(h)
+            if (geriDoner) setSecim((s) => Object.fromEntries(Object.entries(s).filter(([k]) => !h.includes(k))))
             if (!h.length) bitti()
           }}
         >

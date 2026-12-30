@@ -5,7 +5,7 @@ import { Uyari } from './deney'
 import { Button } from './ui/button'
 
 /** Boşluklu tanım cümlesi: {doğru söz} yazan yerleri öğrenci ortak listeden seçerek doldurur. */
-export function TanimKarti({ baslik, metin, ekSecenekler, yanlis, tamam, bitti, kapali }: {
+export function TanimKarti({ baslik, metin, ekSecenekler, yanlis, tamam, bitti, kapali, dugme = 'Tanımı denetle' }: {
   baslik: string
   /** Doğru sözler süslü ayraç içindedir */
   metin: string
@@ -15,6 +15,7 @@ export function TanimKarti({ baslik, metin, ekSecenekler, yanlis, tamam, bitti, 
   tamam: boolean
   bitti: () => void
   kapali?: boolean
+  dugme?: string
 }) {
   const parca = metin.split(/[{}]/)
   const dogru = parca.filter((_, i) => i % 2)
@@ -60,7 +61,7 @@ export function TanimKarti({ baslik, metin, ekSecenekler, yanlis, tamam, bitti, 
             if (iyi) bitti()
           }}
         >
-          Tanımı denetle
+          {dugme}
         </Button>
       )}
       <div aria-live="polite">{hata && <Uyari b={yanlis} />}</div>

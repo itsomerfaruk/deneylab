@@ -84,5 +84,14 @@ export interface Modul {
     not?: Bildirim
   }
   aktarmalar: Soru[]
+  /** Aktarma soruları yanıtlanmadan da simülasyon biter (K4, 12. sınıf: örnekler program sınırının dışında) */
+  aktarmaIstegeBagli?: boolean
   kapanis?: string
 }
+
+/**
+ * İki sınıfta işlenen simülasyon, içeriğini sayfanın açıldığı sınıfa göre verebilir. İlerleme modülün kimliğiyle saklandığı için
+ * her sınıfın kimliği ayrı olmalıdır (örneğin "k4-9" ve "k4-12").
+ */
+export type ModulKaynagi = Modul | ((sinif: number) => Modul)
+export const modulSec = (k: ModulKaynagi, sinif: number): Modul => (typeof k === 'function' ? k(sinif) : k)

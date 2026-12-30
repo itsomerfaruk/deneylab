@@ -468,8 +468,9 @@ export function SimulasyonSablonu({ modul: m, gorev }: { modul: Modul; gorev?: n
 
         {d.adim === 4 && (
           <>
+            {m.aktarmaIstegeBagli && <p className="mt-4 max-w-2xl text-slate-700">Bu adımdaki sorular isteğe bağlıdır; yanıtlamadan da bitirebilirsin.</p>}
             {m.aktarmalar.map((a, i) => {
-              const acik = serbest || m.aktarmalar.slice(0, i).every((x) => secilen(x, d.aktarmalar[x.id])?.dogru)
+              const acik = serbest || m.aktarmaIstegeBagli || m.aktarmalar.slice(0, i).every((x) => secilen(x, d.aktarmalar[x.id])?.dogru)
               return acik && (
                 <section key={a.id} className="mt-6 max-w-2xl border-t pt-6 first-of-type:border-t-0 first-of-type:pt-0">
                   <p className="text-xl">{a.metin}</p>

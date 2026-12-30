@@ -86,8 +86,8 @@ export const TAHMINLER: Soru[] = [
 ]
 
 export const GUVENLIK = [
-  "Antibiyotik yalnızca hekim yazınca ve hekimin söylediği gibi kullanılır.",
-  "Bu bir modeldir. Bakteri üretme ve antibiyotik deneyi evde yapılmaz; yalnızca uzman laboratuvarlarda yapılır."
+  "Antibiyotik yalnızca hekim yazınca ve hekimin söylediği gibi kullanılır",
+  "Bu bir modeldir. Bakteri üretme ve antibiyotik deneyi evde yapılmaz; yalnızca uzman laboratuvarlarda yapılır"
 ]
 
 export const GOREVLER = {

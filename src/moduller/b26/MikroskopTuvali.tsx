@@ -79,7 +79,7 @@ export function bakteriCiz(c: CanvasRenderingContext2D, b: Pick<Bakteri, 'direnc
   if (yazi) {
     c.rotate(-o.aci)
     // Harfli bakteride yazı yanda durur; DNA'sı görünür kalır
-    if (b.ad) c.translate(0, -(Math.abs(Math.sin(o.aci)) * BOY * 0.5 + 3.6) * k)
+    if (b.ad) c.translate(0, -(Math.abs(Math.sin(o.aci)) * BOY * 0.5 + 4.9) * k)
     c.font = `800 ${3.9 * k}px ${YAZI}`
     c.textAlign = 'center'
     c.textBaseline = 'middle'

@@ -9,13 +9,13 @@ Elektriği Üret (F24) de fizik öğretmenince onaylandı ve `main` dalında aç
 Işık Elektron Söker mi? (F35) de fizik öğretmenince onaylandı ve `main` dalında açık (29 Aralık 2026).
 Deprem ve Rezonans (F16) da fizik öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026). İlk sürümün beş fizik simülasyonu tamamlandı.
 Beş kimya senaryosunun (K4, K14, K6, K21, K23) hepsi kimya öğretmenince onaylandı ve `main` dalında (30 Aralık 2026).
-Titrasyon Ustası (K21) `main` dalında açık (30 Aralık 2026); kimya öğretmeninin son kontrolü bekleniyor.
-Dağda Çay Demlemek (K6) `main` dalında açık (30 Aralık 2026); kimya öğretmeninin son kontrolü bekleniyor.
-Kristal Bahçesi (K14) `main` dalında açık (30 Aralık 2026); kimya öğretmeninin son kontrolü bekleniyor.
-Molekül Atölyesi (K4) `main` dalında açık (30 Aralık 2026); kimya öğretmeninin son kontrolü bekleniyor.
-Çinko-Bakır Pili (K23) `main` dalında açık (30 Aralık 2026); kimya öğretmeninin son kontrolü bekleniyor.
-**Sıradaki iş:** Beş kimya simülasyonunun proje sahibince denenmesi ve kimya öğretmeninin son kontrolü.
-**Ondan sonra:** Biyoloji senaryoları (ders başına bir sohbet, `docs/PROJE.md` bölüm 12). Simülasyonların kodlanması öğretmen onayından sonradır.
+Titrasyon Ustası (K21) kimya öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026).
+Dağda Çay Demlemek (K6) kimya öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026).
+Kristal Bahçesi (K14) kimya öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026).
+Molekül Atölyesi (K4) kimya öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026).
+Çinko-Bakır Pili (K23) kimya öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026).
+İlk sürümün beş kimya simülasyonu tamamlandı.
+**Sıradaki iş:** Biyoloji senaryoları: B17, B4, B8, B26, B13 (ders başına bir sohbet, `docs/PROJE.md` bölüm 12). Simülasyonların kodlanması öğretmen onayından sonradır.
 Teker teker; biri yayına girmeden ötekine başlanmaz.
 
 ## Aşama 0: Planlama
@@ -97,46 +97,46 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
   - [x] Öğretmen için Word dosyaları
   - [x] Kimya öğretmeninin onayı (30 Aralık 2026, proje sahibince iletildi)
 - [x] Kimya senaryolarının `main` ile birleştirilmesi (30 Aralık 2026, proje sahibinin onayıyla)
-- [x] Titrasyon Ustası (K21): yayında, **kimya öğretmeninin son kontrolü bekleniyor**
+- [x] Titrasyon Ustası (K21): yayında, onaylandı
   - [x] Hesaplar ve testleri (`src/moduller/k21/fizik.ts`, `benzetim.ts`)
   - [x] 3B sahne: büret, erlenmayer, manyetik karıştırıcı, pH metre, iletkenlik ölçer (`src/moduller/k21/sahne/`)
   - [x] Görünümün üç ekran boyutunda denetlenmesi (yapay zekâ; `docs/PROJE.md` bölüm 22'deki istisna)
   - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
   - [x] `main` ile birleştirme (30 Aralık 2026)
-  - [ ] Proje sahibinin denemesi
-  - [ ] Kimya öğretmeninin son kontrolü
-- [x] Dağda Çay Demlemek (K6): yayında, **kimya öğretmeninin son kontrolü bekleniyor**
+  - [x] Proje sahibinin onayı (30 Aralık 2026)
+  - [x] Kimya öğretmeninin son kontrolü (onay, proje sahibince iletildi)
+- [x] Dağda Çay Demlemek (K6): yayında, onaylandı
   - [x] Hesaplar ve testleri (`src/moduller/k6/fizik.ts`, `benzetim.ts`)
   - [x] 3B sahne: cam çaydanlık ve ocak, basınçölçerli kapalı şişe, vakum fanusu, düdüklü tencere, çay bardakları, kıyı-yayla-dağ kampı manzarası (`src/moduller/k6/sahne/`)
   - [x] Görünümün üç ekran boyutunda denetlenmesi (yapay zekâ; `docs/PROJE.md` bölüm 22'deki istisna)
   - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
   - [x] `main` ile birleştirme (30 Aralık 2026)
-  - [ ] Proje sahibinin denemesi
-  - [ ] Kimya öğretmeninin son kontrolü
-- [x] Kristal Bahçesi (K14): yayında, **kimya öğretmeninin son kontrolü bekleniyor**
+  - [x] Proje sahibinin onayı (30 Aralık 2026)
+  - [x] Kimya öğretmeninin son kontrolü (onay, proje sahibince iletildi)
+- [x] Kristal Bahçesi (K14): yayında, onaylandı
   - [x] Hesaplar ve testleri (`src/moduller/k14/fizik.ts`, `benzetim.ts`)
   - [x] 3B sahne: 400 mL beher, ısıtıcılı karıştırıcı, terazi, süzme takımı, iletkenlik lambası, kristaller, basınçölçerli 1 L PET şişe (`src/moduller/k14/sahne/`)
   - [x] Görünümün üç ekran boyutunda denetlenmesi (yapay zekâ; `docs/PROJE.md` bölüm 22'deki istisna)
   - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
   - [x] `main` ile birleştirme (30 Aralık 2026)
-  - [ ] Proje sahibinin denemesi
-  - [ ] Kimya öğretmeninin son kontrolü
-- [x] Molekül Atölyesi (K4): yayında, **kimya öğretmeninin son kontrolü bekleniyor**
+  - [x] Proje sahibinin onayı (30 Aralık 2026)
+  - [x] Kimya öğretmeninin son kontrolü (onay, proje sahibince iletildi)
+- [x] Molekül Atölyesi (K4): yayında, onaylandı
   - [x] Hesaplar ve testleri (`src/moduller/k4/fizik.ts`, `benzetim.ts`)
   - [x] 3B sahne: döndürülen molekül modelleri, ortaklanmamış çiftler ve açı yayı, orbitaller, altın kaplı levhalı cam gaz hücresi, sığaölçer, gaz tüpleri (`src/moduller/k4/sahne/`)
   - [x] Görünümün üç ekran boyutunda denetlenmesi (yapay zekâ; `docs/PROJE.md` bölüm 22'deki istisna)
   - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
   - [x] `main` ile birleştirme (30 Aralık 2026)
-  - [ ] Proje sahibinin denemesi
-  - [ ] Kimya öğretmeninin son kontrolü
-- [x] Çinko-Bakır Pili (K23): yayında, **kimya öğretmeninin son kontrolü bekleniyor**
+  - [x] Proje sahibinin onayı (30 Aralık 2026)
+  - [x] Kimya öğretmeninin son kontrolü (onay, proje sahibince iletildi)
+- [x] Çinko-Bakır Pili (K23): yayında, onaylandı
   - [x] Hesaplar ve testleri (`src/moduller/k23/fizik.ts`, `benzetim.ts`)
   - [x] 3B sahne: dört beherde tepkimeler, iki yarı hücreli pil, U tuz köprüsü, maşalı kablolar, voltmetre, ampermetre ve direnç, aşınan çinko ile kalınlaşan bakır levha (`src/moduller/k23/sahne/`)
   - [x] Görünümün üç ekran boyutunda denetlenmesi (yapay zekâ; `docs/PROJE.md` bölüm 22'deki istisna)
   - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
   - [x] `main` ile birleştirme (30 Aralık 2026)
-  - [ ] Proje sahibinin denemesi
-  - [ ] Kimya öğretmeninin son kontrolü
+  - [x] Proje sahibinin onayı (30 Aralık 2026)
+  - [x] Kimya öğretmeninin son kontrolü (onay, proje sahibince iletildi)
 - [ ] Kalan simülasyonlar. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar
 
 ## Aşama 4: Büyüme

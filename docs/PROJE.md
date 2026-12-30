@@ -328,7 +328,7 @@ Kimya öğretmeni beşini de 30 Aralık 2026'da onayladı (onay proje sahibince 
 - **Sıra:** K21, K6, K14, K4, K23. Prompt ve sahne notları `docs/promptlar/kimya.md` içindedir. Teker teker yapılır; biri bitmeden ötekine başlanmaz.
 - **Bu beş simülasyona özel istisna (proje sahibinin kararı, 30 Aralık 2026):** Beşi tek sohbette, ara onay beklenmeden yapılır. Görünümü çalışan yapay zekâ üç ekran
   boyutunda kendisi denetler. Denemeleri geçen simülasyon ana dalla birleştirilir ve yayımlanır; öğretmen bitmiş hâline yayından sonra bakar. O zamana kadar belgelere
-  "öğretmenin son kontrolü bekleniyor" yazılır. Bölüm 12 ve 14'teki "ayrı sohbet" ve "önce görünüm onayı" kuralları öteki simülasyonlarda sürer.
+  "öğretmenin son kontrolü bekleniyor" yazılır. (Beşi de 30 Aralık 2026'da onaylandı.) Bölüm 12 ve 14'teki "ayrı sohbet" ve "önce görünüm onayı" kuralları öteki simülasyonlarda sürer.
 - **Denemesi geçmeyen simülasyon birleştirilmez;** dalında kalır, nedeni yol haritasına yazılır.
 - **Üç görünüm aynı hesaptan beslenir.** Kapta görünen renk ve miktar, tanecik sayıları ve denklem aynı anda değişir; uyuştukları testle denetlenir.
 - **Tanecik görünümü:** Az sayıda tanecik oranları doğru gösterir. Yanında "Bu bir modeldir; renkler ve boyutlar temsilîdir" yazar. Tanecikler türüne göre yalnızca
@@ -349,7 +349,7 @@ Kimya öğretmeni beşini de 30 Aralık 2026'da onayladı (onay proje sahibince 
 
 ## 23. K21 kodlanırken alınan kararlar (30 Aralık 2026)
 
-Simülasyon yayında; **kimya öğretmeninin son kontrolü bekleniyor.**
+Proje sahibi ve kimya öğretmeni bitmiş simülasyonu 30 Aralık 2026'da onayladı (öğretmenin onayı proje sahibince iletildi). Simülasyon yayındadır.
 
 - **Tek hesap:** pH, iletkenlik, iyon sayaçları, renk ve tanecik sayıları `durum()` işlevinden çıkar (`src/moduller/k21/fizik.ts`). Tanecikler testte sayaçlarla karşılaştırılır.
 - **Musluk çizgide durur:** "Yavaş" bir sonraki 0,5 mL, "Hızlı" bir sonraki 5 mL çizgisinde kapanır. Böylece öğrenci 25,05 mL'den sonra 26,00 ve 30,00 mL'yi okuyabilir.
@@ -366,7 +366,7 @@ Simülasyon yayında; **kimya öğretmeninin son kontrolü bekleniyor.**
 
 ## 24. K6 kodlanırken alınan kararlar (30 Aralık 2026)
 
-Simülasyon yayında; **kimya öğretmeninin son kontrolü bekleniyor.**
+Proje sahibi ve kimya öğretmeni bitmiş simülasyonu 30 Aralık 2026'da onayladı (öğretmenin onayı proje sahibince iletildi). Simülasyon yayındadır.
 
 - **Kaynama kuralı tektir:** Her kapta kaynama, suyun buhar basıncı üstündeki basınca eşit olunca başlar (`benzetim.ts`). Ocak gücü yalnızca ısınma hızını ve buharlaşmayı değiştirir.
 - **Zaman:** Isınırken ekrandaki 1 saniye 40 saniyeye, kaynarken 3 saniyeye karşılıktır; yoksa su hemen biterdi. Tablodaki süreler bağıntıdan gelir.
@@ -381,7 +381,7 @@ Simülasyon yayında; **kimya öğretmeninin son kontrolü bekleniyor.**
 
 ## 25. K14 kodlanırken alınan kararlar (30 Aralık 2026)
 
-Simülasyon yayında; **kimya öğretmeninin son kontrolü bekleniyor.**
+Proje sahibi ve kimya öğretmeni bitmiş simülasyonu 30 Aralık 2026'da onayladı (öğretmenin onayı proje sahibince iletildi). Simülasyon yayındadır.
 
 - **Ok, kapta olandan çıkar:** Benzetim her an "çözünüyor", "kristal oluşuyor", "doymuş" veya "katı yok" der; denklemin yönü ve oku bundan yazılır. Çift yönlü okun açıklaması,
   ok ilk göründüğünde çıkar ve kalır.
@@ -395,14 +395,14 @@ Simülasyon yayında; **kimya öğretmeninin son kontrolü bekleniyor.**
 
 ## 26. K4 kodlanırken alınan kararlar (30 Aralık 2026)
 
-Simülasyon iki sınıfta da yayında; **kimya öğretmeninin son kontrolü bekleniyor.**
+Proje sahibi ve kimya öğretmeni bitmiş simülasyonu 30 Aralık 2026'da onayladı (öğretmenin onayı proje sahibince iletildi). Simülasyon iki sınıfta da yayındadır.
 
 - **Sınıfa göre içerik (ortak şablon):** Bir modül artık `(sinif) => Modul` biçiminde de verilebilir (`src/sablon/tipler.ts`). K4'te Görev 4 ve 5, neden-sonuç zinciri ve özet sınıfa göre
   değişir. İlerleme `k4-9` ve `k4-12` adlarıyla ayrı saklanır. Öteki simülasyonlar eskisi gibi çalışır.
 - **İsteğe bağlı aktarma:** 12. sınıfta 5. adımın sorularında "Bu adımdaki sorular isteğe bağlıdır" yazar; yanıtlanmadan da simülasyon biter.
 - **Görünümlerin yeri:** Kapta ölçüm yapılmayan görevlerde büyük alan "Taneciklerde" olur, döndürülen model oradadır; "Kapta" yanında kısa bir madde kartıdır. Hücreli görevlerde düzen ötekilerle aynıdır.
 - **Lewis tezgâhı** görev bölümündedir. Yerleştirilmemiş elektronlar mavi noktalarla atomların çevresinde durur. Seçili yere yeniden dokunmak da çift koyar.
-- **Senaryoda olmayan bir metin eklendi, öğretmen kontrol etsin:** CO₂'yi bir üçlü ve bir tek bağla kuran öğrencinin yapısı da oktet kuralına uyar. Bu durumda şu yazar: "Kural tutuyor, ama iki bağ
+- **Kodlarken eklenen metin (onaydan sonra senaryoya da yazıldı):** CO₂'yi bir üçlü ve bir tek bağla kuran öğrencinin yapısı da oktet kuralına uyar. Bu durumda şu yazar: "Kural tutuyor, ama iki bağ
   farklı. CO₂'de iki bağın birbirinin aynısı olduğu ölçülmüştür. Bağlayıcı çiftleri iki yana eşit dağıt."
 - **Sığaölçer**, alan kapalıyken boş hücrenin değerini (100,00 pF) gösterir; artış alan açılınca görünür. Sayılar senaryodaki bağıntıdan hesaplanır (`fizik.ts`).
 - **Moleküllerin yönelmesi:** Alan açılınca polar moleküllerin δ⁻ ucu artı levhaya döner, ama ısıl hareket yüzünden tam hizalanmazlar. Apolar olanlar her yöne bakmayı sürdürür. Yönelmenin büyütüldüğü ekranda yazar.
@@ -413,7 +413,7 @@ Simülasyon iki sınıfta da yayında; **kimya öğretmeninin son kontrolü bekl
 
 ## 27. K23 kodlanırken alınan kararlar (30 Aralık 2026)
 
-Simülasyon yayında; **kimya öğretmeninin son kontrolü bekleniyor.** Beş kimya simülasyonunun sonuncusudur.
+Proje sahibi ve kimya öğretmeni bitmiş simülasyonu 30 Aralık 2026'da onayladı (öğretmenin onayı proje sahibince iletildi). Simülasyon yayındadır. Beş kimya simülasyonunun sonuncusudur.
 
 - **Geniş düzen:** İki kap ve ölçü aleti yan yana sığsın diye "Kapta" görünümü üstte boydan boya durur, öteki ikisi altındadır (`KimyaSahnesi`, `yatay`).
 - **Sayaçlar ile hareket aynı hesaptandır:** Bir olayda telden 2 elektron geçer; köprüden bakır kabına 2 K⁺, çinko kabına 2 NO₃⁻ çıkar. Çizilen iyonların yük toplamı her kapta sıfırdır
@@ -423,6 +423,6 @@ Simülasyon yayında; **kimya öğretmeninin son kontrolü bekleniyor.** Beş ki
 - **Görev 5'te gerilim, dirence bağlıyken değil, durakta voltmetreyle okunur.** Pil 100 Ω'a akım verirken uçlarındaki gerilim, iç direnç yüzünden 1,10 V değil yaklaşık 0,50 V olurdu.
   Duraklar pilin ömrünün yarısı, onda dokuzu ve tamamıdır; ekranda 536, 965 ve 1072 saat yazar.
 - **Hızlandırılmış zaman** kütleleri, derişimleri, gerilimi, mavi rengi, levhaların kalınlığını ve çizilen iyon sayılarını birlikte değiştirir.
-- **Öğretmene sorulacak ayrıntı:** 250 mL'lik beherdeki 100 mL çözeltiye çinko levhanın yalnızca yaklaşık 2,8 cm'si batar; bu bölüm yaklaşık 5,9 g'dır. Senaryoda 1072 saatte 6,54 g
-  azalıyor; bu, batan bölümün tamamından fazladır. Sahnede batan bölüm iyice incelir ama yok olmaz. Sayılar senaryodaki gibi bırakıldı.
+- **Bilinen ayrıntı:** 250 mL'lik beherdeki 100 mL çözeltiye çinko levhanın yalnızca yaklaşık 2,8 cm'si batar; bu bölüm yaklaşık 5,9 g'dır. Senaryoda 1072 saatte 6,54 g
+  azalıyor; bu, batan bölümün tamamından fazladır. Sahnede batan bölüm iyice incelir ama yok olmaz. Onayda değişiklik istenmedi; sayılar senaryodaki gibidir.
 - **Derişim karşılaştırması** isteğe bağlı, kapalı bir bölümdedir; açılınca yeni pil kurulur, kapatılınca ömür deneyi baştan başlar.

@@ -22,8 +22,7 @@ describe('ekran metinleri öğretmenin onayladığı senaryoyla aynıdır', () =
     const l = Object.values(I.GOREVLER).flatMap((g) => [g.baslik, g.metin, g.ipucu, 'metin2' in g ? g.metin2 : ''])
     l.push(I.ON_BILGI, `Beş adımı da tamamladın. ${I.KAPANIS}`, ...I.GUVENLIK, ...I.OZET, I.OZET_9, I.OZET_12, ...I.MATEMATIK, ...[...I.ZINCIR, ...I.ZINCIR_12].map((z) => `| ${z.neden} | ${z.sonuc} |`))
     l.push(...Object.values(I.NOT), `"${I.OLCUT.metin}"`, ...I.OLCUT.ek.map((x) => `"${x}"`))
-    const { esitsiz: _, ...denetim } = I.DENETIM
-    for (const b of [...Object.values(denetim), I.KUTU_YANLIS, I.OLCUT.yanlis, I.GRUP_YANLIS, I.VSEPR_YANLIS] as Bildirim[]) l.push(`${b.baslik} ${b.metin}`)
+    for (const b of [...Object.values(I.DENETIM), I.KUTU_YANLIS, I.OLCUT.yanlis, I.GRUP_YANLIS, I.VSEPR_YANLIS] as Bildirim[]) l.push(`${b.baslik} ${b.metin}`)
     for (const m of l) expect(belge).toContain(duz(m))
     expect([I.GUVENLIK.length, I.ZINCIR.length, I.OZET.length, I.MATEMATIK.length]).toEqual([3, 4, 3, 4])
   })

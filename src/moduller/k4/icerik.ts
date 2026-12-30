@@ -352,7 +352,7 @@ export const DENETIM = {
   kaldi: b('Kullanılmayan elektron var.', 'Değerlik elektronlarının hepsini çiftlere yerleştir.'),
   eksik: b('Bir atomun çevresi eksik.', 'İşaretli atomun çevresindeki elektronları say: bağlayıcı çiftin iki elektronu da sayılır.'),
   fazla: b('Bir atomun çevresi fazla dolu.', 'Hidrojenin çevresinde 2, ötekilerin çevresinde 8 elektrondan çok olmamalı.'),
-  /** Senaryoda yoktu: oktete uyan ama iki bağı farklı CO₂ yapısı için eklendi (PROJE.md bölüm 26) */
+  /** Oktete uyan ama iki bağı farklı CO₂ yapısı */
   esitsiz: b('Kural tutuyor, ama iki bağ farklı.', "CO₂'de iki bağın birbirinin aynısı olduğu ölçülmüştür. Bağlayıcı çiftleri iki yana eşit dağıt."),
   dogru: b('Yapı doğru.', 'Molekül tabloya eklendi.'),
 }

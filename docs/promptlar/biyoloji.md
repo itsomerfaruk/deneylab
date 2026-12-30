@@ -1,5 +1,7 @@
 # Biyoloji simülasyonları için promptlar
 
+**Durum:** Kullanıldı; beş simülasyon da bitti ve onaylandı (30 Aralık 2026). Aşağısı kayıt olarak durur.
+
 **Durum:** Senaryolar bitti ve onaylandı (30 Aralık 2026). Sıradaki, aşağıdaki kodlama promptudur. Kurallar `docs/PROJE.md` bölüm 30'dadır.
 
 Beşi tek sohbette, sırayla yapılır. Aynı anda beş sohbet açılmaz: ortak parçalar ve aynı dosyalar değiştiği için birbirini bozar.

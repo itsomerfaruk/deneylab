@@ -461,7 +461,7 @@ Biyoloji öğretmeni beşini de 30 Aralık 2026'da onayladı (onay proje sahibin
 
 - **Sıra:** B17, B4, B8, B26, B13. Prompt ve sahne notları `docs/promptlar/biyoloji.md` içindedir. Teker teker yapılır; biri bitmeden ötekine başlanmaz.
 - **Çalışma biçimi kimyadakiyle aynıdır (bölüm 22):** Proje sahibi promptu verince beşi tek sohbette, ara onay beklenmeden yapılır. Görünümü çalışan yapay zekâ üç ekran boyutunda denetler.
-  Denemeleri geçen birleştirilir ve yayımlanır; geçmeyen dalında kalır, nedeni yol haritasına yazılır. Öğretmen bitmiş simülasyona bakana kadar belgelere "öğretmenin son kontrolü bekleniyor" yazılır.
+  Denemeleri geçen birleştirilir ve yayımlanır; geçmeyen dalında kalır, nedeni yol haritasına yazılır. Öğretmen bitmiş simülasyona bakana kadar belgelere "öğretmenin son kontrolü bekleniyor" yazılır. (Beşi de 30 Aralık 2026'da onaylandı.)
 - **Gerçekçilik en zor yer burasıdır.** Kalp, gövde, kol, geyik ve kurt "Öğrenci bunu görünce gerçeğini tanır mı?" sorusuyla denetlenir. Basit küre ve silindirle yapılmış organ kabul edilmez.
   Hazır model kullanılacaksa lisansı ve kaynağı `docs/KAYNAKLAR.md` dosyasına yazılır. CC BY-SA modelin değiştirilmiş hâli de aynı lisansla paylaşılır.
 - **Görüntü ve sağlık kuralları** bölüm 28'dedir ve kodda da geçerlidir.
@@ -479,7 +479,7 @@ Biyoloji öğretmeni beşini de 30 Aralık 2026'da onayladı (onay proje sahibin
 
 ## 31. B17 kodlanırken alınan kararlar (30 Aralık 2026)
 
-Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
+Proje sahibi ve biyoloji öğretmeni bitmiş simülasyonu 30 Aralık 2026'da onayladı (öğretmenin onayı proje sahibince iletildi). Simülasyon yayındadır.
 
 - **Gerçek anatomi modeli:** Kalp, akciğer, damar ve deri HuBMAP kütüphanesindendir (CC BY 4.0). Üç dosya toplam yaklaşık 0,6 MB'tır. Gövde kalça hizasında biter ve aşağı doğru söner.
   Modelin adı ve lisansı sahnenin altında yazar (`modelKaynagi`).
@@ -496,7 +496,7 @@ Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
 
 ## 32. B4 kodlanırken alınan kararlar (30 Aralık 2026)
 
-Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
+Proje sahibi ve biyoloji öğretmeni bitmiş simülasyonu 30 Aralık 2026'da onayladı (öğretmenin onayı proje sahibince iletildi). Simülasyon yayındadır.
 
 - **Kaç taneciğin geçeceği hesaptan, hangisinin geçeceği rastgeledir** (`src/kutuphane/zarKutusu.ts`). Taneciğin hızı hiç değişmez; dengede de iki yöne geçiş sürer. Bu üçü testle denetlenir.
 - **Görev 1:** Her dakika öğrencinin düğmesiyle sayılır; 5. dakikadan sonra 20. dakikaya hızlanır. Tablonun yanında tanecik sayısı grafiği de çizilir.
@@ -512,7 +512,7 @@ Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
 
 ## 33. B8 kodlanırken alınan kararlar (30 Aralık 2026)
 
-Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
+Proje sahibi ve biyoloji öğretmeni bitmiş simülasyonu 30 Aralık 2026'da onayladı (öğretmenin onayı proje sahibince iletildi). Simülasyon yayındadır.
 
 - **Tek hesap, iki görünüm:** Orman ve grafik aynı bağıntıdan beslenir (`fizik.ts`, yılda 200 adım). Kare hızı sonucu değiştirmez; testle denetlenir.
 - **Sahnedeki hayvan sayısı:** Bir geyik yaklaşık 100 geyiği, bir kurt yaklaşık 5 kurdu gösterir; ekranda böyle yazar. Hayvanlar soluklaşarak görünür ve kaybolur; ölen hayvan çizilmez.
@@ -530,7 +530,7 @@ Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
 
 ## 34. B26 kodlanırken alınan kararlar (30 Aralık 2026)
 
-Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
+Proje sahibi ve biyoloji öğretmeni bitmiş simülasyonu 30 Aralık 2026'da onayladı (öğretmenin onayı proje sahibince iletildi). Simülasyon yayındadır.
 
 - **Hiçbir bakteri yaşarken türünü değiştirmez.** Mikroskop alanında dirençli bakteri yalnızca dirençlinin bölünmesiyle çoğalır, duyarlı olan soluklaşıp kaybolur. Bu kural 20 nesil boyunca testle denetlenir
   (`src/moduller/b26/bakteriler.ts`).
@@ -548,7 +548,7 @@ Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
 
 ## 35. B13 kodlanırken alınan kararlar (30 Aralık 2026)
 
-Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
+Proje sahibi ve biyoloji öğretmeni bitmiş simülasyonu 30 Aralık 2026'da onayladı (öğretmenin onayı proje sahibince iletildi). Simülasyon yayındadır.
 
 - **Gerçek anatomi modeli:** Kemikler, pazı kasının iki başı, üç başlı kol kasının üç başı ve deri BodyParts3D'dendir (CC BY-SA 2.1 Japonya; yaklaşık 330 KB). Senaryoda adı geçen Z-Anatomy indirilemedi;
   BodyParts3D onun da kaynağıdır. Değiştirilmiş model aynı lisansla dağıtılır; adı ve lisansı sahnenin altında yazar.

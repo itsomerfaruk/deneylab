@@ -16,13 +16,13 @@ Molekül Atölyesi (K4) kimya öğretmenince onaylandı ve `main` dalında açı
 Çinko-Bakır Pili (K23) kimya öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026).
 İlk sürümün beş kimya simülasyonu tamamlandı.
 Beş biyoloji senaryosunun (B17, B4, B8, B26, B13) hepsi biyoloji öğretmenince onaylandı ve `main` dalında (30 Aralık 2026).
-Kalbin Yolculuğu (B17) `main` dalında açık; biyoloji öğretmeninin son kontrolü bekleniyor (30 Aralık 2026).
-Zardan Geçiş (B4) `main` dalında açık; biyoloji öğretmeninin son kontrolü bekleniyor (30 Aralık 2026).
-Yaşayan Orman (B8) `main` dalında açık; biyoloji öğretmeninin son kontrolü bekleniyor (30 Aralık 2026).
-Dirençli Bakteriler (B26) `main` dalında açık; biyoloji öğretmeninin son kontrolü bekleniyor (30 Aralık 2026).
-Kol Nasıl Bükülür? (B13) `main` dalında açık; biyoloji öğretmeninin son kontrolü bekleniyor (30 Aralık 2026).
-İlk sürümün 15 simülasyonu da sitede açık.
-**Sıradaki iş:** Proje sahibinin beş biyoloji simülasyonunu denemesi ve biyoloji öğretmeninin son kontrolü. Öğretmenin görmediği değişiklikler: B4 (bölüm 13), B8 (Görev 3 geri bildirimi, birikim 5 kat), B26 (Görev 5 notu).
+Kalbin Yolculuğu (B17) biyoloji öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026).
+Zardan Geçiş (B4) biyoloji öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026).
+Yaşayan Orman (B8) biyoloji öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026).
+Dirençli Bakteriler (B26) biyoloji öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026).
+Kol Nasıl Bükülür? (B13) biyoloji öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026).
+İlk sürümün beş biyoloji simülasyonu da tamamlandı. **15 simülasyonun hepsi onaylandı ve sitede açık.**
+**Sıradaki iş:** İkinci dalganın ilk iki senaryosu: Dalgadan Işığa (F31) ve İki Yönlü Tepkime (K19). Kodlama, öğretmen onayından sonradır.
 
 ## Aşama 0: Planlama
 
@@ -61,7 +61,7 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
 
 ## Aşama 3: İlk sürüm
 
-- [x] "Kalbin Yolculuğu" (B17): gerçekçi insan modelinin ilk sınavı (yayında, son kontrol bekleniyor)
+- [x] "Kalbin Yolculuğu" (B17): gerçekçi insan modelinin ilk sınavı (yayında, onaylandı)
 - [x] Fizik senaryoları: F13, F24, F35, F16
   - [x] F13 senaryosu ve öğretmen onayı
   - [x] F24, F35 ve F16 senaryoları ve öğretmen onayı
@@ -151,51 +151,54 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
   - [x] B13 senaryosu ve onay dosyası
   - [x] Biyoloji öğretmeninin onayı (30 Aralık 2026, proje sahibince iletildi); istenen düzeltmeler işlendi
   - [x] `main` ile birleştirme (30 Aralık 2026)
-- [ ] Kalbin Yolculuğu (B17): yayında, öğretmenin son kontrolü bekleniyor
+- [x] Kalbin Yolculuğu (B17): yayında, onaylandı
   - [x] Hesaplar ve testleri (`src/moduller/b17/fizik.ts`, `benzetim.ts`)
   - [x] 3B sahne: yarı saydam gövde, atan kalp ve kesiti, akciğerler, damarlar, kılcal damar ve lenf (`src/moduller/b17/sahne/`)
   - [x] Görünümün üç ekran boyutunda denetlenmesi (yapay zekâ; `docs/PROJE.md` bölüm 30'daki istisna)
   - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
   - [x] `main` ile birleştirme (30 Aralık 2026)
-  - [ ] Proje sahibinin denemesi
-  - [ ] Biyoloji öğretmeninin son kontrolü
-- [ ] Zardan Geçiş (B4): yayında, öğretmenin son kontrolü bekleniyor
+  - [x] Proje sahibinin onayı (30 Aralık 2026)
+  - [x] Biyoloji öğretmeninin son kontrolü (onay, proje sahibince iletildi)
+- [x] Zardan Geçiş (B4): yayında, onaylandı
   - [x] Hesaplar ve testleri (`src/moduller/b4/fizik.ts`, `benzetim.ts`)
   - [x] 3B sahne: zarlı cam kap, hücre zarının yakını, mikroskopta alyuvar ve soğan zarı, patates deneyi (`src/moduller/b4/sahne/`)
   - [x] Görünümün üç ekran boyutunda denetlenmesi (yapay zekâ; `docs/PROJE.md` bölüm 30'daki istisna)
   - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
   - [x] `main` ile birleştirme (30 Aralık 2026)
-  - [ ] Proje sahibinin denemesi
-  - [ ] Biyoloji öğretmeninin son kontrolü
-- [ ] Yaşayan Orman (B8): yayında, öğretmenin son kontrolü bekleniyor
+  - [x] Proje sahibinin onayı (30 Aralık 2026)
+  - [x] Biyoloji öğretmeninin son kontrolü (onay, proje sahibince iletildi)
+- [x] Yaşayan Orman (B8): yayında, onaylandı
   - [x] Hesaplar ve testleri (`src/moduller/b8/fizik.ts`, `benzetim.ts`)
   - [x] 3B sahne: karma orman yamacı, kızılgeyikler, kurtlar, bitki örtüsü (`src/moduller/b8/sahne/`); ilişki ve fotokapan görüntüleri (`src/moduller/b8/kareler/`)
   - [x] Görünümün üç ekran boyutunda denetlenmesi (yapay zekâ; `docs/PROJE.md` bölüm 30'daki istisna)
   - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
   - [x] `main` ile birleştirme (30 Aralık 2026)
-  - [ ] Proje sahibinin denemesi
-  - [ ] Biyoloji öğretmeninin son kontrolü
-- [ ] Dirençli Bakteriler (B26): yayında, öğretmenin son kontrolü bekleniyor
+  - [x] Proje sahibinin onayı (30 Aralık 2026)
+  - [x] Biyoloji öğretmeninin son kontrolü (onay, proje sahibince iletildi)
+- [x] Dirençli Bakteriler (B26): yayında, onaylandı
   - [x] Hesaplar ve testleri (`src/moduller/b26/fizik.ts`, `benzetim.ts`, `bakteriler.ts`)
   - [x] 3B sahne: kapaklı kaplar, koloniler, kadife damgayla kopyalama (`src/moduller/b26/sahne/`); mikroskop alanı (`MikroskopTuvali.tsx`)
   - [x] Görünümün üç ekran boyutunda denetlenmesi (yapay zekâ; `docs/PROJE.md` bölüm 30'daki istisna)
   - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
   - [x] `main` ile birleştirme (30 Aralık 2026)
-  - [ ] Proje sahibinin denemesi
-  - [ ] Biyoloji öğretmeninin son kontrolü
-- [ ] Kol Nasıl Bükülür? (B13): yayında, öğretmenin son kontrolü bekleniyor
+  - [x] Proje sahibinin onayı (30 Aralık 2026)
+  - [x] Biyoloji öğretmeninin son kontrolü (onay, proje sahibince iletildi)
+- [x] Kol Nasıl Bükülür? (B13): yayında, onaylandı
   - [x] Hesaplar ve testleri (`src/moduller/b13/fizik.ts`, `benzetim.ts`, `egri.ts`)
   - [x] 3B sahne: anatomi modelinden kol, masada ve dik duruşta; kastan sarkomere beş düzey (`src/moduller/b13/sahne/`)
   - [x] Görünümün üç ekran boyutunda denetlenmesi (yapay zekâ; `docs/PROJE.md` bölüm 30'daki istisna)
   - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
   - [x] `main` ile birleştirme (30 Aralık 2026)
-  - [ ] Proje sahibinin denemesi
-  - [ ] Biyoloji öğretmeninin son kontrolü
-- [ ] Kalan simülasyonlar. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar
+  - [x] Proje sahibinin onayı (30 Aralık 2026)
+  - [x] Biyoloji öğretmeninin son kontrolü (onay, proje sahibince iletildi)
+- [x] İlk sürümün 15 simülasyonu (`ilkSurumSirasi` dolu olanlar) bitti (30 Aralık 2026)
 
 ## Aşama 4: Büyüme
 
 - [ ] İkinci dalga: "Dalgadan Işığa" (F31) ve "İki Yönlü Tepkime" (K19) ile başlar
+  - [ ] F31 senaryosu ve onay dosyası
+  - [ ] K19 senaryosu ve onay dosyası
+  - [ ] Fizik ve kimya öğretmenlerinin senaryo onayı
 - [ ] 12. sınıf yeni programa geçince: hücre bölünmesi ve Mendel kalıtımı simülasyonları
 
 ## Bir simülasyon ne zaman biter?

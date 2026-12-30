@@ -392,3 +392,21 @@ Simülasyon yayında; **kimya öğretmeninin son kontrolü bekleniyor.**
 - **Görev 5:** Kapak, zorunlu beş ölçüm bitince ve 20 °C ile 4 atm'de açılır. Açıkken kamera kabarcıklara yaklaşır.
 - **Isıtıcının üstü siyah seramiktir;** beyaz ve renksiz kristaller ancak böyle seçiliyor.
 - **Ortak parçalara eklenenler:** kutulara ayırma (`src/bilesenler/KutulaAyirma.tsx`), su banyosu, yuvarlak basınçölçer ve kap etiketi (`src/sahne3b/labAletleri.ts`).
+
+## 26. K4 kodlanırken alınan kararlar (30 Aralık 2026)
+
+Simülasyon iki sınıfta da yayında; **kimya öğretmeninin son kontrolü bekleniyor.**
+
+- **Sınıfa göre içerik (ortak şablon):** Bir modül artık `(sinif) => Modul` biçiminde de verilebilir (`src/sablon/tipler.ts`). K4'te Görev 4 ve 5, neden-sonuç zinciri ve özet sınıfa göre
+  değişir. İlerleme `k4-9` ve `k4-12` adlarıyla ayrı saklanır. Öteki simülasyonlar eskisi gibi çalışır.
+- **İsteğe bağlı aktarma:** 12. sınıfta 5. adımın sorularında "Bu adımdaki sorular isteğe bağlıdır" yazar; yanıtlanmadan da simülasyon biter.
+- **Görünümlerin yeri:** Kapta ölçüm yapılmayan görevlerde büyük alan "Taneciklerde" olur, döndürülen model oradadır; "Kapta" yanında kısa bir madde kartıdır. Hücreli görevlerde düzen ötekilerle aynıdır.
+- **Lewis tezgâhı** görev bölümündedir. Yerleştirilmemiş elektronlar mavi noktalarla atomların çevresinde durur. Seçili yere yeniden dokunmak da çift koyar.
+- **Senaryoda olmayan bir metin eklendi, öğretmen kontrol etsin:** CO₂'yi bir üçlü ve bir tek bağla kuran öğrencinin yapısı da oktet kuralına uyar. Bu durumda şu yazar: "Kural tutuyor, ama iki bağ
+  farklı. CO₂'de iki bağın birbirinin aynısı olduğu ölçülmüştür. Bağlayıcı çiftleri iki yana eşit dağıt."
+- **Sığaölçer**, alan kapalıyken boş hücrenin değerini (100,00 pF) gösterir; artış alan açılınca görünür. Sayılar senaryodaki bağıntıdan hesaplanır (`fizik.ts`).
+- **Moleküllerin yönelmesi:** Alan açılınca polar moleküllerin δ⁻ ucu artı levhaya döner, ama ısıl hareket yüzünden tam hizalanmazlar. Apolar olanlar her yöne bakmayı sürdürür. Yönelmenin büyütüldüğü ekranda yazar.
+- **Bağ oklarının uzunluğu** elektronegatiflik farkıyla orantılıdır. Toplama çiziminin ölçeği moleküle göre büyür; bu yüzden iki farklı molekülün toplam oku birbiriyle karşılaştırılmaz.
+- **Orbital renkleri:** hibrit ve σ sarı, p ve π pembe (ikincisi yeşil); adları ve renkleri sahnede yazar. Boyları temsilîdir.
+- **Ortak parçalara eklenenler:** `KimyaSahnesi` bölüm adları, `KutulaAyirma` için yanlış kartın geri dönmesi. Lewis tezgâhı şimdilik modülün içindedir (`src/moduller/k4/LewisTezgahi.tsx`);
+  K26 ve K27'de gerekince ortak yere taşınır.

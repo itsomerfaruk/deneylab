@@ -24,7 +24,7 @@ export function TanimKarti({ baslik, metin, ekSecenekler, yanlis, tamam, bitti, 
   const [hata, setHata] = useState(false)
   const deger = tamam ? dogru : secim
   return (
-    <fieldset className={cn('mt-4 rounded-lg border-2 px-4 pt-1 pb-4', tamam ? 'border-emerald-600 bg-emerald-50' : 'border-primary/40')} disabled={kapali || tamam}>
+    <fieldset className={cn('mt-4 min-w-0 rounded-lg border-2 px-4 pt-1 pb-4', tamam ? 'border-emerald-600 bg-emerald-50' : 'border-primary/40')} disabled={kapali || tamam}>
       <legend className="px-1.5 font-semibold">{baslik}</legend>
       <p className="leading-[2.9rem]">
         {parca.map((x, i) =>

@@ -17,7 +17,8 @@ Molekül Atölyesi (K4) kimya öğretmenince onaylandı ve `main` dalında açı
 İlk sürümün beş kimya simülasyonu tamamlandı.
 Beş biyoloji senaryosunun (B17, B4, B8, B26, B13) hepsi biyoloji öğretmenince onaylandı ve `main` dalında (30 Aralık 2026).
 Kalbin Yolculuğu (B17) `main` dalında açık; biyoloji öğretmeninin son kontrolü bekleniyor (30 Aralık 2026).
-**Sıradaki iş:** Kalan dört biyoloji simülasyonunun kodlanması; sıra B4, B8, B26, B13. Prompt `docs/promptlar/biyoloji.md`, kurallar `docs/PROJE.md` bölüm 30'da.
+Zardan Geçiş (B4) `main` dalında açık; biyoloji öğretmeninin son kontrolü bekleniyor (30 Aralık 2026).
+**Sıradaki iş:** Kalan üç biyoloji simülasyonunun kodlanması; sıra B8, B26, B13. Prompt `docs/promptlar/biyoloji.md`, kurallar `docs/PROJE.md` bölüm 30'da.
 Teker teker; biri yayına girmeden ötekine başlanmaz.
 
 ## Aşama 0: Planlama
@@ -155,7 +156,14 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
   - [x] `main` ile birleştirme (30 Aralık 2026)
   - [ ] Proje sahibinin denemesi
   - [ ] Biyoloji öğretmeninin son kontrolü
-- [ ] Zardan Geçiş (B4)
+- [ ] Zardan Geçiş (B4): yayında, öğretmenin son kontrolü bekleniyor
+  - [x] Hesaplar ve testleri (`src/moduller/b4/fizik.ts`, `benzetim.ts`)
+  - [x] 3B sahne: zarlı cam kap, hücre zarının yakını, mikroskopta alyuvar ve soğan zarı, patates deneyi (`src/moduller/b4/sahne/`)
+  - [x] Görünümün üç ekran boyutunda denetlenmesi (yapay zekâ; `docs/PROJE.md` bölüm 30'daki istisna)
+  - [x] Görevlerin şablona bağlanması; üç ekran boyutunda baştan sona otomatik deneme
+  - [x] `main` ile birleştirme (30 Aralık 2026)
+  - [ ] Proje sahibinin denemesi
+  - [ ] Biyoloji öğretmeninin son kontrolü
 - [ ] Yaşayan Orman (B8)
 - [ ] Dirençli Bakteriler (B26)
 - [ ] Kol Nasıl Bükülür? (B13)

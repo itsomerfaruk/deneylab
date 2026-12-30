@@ -493,3 +493,19 @@ Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
 - **Biyolojinin ortak parçaları:** model yükleme (`src/sahne3b/modelYukle.ts`), canlı doku, yarı saydam yüzey, stüdyo ışığı ve alyuvar (`src/sahne3b/organ.ts`), model küçültme betikleri
   (`araclar/modeller/`), döndürme alanı (`DondurKatmani.tsx`), serbest çizim alanı (`CizimTuvali.tsx`), ok kurma (`OkKurma.tsx`). `KimyaSahnesi` iki görünümle de çalışır; `SahneTuvali`
   laboratuvar yerine başka bir ortam kurabilir (`ortamYap`). `KartSiralama` öneri almayı ve yanlış kartı işaretlemeyi öğrendi.
+
+## 32. B4 kodlanırken alınan kararlar (30 Aralık 2026)
+
+Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
+
+- **Kaç taneciğin geçeceği hesaptan, hangisinin geçeceği rastgeledir** (`src/kutuphane/zarKutusu.ts`). Taneciğin hızı hiç değişmez; dengede de iki yöne geçiş sürer. Bu üçü testle denetlenir.
+- **Görev 1:** Her dakika öğrencinin düğmesiyle sayılır; 5. dakikadan sonra 20. dakikaya hızlanır. Tablonun yanında tanecik sayısı grafiği de çizilir.
+- **Görev 2'de büyük görüntü zarın kendisidir:** iki katlı lipit, su kanalı, taşıyıcı protein, pompa; bakteride zar cep oluşturup kopar, salgıda kesecik açılır. Adları yalnızca ilgili madde
+  seçilince yazar. Sayaçtaki sayılar temsilîdir ve ekranda böyle yazar. Dört nitelik, enerji açık ve kesikken izlenince tabloya kendiliğinden girer.
+- **Su sayacı (Görev 3-5):** İki yöndeki sayıların farkı, hacimdeki veya kütledeki değişimle orantılıdır; tabanı 60 moleküldür (temsilî).
+- **Mikroskop:** Alyuvarın dört hâli aynı ağın biçim değiştirmesidir (kesit eğrisi Evans ve Fung, 1972). Soğan zarı gölgelendiriciyle çizilir; renkli bölüm hesaplanan hacimle daralır, duvar yerinde
+  kalır. Patlayan alyuvar solar; kan görüntüsü yoktur.
+- **Görev 5:** Öğrenci iki yüzdeyi (0,0 M ve 0,5 M) kendisi hesaplar, kalanları program aynı bağıntıyla doldurur. Parçalar mantar deliciyle çıkarılmış silindirdir; boyları kütleleriyle orantılıdır.
+- **Senaryoda olmayan kısa metinler** (düğmeler, "Yeniden hesapla.", "Sayı doğru, işaretine bak.", 2. ayırmanın uyarısı) `paneller.tsx` içindedir.
+- **Ortak parçalara eklenenler:** zar görünümü ve iki yönlü sayaç (`ZarTuvali.tsx`), mikroskop çerçevesi (`Mikroskop.tsx`), grafikte sıfırın altı (`enAz`), düzeneğe özel ortam (`Duzen.ortam`), iki görünümlü geniş
+  düzen, 0,1 g'lık terazi (`labAletleri.ts`, K14'ten taşındı).

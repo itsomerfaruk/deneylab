@@ -1,6 +1,6 @@
 {
   "aciklama": "Tüm simülasyonların listesi. Kaynağı docs/haritalar/ klasöründeki belgelerdir. yeniProgramKarsiligi yalnızca 12. sınıf tablosundakilerde doludur; yok = yeni programda karşılığı bulunmuyor.",
-  "guncelleme": "2026-12-29",
+  "guncelleme": "2026-12-30",
   "durumlar": [
     "planlandi",
     "siradaki",
@@ -1476,7 +1476,7 @@
       "yeniProgramKarsiligi": null,
       "puan": 21,
       "ilkSurumSirasi": 2,
-      "durum": "onay-bekliyor"
+      "durum": "planlandi"
     },
     {
       "id": "B5",
@@ -1571,7 +1571,7 @@
       "yeniProgramKarsiligi": null,
       "puan": 21,
       "ilkSurumSirasi": 3,
-      "durum": "onay-bekliyor"
+      "durum": "planlandi"
     },
     {
       "id": "B9",
@@ -1678,7 +1678,7 @@
       "yeniProgramKarsiligi": null,
       "puan": 23,
       "ilkSurumSirasi": 5,
-      "durum": "onay-bekliyor"
+      "durum": "planlandi"
     },
     {
       "id": "B14",
@@ -1756,14 +1756,14 @@
         "11.2.6"
       ],
       "haftalar": "32–33",
-      "ogrenciNeYapar": "Atan kalbin içinde kanla birlikte ilerler, kapakçıkları ve basıncı izler, nabzı değiştirir",
+      "ogrenciNeYapar": "Atan kalbin içinde kanla birlikte ilerler, damarlarda oksijeni ölçer, kılcal damardaki alışverişi ve lenfi inceler",
       "yanilgilar": [
         "Atardamarlar her zaman oksijence zengin kan taşır."
       ],
       "yeniProgramKarsiligi": null,
       "puan": 23,
       "ilkSurumSirasi": 1,
-      "durum": "onay-bekliyor"
+      "durum": "siradaki"
     },
     {
       "id": "B18",
@@ -1946,14 +1946,14 @@
         "12.4.1.1"
       ],
       "haftalar": "38–39",
-      "ogrenciNeYapar": "Bakterilere antibiyotik verir, tedaviyi yarıda keser, nesiller boyu değişimi izler",
+      "ogrenciNeYapar": "Bakterilere antibiyotik verir, direncin ne zaman ortaya çıktığını kopya kaplarla sınar, nesiller boyu değişimi izler",
       "yanilgilar": [
         "Bakteri antibiyotiğe alışarak direnç kazanır."
       ],
       "yeniProgramKarsiligi": "yok",
       "puan": 22,
       "ilkSurumSirasi": 4,
-      "durum": "onay-bekliyor"
+      "durum": "planlandi"
     }
   ]
 }

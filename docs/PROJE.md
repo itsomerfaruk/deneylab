@@ -438,7 +438,7 @@ Proje sahibi ve kimya öğretmeni bitmiş simülasyonu 30 Aralık 2026'da onayla
 
 ## 29. B17, B4, B8, B26 ve B13 senaryolarında alınan kararlar (30 Aralık 2026)
 
-Beşi de taslaktır; **biyoloji öğretmeninin onayı bekleniyor.** Ayrıntı: `docs/senaryolar/b17.md`, `b4.md`, `b8.md`, `b26.md`, `b13.md` (13. bölümlerinde gerekçeleriyle).
+Biyoloji öğretmeni beşini de 30 Aralık 2026'da onayladı (onay proje sahibince iletildi). Ayrıntı: `docs/senaryolar/b17.md`, `b4.md`, `b8.md`, `b26.md`, `b13.md` (13. bölümlerinde gerekçeleriyle).
 
 - **Betikler:** Word dosyaları `araclar/onay_dosyasi.py` ile senaryodan üretilir, elle değiştirilmez. Ölçüm tabloları `araclar/biyoloji_hesaplari.py` ile
   yeniden hesaplanıp senaryoyla karşılaştırılır.
@@ -451,3 +451,28 @@ Beşi de taslaktır; **biyoloji öğretmeninin onayı bekleniyor.** Ayrıntı: `
 - **B26:** Haritadaki "tedaviyi yarıda keser" fikri kaldırıldı; direnci artırdığı yönündeki cümle tartışmalı (Llewelyn ve ark., 2017). Yerine virüse karşı gereksiz antibiyotik
   kullanımı kondu. Direncin önceden var olduğu, kopya kap deneyiyle gösterilir. İlaç adı, miktar, süre ve bakteri üretme yöntemi hiçbir yerde yazmaz.
 - **B13:** Kol masada yatay durur; yer çekimi "gevşeyen kas iter" yanılgısını beslemesin. Program sınırı (s. 56) nedeniyle kalsiyum, ATP ve çapraz köprüler yoktur. Kısalmadan kasılma ayrı bir görevdir.
+- **Onaydan sonra değişenler:** Öğretmenin istekleri işlendi: B13'te "pazı kası (biseps)" ve "üç başlı kol kası (triseps)", B8'de birikim notu, B26'da plazmit. Proje sahibi, aklına yatmayan yerde
+  kararı yapay zekâya bıraktı. Bununla şunlar değişti: B8'de birikim her basamakta 10 yerine 5 kat (10 kat, %10 enerji kuralıyla karışıyordu) ve bir geri bildirim modelle uyumlu yazıldı;
+  B26 Görev 5'te oranların gerçekte bu kadar keskin değişmeyebileceği ekrana eklendi; B4'te koku deneyine ateş uyarısı kondu. Öğretmen bunları bitmiş simülasyonda görür.
+- **Öğretmenin sınıf gözlemi** yanılgı tablolarında "gözlem" diye yazılır; araştırma kaynağı veya yüzde yerine geçmez.
+- **Site listesindeki kısa açıklamalar** senaryoya uyduruldu: B26'dan "tedaviyi yarıda keser", B17'den "kapakçıkları ve basıncı izler" çıktı.
+
+## 30. Biyoloji simülasyonları kodlanırken uyulacak kurallar (30 Aralık 2026)
+
+- **Sıra:** B17, B4, B8, B26, B13. Prompt ve sahne notları `docs/promptlar/biyoloji.md` içindedir. Teker teker yapılır; biri bitmeden ötekine başlanmaz.
+- **Çalışma biçimi kimyadakiyle aynıdır (bölüm 22):** Proje sahibi promptu verince beşi tek sohbette, ara onay beklenmeden yapılır. Görünümü çalışan yapay zekâ üç ekran boyutunda denetler.
+  Denemeleri geçen birleştirilir ve yayımlanır; geçmeyen dalında kalır, nedeni yol haritasına yazılır. Öğretmen bitmiş simülasyona bakana kadar belgelere "öğretmenin son kontrolü bekleniyor" yazılır.
+- **Gerçekçilik en zor yer burasıdır.** Kalp, gövde, kol, geyik ve kurt "Öğrenci bunu görünce gerçeğini tanır mı?" sorusuyla denetlenir. Basit küre ve silindirle yapılmış organ kabul edilmez.
+  Hazır model kullanılacaksa lisansı ve kaynağı `docs/KAYNAKLAR.md` dosyasına yazılır. CC BY-SA modelin değiştirilmiş hâli de aynı lisansla paylaşılır.
+- **Görüntü ve sağlık kuralları** bölüm 28'dedir ve kodda da geçerlidir.
+- **Sayılar tek hesaptan gelir:** `araclar/biyoloji_hesaplari.py` içindeki bağıntılar `fizik.ts` karşılığına taşınır; senaryonun 6. bölümündeki tablolar testte satır satır okunup karşılaştırılır.
+- **Kapsam dışı bırakılan konu sonradan eklenmez:** kapakçık kartı isteğe bağlı kalır; kalsiyum, ATP ile kasılma, simport ve antiport ekrana girmez.
+- **Ortak parçalar:** Bir kez yapılır, sonrakiler kullanır.
+
+| Parça | İlk yapıldığı yer | Sonra kullananlar |
+|---|---|---|
+| Büyükten küçüğe yakınlaşma | B17 (gövde, kalp, kılcal damar) | B13 (kol, kas, sarkomer) |
+| Yarı saydam gövde, damar ve kas yüzeyi | B17 | B13 |
+| Cümle tamamlama ve model önerme kartı | B17 | B4, B13 |
+| Zar ve iki yönlü sayaç, mikroskop görünümü | B4 | B26 |
+| Çok çizgili zaman grafiği, ok kurma | B8 | B26 (grafik) |

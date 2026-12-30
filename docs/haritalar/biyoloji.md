@@ -58,7 +58,7 @@ Biyolojinin pilotu “Kalbin Yolculuğu” (B17) olmalı. En yüksek puanlı iki
 | B14 | Vücudun Savunması | 11.1.11, 11.1.12 | 17–18, 22–23 | Mikrop girişini izler, ilk ve ikinci karşılaşmayı karşılaştırır, alerjik tepkiyi inceler | “Aşı, hastalanan kişiyi hemen iyileştirir.” | 20 |
 | B15 | Vücudun Termostatı | 11.2.1, 11.2.2, 11.2.3, 11.2.4 | 23–25, 27–30 | İnsanı sıcak ve soğuk ortama koyar, geri bildirimi kapatıp sonucu görür | “Homeostazi, değerlerin hiç değişmemesidir.” | 19 |
 | B16 | Kan Şekeri Dengesi | 11.2.5, 11.2.10 | 30–31, 38–39 | Öğün ve egzersiz ekler; insülin ile glukagonun etkisini grafikte izler | “Diyabetin tek nedeni çok şeker yemektir.” | 22 |
-| B17 | Kalbin Yolculuğu | 11.2.6 | 32–33 | Atan kalbin içinde kanla birlikte ilerler, kapakçıkları ve basıncı izler, nabzı değiştirir | “Atardamarlar her zaman oksijence zengin kan taşır.” | 23 |
+| B17 | Kalbin Yolculuğu | 11.2.6 | 32–33 | Atan kalbin içinde kanla birlikte ilerler, damarlarda oksijeni ölçer, kılcal damardaki alışverişi ve lenfi inceler | “Atardamarlar her zaman oksijence zengin kan taşır.” | 23 |
 | B18 | Bir Nefes | 11.2.7 | 33–34 | Diyaframı hareket ettirir, hacim ve basıncı ölçer, alveolde gaz değişimini izler | “Akciğer, kendi kaslarıyla şişer.” | 19 |
 | B19 | Böbreğin Süzgeci | 11.2.8 | 35–36 | Nefron boyunca ilerler; süzülen, geri emilen ve atılan maddeleri ölçer | “Böbrek kandan yalnızca zararlı maddeleri süzer.” | 22 |
 | B20 | Koşan İnsan | 11.2.9 | 36–37 | Koşan insanın nabzını, soluğunu, terini ve kan şekerini aynı anda izler | “Sistemler birbirinden bağımsız çalışır.” | 18 |
@@ -74,7 +74,7 @@ Biyolojinin pilotu “Kalbin Yolculuğu” (B17) olmalı. En yüksek puanlı iki
 | B23 | Gen Laboratuvarı | 12.1.2.2, 12.1.2.3 | 9, 11–13 | Geni bakteriye aktarıp insülin ürettirir, DNA parmak iziyle bir olayı çözer | “DNA parmak izi, parmak ucundaki izden okunur.” | 12.2.9 | 19 |
 | B24 | Kökten Yaprağa | 12.3.1.1, 12.3.2.1–12.3.2.4 | 28–29, 31–34 | Bitkinin kesitine girer; nemi, ışığı ve rüzgârı değiştirip su taşınmasını ölçer | “Su, ağacın tepesine yalnızca kökün itmesiyle çıkar.” | Yok | 19 |
 | B25 | Çiçekten Meyveye | 12.3.3.1–12.3.3.4 | 35–37 | Çiçeği tozlaştırır, polen tüpünü izler, tohumu farklı koşullarda çimlendirir | “Tozlaşma ile döllenme aynı olaydır.” | 12.1.9, 12.1.10 | 19 |
-| B26 | Dirençli Bakteriler | 12.4.1.1 | 38–39 | Bakterilere antibiyotik verir, tedaviyi yarıda keser, nesiller boyu değişimi izler | “Bakteri antibiyotiğe alışarak direnç kazanır.” | Yok | 22 |
+| B26 | Dirençli Bakteriler | 12.4.1.1 | 38–39 | Bakterilere antibiyotik verir, direncin ne zaman ortaya çıktığını kopya kaplarla sınar, nesiller boyu değişimi izler | “Bakteri antibiyotiğe alışarak direnç kazanır.” | Yok | 22 |
 
 Yeni programda bulunup bu yılki dört planda olmayan iki büyük konu var: hücre bölünmesi (mitoz ve mayoz) ve Mendel kalıtımı. 12. sınıf yeni programa geçtiğinde bu iki konu için birer simülasyon eklenmesi önerilir.
 

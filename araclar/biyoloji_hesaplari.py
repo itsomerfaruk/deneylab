@@ -173,7 +173,7 @@ def b8(s: Senaryo):
     for i, ad in enumerate(("Üretici (bitki)", "Otçul (kızılgeyik)", "Etçil (kurt)")):
         s.ara(satir(ad, *(f"{yaz(10000 * p ** i)} kJ" for p in (0.05, 0.10, 0.20))))
     for i, ad in enumerate(("Bitki", "Kızılgeyik", "Kurt")):
-        s.ara(satir(ad, f"{yaz(10000 / 10 ** i)} kJ", f"{10 ** i} birim"))
+        s.ara(satir(ad, f"{yaz(10000 / 10 ** i)} kJ", f"{5 ** i} birim"))
 
 
 def bakteri(nesil: int, antibiyotik: bool = True, duyarli=999_990.0, direncli=10.0, sinir=1_000_000):

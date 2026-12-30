@@ -7,6 +7,9 @@ Gerekli:   pip install python-docx
 Metin elle yazılmaz: soru, yanıt, tablo ve sayılar senaryodan aynen alınır. Senaryo değişirse betik yeniden
 çalıştırılır. Düzen, kimyanın ilk onay dosyalarıyla aynıdır (ea98188 kaydı): 1. sayfada nasıl kullanılacağı,
 6. bölümde işaret kutulu kontrol soruları, 7. bölümde karar, düzeltmeler, ad ve imza yeri.
+
+Senaryonun 13. bölümü "Onay ve kararlar" olunca dosya onaylı sürüm olarak üretilir: işaret kutuları ve imza yeri kalkar,
+yerine öğretmenin notları ve verilen kararlar gelir (kimyanın 3. sürüm dosyaları gibi).
 """
 import re
 import sys
@@ -23,7 +26,7 @@ KOK = Path(__file__).resolve().parent.parent
 GENISLIK = 9866  # A4, 1,8 cm kenar (yirmide bir punto)
 MAVI, ACIK, YESIL = RGBColor(0x1D, 0x3F, 0x94), RGBColor(0x2E, 0x74, 0xB5), RGBColor(0x1E, 0x7B, 0x34)
 CIZGI, BASLIK_ZEMIN, YAN_ZEMIN = "A9B6CC", "E3EAF8", "F3F6FC"
-SURUM = "1. sürüm"
+SURUM, ONAYLI_SURUM = "1. sürüm", "2. sürüm"
 BIRIM = "mmHg|mL|L|cm²|cm³|mm/s|mm|cm|m²|µm|nm|kg|kcal|kJ|g|M|N|°C"
 
 
@@ -33,6 +36,10 @@ def temizle(s: str) -> str:
     """Bağlantıyı metnine, kaynak numarasını ve ters tırnağı boşa çevirir."""
     s = re.sub(r"\[([^\]]+)\]\((?:[^()\s]|\([^()]*\))+\)", r"\1", s)
     s = re.sub(r"\s*\[\d+\](?:\s*,\s*\[\d+\])*", "", s)
+    # Senaryonun bölüm numaraları Word'dekilerle aynı değil
+    s = s.replace(" (`docs/PROJE.md`, bölüm 30)", "").replace("Bölüm 3'e öğretmen notu", "1. bölüme öğretmen notu")
+    s = re.sub(r"(?<!md`, )bölüm 10'", "5. bölüm'", s).replace("5. bölüm'da", "5. bölümde").replace("5. bölüm'a", "5. bölüme")
+    s = s.replace("Bölüm 6, Görev 5'in tablosu", "2. bölüm, Görev 5'in tablosu")
     s = re.sub(r"(\d) (?=\d{3}(?!\d))", "\\1\u00a0", s)  # 12 500
     s = re.sub(rf"(\d) (?=(?:{BIRIM})(?![\wçğıöşüÇĞİÖŞÜ]))", "\\1\u00a0", s)  # sayı ile birimi satır sonunda ayrılmasın
     return s.replace("`", "").strip()
@@ -270,14 +277,20 @@ def uret(ad: str) -> Path:
     tarih = re.search(r"Son güncelleme: ([^·]+) ·", ust).group(1)
     ders = re.search(r"^(\d+\. sınıf .+?) · Önerilen", ust, flags=re.M).group(1)
     program = "2018 programı" if "2018" in " ".join(x[1] for x in B[1] if x[0] == "p" and x[1].startswith("**Kaynak")) else "2026 programı"
+    onayli = not any(x[0] == "liste" for x in B[13])
     b = Belge(no)
     b.d.core_properties.title, b.d.core_properties.author = f"{adi}: öğretmen onay dosyası", "DeneyLab"
     b.d.core_properties.comments = ""
     b.d.add_paragraph(adi, style="Title")
-    b.paragraf(f"{ders} ({program}) · Öğretmen onay dosyası, {SURUM} · {tarih}")
-    b.paragraf(f"**Nasıl kullanılır?** Bu dosya, docs/senaryolar/{ad}.md senaryosundan üretildi; soru, yanıt ve sayılar oradakiyle aynıdır. "
-               "Okurken 6. bölümdeki kutuları işaretleyin, 7. bölümde kararınızı yazın. Metinleri ve ön kararları yapay zekâ hazırladı; "
-               "henüz hiçbir öğretmen onaylamadı.")
+    if onayli:
+        b.paragraf(f"{ders} ({program}) · Onaylı senaryo, {ONAYLI_SURUM} · {tarih}")
+        b.paragraf(next(x[1] for x in B[13] if x[0] == "p") + f" Metinler senaryo dosyasıyla (docs/senaryolar/{ad}.md) aynıdır. "
+                   "Öğretmenin notları ve sonradan yapılan değişiklikler 6. bölümdedir.")
+    else:
+        b.paragraf(f"{ders} ({program}) · Öğretmen onay dosyası, {SURUM} · {tarih}")
+        b.paragraf(f"**Nasıl kullanılır?** Bu dosya, docs/senaryolar/{ad}.md senaryosundan üretildi; soru, yanıt ve sayılar oradakiyle aynıdır. "
+                   "Okurken 6. bölümdeki kutuları işaretleyin, 7. bölümde kararınızı yazın. Metinleri ve ön kararları yapay zekâ hazırladı; "
+                   "henüz hiçbir öğretmen onaylamadı.")
 
     # 1. Dersin özeti
     b.baslik("1. Dersin özeti")
@@ -297,6 +310,9 @@ def uret(ad: str) -> Path:
     t = next(x[1] for x in B[3] if x[0] == "tablo")
     b.tablo(t[1:], t[0])
     b.paragraf("**Tekrar dersi (40 dakika).** " + next(x[1] for x in B[3] if x[0] == "p" and x[1].startswith("Görev süreleri")))
+    for x in B[3]:
+        if x[0] == "p" and x[1].startswith("**Öğretmene not"):
+            b.paragraf(x[1])
 
     # 2. Deney ve ölçümler: 6. bölüm, sorular dışında olduğu gibi
     b.baslik("2. Deney ve ölçümler")
@@ -373,6 +389,16 @@ def uret(ad: str) -> Path:
     t = next(x[1] for x in B[9] if x[0] == "tablo")
     b.tablo([s[:2] for s in t[1:]], t[0][:2], [3400, 6466])
     b.paragraf(f"Kaynakların bağlantıları senaryo dosyasında, 2. ve 9. bölümdedir (docs/senaryolar/{ad}.md).")
+    if onayli:
+        b.baslik("6. Öğretmenin notları ve verilen kararlar")
+        for x in [x for x in B[13]][1:]:
+            if x[0] == "tablo":
+                b.tablo(x[1][1:], x[1][0], [3400, 6466] if len(x[1][0]) == 2 else None)
+            else:
+                b.paragraf(x[1], birlikte=x[1].endswith(":**"))
+        cikti = yol.with_name(f"{ad}-ogretmen-onay.docx")
+        b.d.save(cikti)
+        return cikti
     b.paragraf("**Hazırlarken verilen kararlar**", birlikte=True)
     t = next(x[1] for x in B[13] if x[0] == "tablo")
     b.tablo(t[1:], t[0])

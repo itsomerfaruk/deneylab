@@ -15,8 +15,8 @@ Kristal Bahçesi (K14) kimya öğretmenince onaylandı ve `main` dalında açık
 Molekül Atölyesi (K4) kimya öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026).
 Çinko-Bakır Pili (K23) kimya öğretmenince onaylandı ve `main` dalında açık (30 Aralık 2026).
 İlk sürümün beş kimya simülasyonu tamamlandı.
-**Şimdiki iş:** Biyoloji senaryoları ve öğretmen onay dosyaları (`biyoloji-senaryolar` dalı): Beş biyoloji senaryosu da (B17, B4, B8, B26, B13) yazıldı; biyoloji öğretmeninin onayı bekleniyor. Kurallar `docs/PROJE.md` bölüm 28'de.
-Biyoloji öğretmeni hiçbirini henüz görmedi. Simülasyonların kodlanması ve ana dalla birleştirme öğretmen onayından sonradır.
+Beş biyoloji senaryosunun (B17, B4, B8, B26, B13) hepsi biyoloji öğretmenince onaylandı ve `main` dalında (30 Aralık 2026).
+**Sıradaki iş:** Beş biyoloji simülasyonunun kodlanması; sıra B17, B4, B8, B26, B13. Prompt `docs/promptlar/biyoloji.md`, kurallar `docs/PROJE.md` bölüm 30'da.
 Teker teker; biri yayına girmeden ötekine başlanmaz.
 
 ## Aşama 0: Planlama
@@ -138,14 +138,19 @@ Kazanımlar: 9.3.5 ve 9.3.6. Konu derste 15-28 Mart 2027'de işleniyor.
   - [x] `main` ile birleştirme (30 Aralık 2026)
   - [x] Proje sahibinin onayı (30 Aralık 2026)
   - [x] Kimya öğretmeninin son kontrolü (onay, proje sahibince iletildi)
-- [ ] Biyoloji senaryoları: B17, B4, B8, B26, B13 (`biyoloji-senaryolar` dalı)
-  - [x] B17 senaryosu ve onay dosyası (onay bekliyor)
-  - [x] B4 senaryosu ve onay dosyası (onay bekliyor)
-  - [x] B8 senaryosu ve onay dosyası (onay bekliyor)
-  - [x] B26 senaryosu ve onay dosyası (onay bekliyor)
-  - [x] B13 senaryosu ve onay dosyası (onay bekliyor)
-  - [ ] Biyoloji öğretmeninin onayı
-  - [ ] `main` ile birleştirme
+- [x] Biyoloji senaryoları: B17, B4, B8, B26, B13
+  - [x] B17 senaryosu ve onay dosyası
+  - [x] B4 senaryosu ve onay dosyası
+  - [x] B8 senaryosu ve onay dosyası
+  - [x] B26 senaryosu ve onay dosyası
+  - [x] B13 senaryosu ve onay dosyası
+  - [x] Biyoloji öğretmeninin onayı (30 Aralık 2026, proje sahibince iletildi); istenen düzeltmeler işlendi
+  - [x] `main` ile birleştirme (30 Aralık 2026)
+- [ ] Kalbin Yolculuğu (B17)
+- [ ] Zardan Geçiş (B4)
+- [ ] Yaşayan Orman (B8)
+- [ ] Dirençli Bakteriler (B26)
+- [ ] Kol Nasıl Bükülür? (B13)
 - [ ] Kalan simülasyonlar. Liste `veri/simulasyonlar.json` içinde, `ilkSurumSirasi` dolu olanlar
 
 ## Aşama 4: Büyüme

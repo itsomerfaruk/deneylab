@@ -1,9 +1,68 @@
-# Biyoloji senaryoları için prompt
+# Biyoloji simülasyonları için promptlar
 
-Beş senaryo ve beş öğretmen onay dosyası tek sohbette hazırlanır. Bu sohbette simülasyon kodlanmaz.
-Kurallar `docs/PROJE.md` bölüm 28'dedir. Kodlama promptu, öğretmen onayından sonra bu dosyaya eklenir.
+**Durum:** Senaryolar bitti ve onaylandı (30 Aralık 2026). Sıradaki, aşağıdaki kodlama promptudur. Kurallar `docs/PROJE.md` bölüm 30'dadır.
 
-## Prompt
+Beşi tek sohbette, sırayla yapılır. Aynı anda beş sohbet açılmaz: ortak parçalar ve aynı dosyalar değiştiği için birbirini bozar.
+
+## Kodlama promptu
+
+```text
+DEPO: https://github.com/itsomerfaruk/deneylab
+Yazma izniyle ekle, ana daldan başla. CLAUDE.md'yi baştan sona oku ve okuma sırasını izle. docs/PROJE.md bölüm 5, 6, 12, 14, 22, 28, 29 ve 30'a uy. Her simülasyonun sahne ve dikkat notları docs/promptlar/biyoloji.md içinde.
+
+GÖREV: Beş biyoloji simülasyonunu bu sırayla, teker teker bitir: B17, B4, B8, B26, B13. Senaryoları onaylı: docs/senaryolar/. Metinleri ve sayıları oradan aynen al. Her biri açık fizik ve kimya simülasyonları gibi tam bitmiş olsun: 3B sahne, beş adım, bütün görevler, tablolar ve grafikler, testler, belgeler; sitede açık.
+
+BANA SORU SORMA: Hiçbir aşamada onay için durma. Görünüm onayını da sana bırakıyorum: Sahneyi 390, 1440 ve 1920 pikselde aç, ekran görüntüsüne bakıp kendin eleştir. Kalp, insan gövdesi, kol, kas, geyik ve kurt gerçeğine benzemiyorsa yeniden yap. Kararları kendin ver, sonunda bildir.
+
+HAZIR MODEL: Açık lisanslı model kullanabilirsin (docs/PROJE.md bölüm 4). Önce indirebildiğini dene; indiremiyorsan bana sormadan kodla veya Blender ile üret. Lisansını ve kaynağını docs/KAYNAKLAR.md dosyasına yaz. Telefonda hızlı açılması için modeli küçült.
+
+HER SİMÜLASYONDA:
+1) Kendi dalında çalış (b17, b4, b8, b26, b13), sık sık depoya gönder. Buna izin veriyorum.
+2) npm test, npm run build, test:modul ve test:site geçsin. Ortak kod değiştiyse açık fizik ve kimya simülasyonlarını da dene.
+3) Hepsi geçerse belgeleri güncelle, ana dalla birleştir ve sonrakine geç. Birleştirmeye ve sitede yayımlamaya izin veriyorum.
+4) Bir deneme geçmiyorsa o simülasyonu birleştirme. Dalında bırak, nedenini yol haritasına yaz, sonrakine geç.
+5) Sonraki simülasyonu bitirince önceki birleştirmenin GitHub denetimine bak; sorun varsa düzelt.
+
+KAYIT: Biyoloji öğretmeni senaryoları onayladı, bitmiş simülasyonları henüz görmedi. Belgelere "öğretmenin son kontrolü bekleniyor" yaz, onaylandı yazma.
+
+DEVAM: Beşi de bitene kadar kendine şu mesajla hatırlatma kur: "Devam et: yol haritasına ve dallara bak, kaldığın yerden sürdür. Beş simülasyon da bittiyse yeni iş yapma, yalnızca raporu ver." Beşi bitince hatırlatmayı kaldır.
+
+SONUNDA: Kısa bir rapor ver: bitenler, kalanlar, verdiğin kararlar, her simülasyon için en fazla 5 maddelik test listesi ve öğretmene göndereceğim kısa bir mesaj. Öğretmenin görmediği, onaydan sonra değişen yerleri (senaryoların 13. bölümü) mesajda ayrıca belirt. Kod yazmıyorum, sade Türkçeyle anlat.
+```
+
+## Kodlama notları
+
+### B17: Kalbin Yolculuğu (11. sınıf)
+
+- **Sahne:** Yarı saydam insan gövdesinde atan kalp, akciğerler ve büyük damarlar; kalbin kesiti; kılcal damarın içi, doku sıvısı ve lenf damarı. Sol karıncığın duvarı sağdakinden kalın. Kalp anatomi modeli gibi dursun; ameliyat görüntüsü olmasın.
+- **Ortak parçalar:** Yakınlaşma, yarı saydam gövde ve cümle tamamlama kartı burada ortak parça olarak yapılsın; B13 ve B4 de kullanacak. Kart sıralama K21'de var.
+- **Dikkat:** Kan her zaman kırmızı, yalnızca tonu değişsin; mavi-kırmızı şema ancak ölçümden sonra açılsın. Kalbin sağı izleyenin solunda. Kapakçık kartı isteğe bağlı, hiçbir koşul ona bağlanmasın. Kalp atışı seçilen hızla uyuşsun. Sağlık notu hep görünsün.
+
+### B4: Zardan Geçiş (9. sınıf)
+
+- **Sahne:** Zarla bölünmüş cam kap, mikroskopta alyuvar (ortası çukur disk) ve kırmızı soğan zarı, sekiz beher, patates parçaları, terazi. Kan damlası yok.
+- **Ortak parçalar:** Tanecik görünümü `src/kutuphane/tanecik.ts` içinden uyarlansın; zar, iki yönlü sayaç ve mikroskop görünümü ortak parça olsun, B26 da kullanacak. Kutulara ayırma K14'te var.
+- **Dikkat:** Dengede tanecikler durmasın; iki yönün sayacı 80 ve 80 göstersin. Taneciklerin hızı değişmesin. Soğanda renkli bölüm duvardan ayrılırken duvar yerinde kalsın. "İzotonik" ve benzeri adlar yalnızca isteğe bağlı kartta.
+
+### B8: Yaşayan Orman (10. sınıf)
+
+- **Sahne:** Karma orman yamacı; meşe, çam, otlar, kızılgeyikler, uzakta kurtlar. Bitki örtüsü ve hayvan sayısı modeldeki sayılarla birlikte değişsin. Yanında üç çizgili grafik.
+- **Ortak parçalar:** Çok çizgili zaman grafiği F24'tekinden genişletilsin; ok kurma (besin ağı) yeni ortak parça olsun.
+- **Dikkat:** Avlanma, ölen hayvan ve kan gösterilmesin. "Bu orman kurgudur" uyarısı hep görünsün. Sahnedeki az sayıda geyik, sayaçtaki sayıyı temsil eder; bu ekranda yazsın. Birikim örneği 5 kattır (1, 5, 25) ve sabit kural olmadığı notu yanında durur.
+
+### B26: Dirençli Bakteriler (12. sınıf)
+
+- **Sahne:** Kapağı kapalı yuvarlak kaplar ve üzerlerindeki koloniler; mikroskopta çubuk biçimli bakteriler. Kopya kap yapılırken damga hareketi görünsün.
+- **Ortak parçalar:** Mikroskop görünümü B4'ten, grafik B8'den. Her aralığı 10 kat olan eksen ortak grafiğe eklensin.
+- **Dikkat:** Hiçbir bakteri yaşarken dirençliye dönüşmesin; duyarlı olan soluklaşıp kaybolsun, dirençli olan bölünsün. Üç kopyada aynı numaralar (17, 42, 88) çıksın. İlaç adı, miktar, tedavi süresi ve üretme yöntemi hiçbir yerde yazmasın. Dirençliler renkle birlikte işaretle de ayrılsın.
+
+### B13: Kol Nasıl Bükülür? (11. sınıf)
+
+- **Sahne:** Yarı saydam deri altında kemikler, dirsek eklemi, pazı kası, üç başlı kol kası ve kirişler. Kasılan kas kısalıp kalınlaşsın. Kastan sarkomere beş düzeyli iniş.
+- **Ortak parçalar:** Yakınlaşma, yarı saydam gövde ve model önerme kartı B17'den.
+- **Dikkat:** Görev 1 ve 2'de önkol masada yatay dursun. Gevşeyen kasın kirişi gevşesin, kemiği itiyormuş gibi görünmesin. Sarkomer kısalırken aktin ve miyozinin ekrandaki boyu piksel piksel aynı kalsın; yalnızca I ve H bantları daralsın. Kalsiyum, ATP ve çapraz köprü çizilmesin.
+
+## Senaryo promptu (kullanıldı, kayıt olarak durur)
 
 ```text
 DEPO: https://github.com/itsomerfaruk/deneylab

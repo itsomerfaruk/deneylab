@@ -509,3 +509,21 @@ Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
 - **Senaryoda olmayan kısa metinler** (düğmeler, "Yeniden hesapla.", "Sayı doğru, işaretine bak.", 2. ayırmanın uyarısı) `paneller.tsx` içindedir.
 - **Ortak parçalara eklenenler:** zar görünümü ve iki yönlü sayaç (`ZarTuvali.tsx`), mikroskop çerçevesi (`Mikroskop.tsx`), grafikte sıfırın altı (`enAz`), düzeneğe özel ortam (`Duzen.ortam`), iki görünümlü geniş
   düzen, 0,1 g'lık terazi (`labAletleri.ts`, K14'ten taşındı).
+
+## 33. B8 kodlanırken alınan kararlar (30 Aralık 2026)
+
+Simülasyon yayındadır; biyoloji öğretmeninin son kontrolü bekleniyor.
+
+- **Tek hesap, iki görünüm:** Orman ve grafik aynı bağıntıdan beslenir (`fizik.ts`, yılda 200 adım). Kare hızı sonucu değiştirmez; testle denetlenir.
+- **Sahnedeki hayvan sayısı:** Bir geyik yaklaşık 100 geyiği, bir kurt yaklaşık 5 kurdu gösterir; ekranda böyle yazar. Hayvanlar soluklaşarak görünür ve kaybolur; ölen hayvan çizilmez.
+- **Bitki örtüsü:** Ot, çiçek ve çayırdaki fidanların sayısı ve boyu bitki yüzdesiyle değişir. Büyük ağaçlar değişmez. Yağış azalınca otların bir bölümü kurur.
+- **Hayvanlar ve ağaçlar kodla üretildi.** Kızılgeyik ve kurt için açık lisanslı, gerçekçi bir model indirilemedi. Hayvanlar Blender'da biçimlendirilip küçültüldü (`b8_hayvan.py`, 360 KB); ağaç ve otlar
+  kameraya dönük resimlerdir (`b8_bitki.py`).
+- **Görev 2 ve 5'in görüntüleri** (13 resim) Blender'da çizildi (`b8_kare.py`); altında "Bu görüntü bilgisayarda çizildi; fotoğraf değildir." yazar. Avlanma yoktur; kurt ile geyik uzak durur.
+- **Görev 1'de sıcaklığın dört oku örnek olarak hazır durur;** öğrenci kalan yedi oku kurar. Meşe ile otlar okta tek kutudur. Gerçekte de olan ama çizimde istenmeyen etkilere (su → geyik gibi) "yanlış"
+  denmez: "Bu etki de vardır."
+- **Görev 5'te ayrıştırıcıların okları** ağ kurulunca kendiliğinden eklenir. Piramidin altı değerini öğrenci hesaplar; basamakların eni enerjiyle doğru orantılıdır.
+- **Görev 4'e "100 yıl" düğmesi eklendi** (yılda 0,1 saniye). Altı denemenin her biri böylece 10 saniye sürer.
+- **Senaryoda olmayan kısa metinler** (düğmeler, ok ve ad uyarıları, temsil notu) `paneller.tsx` ve `Sema.tsx` içindedir.
+- **Ortak parçalara eklenenler:** `ZamanGrafigi` çizgi biçimi, karşılaştırma çizgisi ve ölçüm noktası çizer; `modelYukle` köşe renginin ikinci kanalını (post tonu) da verir; ok tipi `src/kutuphane/ok.ts` dosyasına
+  taşındı.

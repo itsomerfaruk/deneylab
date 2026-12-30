@@ -58,6 +58,8 @@ export function KimyaSahnesi<B extends CanliDuzenek>({ t, Sahne3B, Sema, etiket,
   zemin?: string
 }) {
   const { b, yap, uyandir, cizimYok } = t
+  // İki görünümlü geniş düzende alttaki görünüm boydan boyadır: solda çizim, sağda sayaçlar
+  const genisOrta = yatay && !denklem
   const [hazir, setHazir] = useState<null | boolean>(null)
   const [kalite, setKalite] = useState<Kalite>(2)
   const [otomatik, setOtomatik] = useState(true)
@@ -121,8 +123,8 @@ export function KimyaSahnesi<B extends CanliDuzenek>({ t, Sahne3B, Sema, etiket,
           {buyukAd === 'Taneciklerde' && <p className="px-3 pb-2 text-sm text-slate-700">{MODEL_UYARISI}</p>}
         </div>
       </section>
-      <section aria-label={ortaAd} className="flex min-w-0 flex-col overflow-hidden rounded-xl border">
-        <Baslik>{ortaAd}</Baslik>
+      <section aria-label={ortaAd} className={cn('flex min-w-0 flex-col overflow-hidden rounded-xl border', genisOrta && 'lg:col-span-2 lg:grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]')}>
+        <div className={cn(genisOrta && 'lg:col-span-2')}><Baslik>{ortaAd}</Baslik></div>
         {tanecik}
         <div className="px-3 py-2 text-sm">
           {tanecikAlti}

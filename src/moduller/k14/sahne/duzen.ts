@@ -3,8 +3,8 @@ import { kapHacmi } from '@/kutuphane/kapHacmi'
 import { YAZI, golge, rastgele, tuval } from '@/sahne3b/dokular'
 import { SIRA, Sivi, camKap, hacimOlcegi } from '@/sahne3b/kap'
 import { Kabarciklar } from '@/sahne3b/kaynama'
-import { KARISTIRICI, balikYap, basincOlcer, egriBoru, karistiriciYap, masaOlceri, suBanyosu } from '@/sahne3b/labAletleri'
-import { canliEkran, golgeli, kose, krom, kutu, mesh, plastik, sayiYaz, silY } from '@/sahne3b/parca'
+import { KARISTIRICI, balikYap, basincOlcer, egriBoru, karistiriciYap, masaOlceri, suBanyosu, teraziYap } from '@/sahne3b/labAletleri'
+import { golgeli, kose, krom, kutu, mesh, plastik, silY } from '@/sahne3b/parca'
 import type { Duzen } from '@/sahne3b/SahneTuvali'
 import { G1_DOKULEN, G3_KNO3, MADDE, type G1Madde } from '../baslangic'
 import type { Benzetim } from '../benzetim'
@@ -26,41 +26,6 @@ const etiketYap = (yazi: string, en: number, boy: number) => {
     c.fillText(yazi, w / 2, h / 2 + 3)
   }) }))
   return m
-}
-
-/** 0,1 g duyarlı terazi */
-function teraziYap() {
-  const g = new THREE.Group()
-  const [en, derin] = [13.5, 15.5]
-  g.add(kutu(en, 3.6, derin, 0.7, plastik('#eceef1', 0.42, 0.4), 0, 2.2, 0), silY(1.4, 0.9, krom(0.3), 0, 4.4, -1.6), silY(5.6, 0.32, krom(0.16, '#e3e7eb'), 0, 5, -1.6, 5.6, 72))
-  const on = new THREE.Group()
-  on.position.set(0, 2.4, derin / 2)
-  const [W, H] = [840, 230]
-  const { c, doku } = canliEkran(W, H)
-  on.add(kutu(9.2, 2.7, 0.3, 0.12, plastik('#20262e', 0.4, 0.4), 0, 0.05, 0.02), mesh(new THREE.PlaneGeometry(8.5, 2.25), new THREE.MeshPhysicalMaterial({ map: doku, emissiveMap: doku, emissive: '#ffffff', emissiveIntensity: 0.62, roughness: 0.25 }), 0, 0.05, 0.18))
-  g.add(on)
-  for (const x of [-1, 1]) for (const z of [-1, 1]) g.add(silY(0.8, 0.5, plastik('#14171c', 0.9, 0), x * 5.4, 0.25, z * 6.2))
-  golgeli(g)
-  g.add(golge(en * 1.5, derin * 1.4, 0.6, 0.5))
-  let son = ''
-  return {
-    grup: g,
-    yaz(gram: number) {
-      const s = gram.toFixed(1)
-      if (s === son) return
-      son = s
-      c.fillStyle = '#b9c9b4'
-      c.fillRect(0, 0, W, H)
-      const n = s.replace('.', '').length
-      sayiYaz(c, s, W - 130 - n * 98 * 1.3, 35, 98, 160, '#141d18', '')
-      c.fillStyle = '#141d18'
-      c.font = `800 88px ${YAZI}`
-      c.textAlign = 'right'
-      c.textBaseline = 'alphabetic'
-      c.fillText('g', W - 36, 195)
-      doku.needsUpdate = true
-    },
-  }
 }
 
 /** Çözeltinin iletip iletmediğini gösteren lambalı kutu */
